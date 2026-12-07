@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infografía interactiva · Capítulo 4, Ciclos · Teacher Training Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" aria-label="Infografía interactiva">
+<header class="tt-head">
+  <span class="tt-momento tt-momento--entender"><span class="tt-icon" aria-hidden="true">lightbulb</span>Entender · Infografía interactiva</span>
+  <span class="tt-where">Capítulo 4 · Ciclos · Recurso 2 de 9 <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span>
+</header>
+<div role="tablist" aria-label="Pasos de la infografía" style="display:flex;gap:8px">
+  <button type="button" class="tt-pill" role="tab" data-t="0" aria-pressed="false">1 · La idea</button>
+  <button type="button" class="tt-pill" role="tab" data-t="1" aria-pressed="true">2 · Pruébalo</button>
+  <button type="button" class="tt-pill" role="tab" data-t="2" aria-pressed="false">3 · El error típico</button>
+</div>
+<section class="tt-card tt-body" style="padding:22px 24px">
+  <div data-p="0" hidden style="height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:10px"><h2 class="tt-title">Sofía necesita 20 etiquetas</h2><p class="tt-text">Sin ciclo, escribe 20 veces la misma orden. Con un ciclo, la escribe una vez y Python la repite por ella.</p><p style="font:600 14px/21px var(--font-body);color:var(--entender-ink)">Toca "Pruébalo" para ver cómo cuenta Python.</p></div>
+    <div id="etiquetas" aria-hidden="true" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"></div>
+  </div>
+  <div data-p="1" style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="tt-mono" style="font-size:18px;font-weight:600;background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n" id="ncode">5</span>):</span>
+      <span class="tt-small">Cambia el número:</span>
+      <button type="button" class="tt-pill tt-mono" data-n="3" aria-pressed="false">3</button>
+      <button type="button" class="tt-pill tt-mono" data-n="5" aria-pressed="true">5</button>
+      <button type="button" class="tt-pill tt-mono" data-n="8" aria-pressed="false">8</button>
+    </div>
+    <div id="vueltas" aria-live="polite" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <p class="tt-text" id="resumen"></p>
+  </div>
+  <div data-p="2" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="tt-caso__student" style="background:var(--danger-tint)"><span class="tt-icon" style="color:var(--danger);font-size:28px" aria-hidden="true">warning</span><p class="tt-text">El error más común: escribir <code class="tt-mono">range(1, 5)</code> para 5 productos.</p></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="tt-small">Compara:</span><button type="button" class="tt-pill tt-mono" data-fix="0" aria-pressed="true">range(1, 5)</button><button type="button" class="tt-pill tt-mono" data-fix="1" aria-pressed="false">range(1, 6)</button></div>
+    <div id="productos" style="display:flex;gap:8px"></div>
+    <div id="errfb" class="tt-feedback" style="margin:0" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<script src="../../assets/teacher-training.js"></script>
+<script>
+TT.init({ curso: 'python1', capitulo: 4, recurso: 2 });
+var et = document.getElementById('etiquetas');
+for (var i = 1; i <= 20; i++) et.insertAdjacentHTML('beforeend', '<span style="height:38px;border-radius:6px;background:var(--entender-tint);border:1.5px dashed var(--entender);display:grid;place-items:center;font:600 12px/1 var(--font-mono);color:var(--entender-ink)">' + i + '</span>');
+function press(sel, el) { document.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); }); }
+document.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () { press('[data-t]', b); document.querySelectorAll('[data-p]').forEach(function (p) { p.hidden = p.dataset.p !== b.dataset.t; }); TT.complete(); }); });
+function vueltas(n) {
+  document.getElementById('ncode').textContent = n;
+  var v = document.getElementById('vueltas'); v.innerHTML = '';
+  for (var i = 0; i < n; i++) v.insertAdjacentHTML('beforeend', '<div style="width:96px;border-radius:10px;background:var(--entender);color:#fff;padding:8px 10px"><span style="font:500 12px/16px var(--font-body);color:#c9d6ee">vuelta ' + (i + 1) + '</span><br><span style="font:600 16px/22px var(--font-mono)">i = ' + i + '</span></div>');
+  document.getElementById('resumen').innerHTML = 'Python dio <strong>' + n + ' vueltas</strong> y contó desde <strong>0</strong> hasta <strong>' + (n - 1) + '</strong>. El número entre paréntesis nunca se incluye.';
+}
+document.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { press('[data-n]', b); vueltas(+b.dataset.n); TT.complete(); }); });
+function productos(fix) {
+  var c = document.getElementById('productos'); c.innerHTML = '';
+  for (var v = 1; v <= 5; v++) { var inc = fix || v < 5; c.insertAdjacentHTML('beforeend', '<span style="flex:1;text-align:center;padding:16px 6px;border-radius:10px;font:600 14px/18px var(--font-body);' + (inc ? 'background:var(--success-tint);color:#1f5a1b' : 'background:#fff;color:var(--danger);border:2px dashed var(--danger)') + '">Producto ' + v + '</span>'); }
+  var fb = document.getElementById('errfb'); fb.className = 'tt-feedback ' + (fix ? 'ok' : 'no');
+  fb.textContent = fix ? 'Ahora sí: range(1, 6) da 1, 2, 3, 4 y 5. Cinco vueltas, cinco productos.' : 'range(1, 5) da 1, 2, 3 y 4: cuatro vueltas. El producto 5 nunca se suma.';
+}
+document.querySelectorAll('[data-fix]').forEach(function (b) { b.addEventListener('click', function () { press('[data-fix]', b); productos(b.dataset.fix === '1'); }); });
+vueltas(5); productos(false);
+</script>
+</body>
+</html>

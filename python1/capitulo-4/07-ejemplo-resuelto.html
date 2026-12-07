@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo resuelto · Capítulo 4, Ciclos · Teacher Training Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" aria-label="Ejemplo resuelto">
+<header class="tt-head">
+  <span class="tt-momento tt-momento--practicar"><span class="tt-icon" aria-hidden="true">code</span>Practicar · Ejemplo resuelto</span>
+  <span class="tt-where">Capítulo 4 · Ciclos · Recurso 6 de 9 <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span>
+</header>
+<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">
+  <div class="tt-code" style="display:flex;flex-direction:column">
+    <div class="tt-code__head"><span class="tt-code__file"><span class="tt-icon" aria-hidden="true">description</span>tienda.py</span><button type="button" class="tt-btn tt-btn--run" id="run"><span class="tt-icon" aria-hidden="true">play_arrow</span>Ejecutar</button></div>
+    <div id="lines" style="flex:1;background:var(--code-bg);padding:12px 0"></div>
+    <div class="tt-console" aria-live="polite"><div class="tt-console__label">Salida</div><span id="out" class="tt-muted">Oprime Ejecutar para ver el resultado.</span></div>
+  </div>
+  <div class="tt-card" style="padding:22px;display:flex;flex-direction:column;gap:12px" aria-live="polite">
+    <p class="tt-eyebrow" style="margin:0" id="sn"></p>
+    <h2 id="st" style="font:600 21px/28px var(--font-display)"></h2>
+    <p id="sx" class="tt-text"></p>
+    <div style="display:flex;justify-content:space-between;margin-top:auto">
+      <button type="button" class="tt-btn tt-btn--secondary" id="prev"><span class="tt-icon" aria-hidden="true">arrow_back</span>Paso anterior</button>
+      <button type="button" class="tt-btn tt-btn--primary" id="next">Siguiente paso<span class="tt-icon" aria-hidden="true">arrow_forward</span></button>
+    </div>
+  </div>
+</div>
+</main>
+<script src="../../assets/teacher-training.js"></script>
+<script>
+TT.init({ curso: 'python1', capitulo: 4, recurso: 6 });
+var L = ['# Sumar los precios de la compra', 'precios = [12000, 8500, 4300]', 'total = 0', 'for precio in precios:', '    total = total + precio', 'print("Total a pagar:", total)'];
+var S = [[[1], 'La lista de precios', 'Guardamos los tres precios en una lista. El ciclo los recorrerá uno por uno.'], [[2], 'Empezamos en cero', 'total arranca en 0: todavía no hemos sumado nada.'], [[3, 4], 'Cada vuelta suma un precio', 'En cada vuelta, precio toma el siguiente valor y se suma a total: 12000, luego 20500, luego 24800.'], [[5], 'Mostramos el resultado', 'print va fuera del ciclo (sin sangría): se ejecuta una sola vez, al final.']];
+var s = 0;
+function render() {
+  var c = document.getElementById('lines'); c.innerHTML = '';
+  L.forEach(function (t, i) {
+    var d = document.createElement('div'); var hl = S[s][0].indexOf(i) >= 0;
+    d.setAttribute('style', 'font:400 15px/26px var(--font-mono);white-space:pre;padding:0 20px;' + (hl ? 'background:var(--practicar-tint);box-shadow:inset 4px 0 0 var(--practicar);' : '') + (i === 0 ? 'color:var(--syn-comment);font-style:italic' : 'color:var(--ink)'));
+    d.textContent = (i + 1) + '  ' + t; c.appendChild(d);
+  });
+  document.getElementById('sn').textContent = 'Paso ' + (s + 1) + ' de 4'; document.getElementById('st').textContent = S[s][1]; document.getElementById('sx').textContent = S[s][2];
+}
+document.getElementById('prev').addEventListener('click', function () { s = Math.max(0, s - 1); render(); });
+document.getElementById('next').addEventListener('click', function () { s = Math.min(3, s + 1); render(); if (s === 3) TT.complete(); });
+document.getElementById('run').addEventListener('click', function () {
+  var o = document.getElementById('out'); o.className = ''; o.textContent = 'Cargando Python… (solo la primera vez tarda unos segundos)';
+  TT.runPython(L.join('\n')).then(function (r) { o.className = r.ok ? '' : 'err'; o.textContent = r.ok ? (r.text || '(sin salida)') : TT.explainError(r.text); TT.complete(); }, function () { o.className = 'err'; o.textContent = 'No se pudo cargar Python. Revisa tu conexión a internet.'; });
+});
+render();
+</script>
+</body>
+</html>

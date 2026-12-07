@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas de memoria · Capítulo 4, Ciclos · Teacher Training Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" aria-label="Tarjetas de memoria">
+<header class="tt-head">
+  <span class="tt-momento tt-momento--fijar"><span class="tt-icon" aria-hidden="true">style</span>Fijar · Tarjetas de memoria</span>
+  <span class="tt-where">Capítulo 4 · Ciclos · Recurso 4 de 9 <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span>
+</header>
+<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+    <button type="button" class="tt-flash" id="card" aria-pressed="false" style="max-width:520px;width:100%;height:290px">
+      <div class="tt-flash__inner">
+        <div class="tt-flash__face tt-flash__front"><p class="tt-flash__q" id="q" style="font-size:24px;line-height:32px"></p><span class="tt-flash__hint"><span class="tt-icon" aria-hidden="true">touch_app</span>Piensa tu respuesta y toca para voltear</span></div>
+        <div class="tt-flash__face tt-flash__back"><div><p class="tt-flash__q" id="a" style="color:var(--fijar-ink);font-size:22px;line-height:30px"></p><p id="x" style="margin-top:10px;font:400 16px/24px var(--font-body)"></p></div><span class="tt-flash__hint"><span class="tt-icon" aria-hidden="true">replay</span>Toca para volver a la pregunta</span></div>
+      </div>
+    </button>
+    <div style="display:flex;gap:10px"><button type="button" class="tt-btn tt-btn--secondary" id="again"><span class="tt-icon" aria-hidden="true">replay</span>Repasar otra vez</button><button type="button" class="tt-btn tt-btn--primary" id="know"><span class="tt-icon" aria-hidden="true">check</span>Ya la sé</button></div>
+  </div>
+  <div class="tt-card" style="padding:20px 22px;display:flex;flex-direction:column;gap:12px">
+    <h2 class="tt-h3">Tu progreso</h2>
+    <div style="display:flex;align-items:center;gap:10px"><div class="tt-progreso" style="flex:1"><div id="bar" style="width:0%;background:var(--fijar)"></div></div><span id="cnt" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)">0 de 5</span></div>
+    <p class="tt-eyebrow" style="margin:6px 0 0">Siguen en el mazo</p>
+    <div id="cola" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div id="fin" class="tt-feedback ok" style="margin:0" hidden>Dominaste las 5 tarjetas. Puedes volver cuando quieras.</div>
+  </div>
+</div>
+</main>
+<script src="../../assets/teacher-training.js"></script>
+<script>
+TT.init({ curso: 'python1', capitulo: 4, recurso: 4 });
+var C = [['¿Cuántas veces se repite range(1, 5)?', '4 veces: 1, 2, 3 y 4.', 'El segundo número no se incluye. Para 5 productos: range(1, 6) o range(5).'], ['¿Qué hace la sangría después de for?', 'Marca lo que se repite.', 'Todas las líneas con 4 espacios bajo el for se ejecutan en cada vuelta.'], ['¿Cuándo usar while en vez de for?', 'Cuando no sabes cuántas vueltas habrá.', 'while repite mientras una condición sea verdadera, como en el juego de adivinar (sesión 14).'], ['¿Qué hace break?', 'Sale del ciclo de inmediato.', 'En la sesión 15 se usa para cerrar el registro cuando llega un número negativo.'], ['¿Qué hace continue?', 'Salta a la siguiente vuelta.', 'Ignora el resto de la vuelta actual y sigue con la próxima.']];
+var deck = [0, 1, 2, 3, 4], known = 0, card = document.getElementById('card');
+function flip(v) { card.classList.toggle('is-flipped', v); card.setAttribute('aria-pressed', String(v)); }
+function render() {
+  var c = deck.length ? C[deck[0]] : ['¡Listo!', 'Mazo completo.', ''];
+  document.getElementById('q').textContent = c[0]; document.getElementById('a').textContent = c[1]; document.getElementById('x').textContent = c[2];
+  document.getElementById('bar').style.width = (known * 20) + '%'; document.getElementById('cnt').textContent = known + ' de 5';
+  document.getElementById('cola').innerHTML = deck.slice(1).map(function (i) { return '<span style="font:500 14px/20px var(--font-body);color:var(--fijar-ink);background:var(--fijar-tint);border-radius:8px;padding:7px 10px">' + C[i][0] + '</span>'; }).join('');
+  document.getElementById('fin').hidden = deck.length > 0;
+}
+card.addEventListener('click', function () { flip(!card.classList.contains('is-flipped')); });
+document.getElementById('know').addEventListener('click', function () { if (!deck.length) return; deck.shift(); known++; flip(false); render(); if (!deck.length) TT.complete(); });
+document.getElementById('again').addEventListener('click', function () { if (!deck.length) return; deck.push(deck.shift()); flip(false); render(); });
+render();
+</script>
+</body>
+</html>

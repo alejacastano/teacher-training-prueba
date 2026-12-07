@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto del curso · Capítulo 4, Ciclos · Teacher Training Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" aria-label="Reto del curso">
+<header class="tt-head">
+  <span class="tt-momento tt-momento--practicar"><span class="tt-icon" aria-hidden="true">code</span>Practicar · Reto del curso</span>
+  <span class="tt-where">Capítulo 4 · Ciclos · Recurso 7 de 9 <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span>
+</header>
+<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:24px">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <span style="align-self:flex-start;font:600 13px/18px var(--font-body);color:var(--practicar-ink);background:var(--practicar-tint);padding:4px 10px;border-radius:999px">Reto de la sesión 13 del curso del estudiante</span>
+    <h2 class="tt-title">Calcula el total de una compra con un ciclo</h2>
+    <p class="tt-text">Es el mismo reto que resolverán tus estudiantes. Escribe tu solución y pruébala: corre Python de verdad.</p>
+    <p class="tt-small" style="display:flex;gap:8px"><span class="tt-icon" style="color:var(--fijar-ink)" aria-hidden="true">description</span>La guía docente de la sesión 13 tiene la solución comentada.</p>
+    <button type="button" class="tt-btn tt-btn--ghost" id="hint" style="align-self:flex-start"><span class="tt-icon" aria-hidden="true">lightbulb</span>Ver una pista</button>
+    <p id="pista" class="tt-feedback ok" style="margin:0" hidden>Recorre la lista con <code class="tt-mono">for producto in productos:</code> y suma cada valor a <code class="tt-mono">total</code>.</p>
+    <p class="tt-pausa" id="pausa" hidden><span class="tt-icon" aria-hidden="true">coffee</span>Aquí puedes hacer una pausa: tu avance quedó guardado.</p>
+  </div>
+  <div class="tt-code" style="display:flex;flex-direction:column">
+    <div class="tt-code__head"><span class="tt-code__file"><span class="tt-icon" aria-hidden="true">edit</span>reto_compra.py</span><button type="button" class="tt-btn tt-btn--run" id="run"><span class="tt-icon" aria-hidden="true">play_arrow</span>Ejecutar</button></div>
+    <label for="src" class="tt-sr">Tu solución en Python</label>
+    <textarea id="src" spellcheck="false" style="flex:1;min-height:0">productos = [3500, 2200, 7800, 1500, 4000]
+total = 0
+# Escribe aquí tu ciclo
+
+print("Total:", total)</textarea>
+    <div class="tt-console" aria-live="polite"><div class="tt-console__label">Salida</div><span id="out" class="tt-muted">Oprime Ejecutar para ver el resultado.</span></div>
+  </div>
+</div>
+</main>
+<script src="../../assets/teacher-training.js"></script>
+<script>
+TT.init({ curso: 'python1', capitulo: 4, recurso: 7 });
+document.getElementById('hint').addEventListener('click', function () { document.getElementById('pista').hidden = false; });
+document.getElementById('src').addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); var t = e.target, a = t.selectionStart; t.value = t.value.slice(0, a) + '    ' + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = a + 4; } });
+document.getElementById('run').addEventListener('click', function () {
+  var o = document.getElementById('out'); o.className = ''; o.textContent = 'Cargando Python… (solo la primera vez tarda unos segundos)';
+  TT.runPython(document.getElementById('src').value).then(function (r) {
+    if (!r.ok) { o.className = 'err'; o.textContent = TT.explainError(r.text); return; }
+    var bien = /19000/.test(r.text);
+    o.className = bien ? '' : 'err';
+    o.textContent = (r.text || '(sin salida)') + (bien ? '   ✓ ¡Correcto!' : '   ← El total debería ser 19000.');
+    if (bien) { TT.complete(); document.getElementById('pausa').hidden = false; }
+  }, function () { o.className = 'err'; o.textContent = 'No se pudo cargar Python. Revisa tu conexión a internet.'; });
+});
+</script>
+</body>
+</html>

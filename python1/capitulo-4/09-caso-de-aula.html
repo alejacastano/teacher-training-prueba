@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de aula · Capítulo 4, Ciclos · Teacher Training Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" aria-label="Caso de aula">
+<header class="tt-head">
+  <span class="tt-momento tt-momento--mediar"><span class="tt-icon" aria-hidden="true">forum</span>Mediar · Caso de aula</span>
+  <span class="tt-where">Capítulo 4 · Ciclos · Recurso 8 de 9 <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span>
+</header>
+<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="tt-caso__student" style="padding:18px"><div class="tt-caso__avatar" aria-hidden="true">S</div><div><p style="font:600 15px/22px var(--font-body)">Sofía, 11 años</p><p class="tt-text" style="margin-top:4px">"Puse <code class="tt-mono" style="color:var(--syn-function)">range(1, 5)</code> para mis 5 productos y el total no me da. ¡Python está mal!"</p></div></div>
+    <pre style="margin:0;font:400 15px/24px var(--font-mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">5</span>):
+    total = total + precios[i]</pre>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h2 style="font:600 21px/28px var(--font-display);margin-bottom:2px">¿Qué le preguntas?</h2>
+    <div id="opts" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div id="fb" class="tt-feedback" style="margin:0" hidden aria-live="polite"></div>
+  </div>
+</div>
+</main>
+<script src="../../assets/teacher-training.js"></script>
+<script>
+TT.init({ curso: 'python1', capitulo: 4, recurso: 8 });
+var O = [['A', 'Cámbialo por range(1, 6) y listo.', 'Le das la respuesta: arregla este código, pero no descubre por qué falló.'], ['B', '¿Cuántas veces crees que se repite tu ciclo? Pruébalo con un print.', 'Al contar las vueltas, Sofía descubre sola que falta un producto y entiende cómo funciona range.'], ['C', 'Borra todo y escríbelo otra vez con calma.', 'Volver a empezar no le muestra dónde está el error, y puede repetirlo.']];
+var box = document.getElementById('opts');
+O.forEach(function (o) {
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.style.margin = '0';
+  b.innerHTML = '<b>' + o[0] + '</b>' + o[1];
+  b.addEventListener('click', function () {
+    box.querySelectorAll('button').forEach(function (x) { x.classList.remove('is-right', 'is-wrong'); });
+    var ok = o[0] === 'B'; b.classList.add(ok ? 'is-right' : 'is-wrong');
+    var fb = document.getElementById('fb'); fb.hidden = false; fb.className = 'tt-feedback ' + (ok ? 'ok' : 'no'); fb.textContent = (ok ? 'Bien guiado. ' : 'Piénsalo otra vez. ') + o[2];
+    if (ok) TT.complete();
+  });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video · Capítulo 4, Ciclos · Teacher Training Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" aria-label="Video">
+<header class="tt-head">
+  <span class="tt-momento tt-momento--entender"><span class="tt-icon" aria-hidden="true">lightbulb</span>Entender · Video</span>
+  <span class="tt-where">Capítulo 4 · Ciclos · Recurso 1 de 9 <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span>
+</header>
+<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px">
+  <div class="tt-photo" style="border-radius:16px;display:grid;place-items:center">
+    <img src="../../assets/img/video-docente-tiza.jpg" alt="" style="opacity:.55">
+    <button type="button" class="tt-play" id="play" aria-label="Reproducir el video"><span class="tt-icon" style="font-size:44px" aria-hidden="true">play_arrow</span></button>
+    <span style="position:absolute;left:16px;bottom:14px;font:600 13px/18px var(--font-body);color:#fff;background:rgba(15,30,61,.7);padding:4px 10px;border-radius:999px">3:00 · Con subtítulos</span>
+    <span id="aviso" hidden style="position:absolute;left:16px;top:14px;right:16px;font:500 13px/18px var(--font-body);color:#fff;background:rgba(15,30,61,.85);padding:8px 12px;border-radius:10px">Aquí irá el video del capítulo, alojado en el servidor de Arukay (pendiente de grabar).</span>
+  </div>
+  <div class="tt-card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+    <h2 class="tt-h3">El ciclo que suma los precios</h2>
+    <p class="tt-small">Sofía quiere el total de su compra en la tienda virtual sin sumar a mano.</p>
+    <p class="tt-eyebrow" style="margin:6px 0 0">Partes del video</p>
+    <button type="button" class="tt-opt" style="margin:0;padding:8px 12px"><b class="tt-mono" style="font-size:13px">0:00</b>El problema</button>
+    <button type="button" class="tt-opt" style="margin:0;padding:8px 12px"><b class="tt-mono" style="font-size:13px">0:50</b>El ciclo for</button>
+    <button type="button" class="tt-opt" style="margin:0;padding:8px 12px"><b class="tt-mono" style="font-size:13px">1:40</b>range paso a paso</button>
+    <button type="button" class="tt-opt" style="margin:0;padding:8px 12px"><b class="tt-mono" style="font-size:13px">2:30</b>El error típico</button>
+  </div>
+</div>
+</main>
+<script src="../../assets/teacher-training.js"></script>
+<script>
+TT.init({ curso: 'python1', capitulo: 4, recurso: 1 });
+document.querySelectorAll('#play, .tt-opt').forEach(function (b) { b.addEventListener('click', function () { document.getElementById('aviso').hidden = false; TT.complete(); }); });
+</script>
+</body>
+</html>
