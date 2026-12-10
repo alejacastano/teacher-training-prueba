@@ -54,23 +54,47 @@ html,body{margin:0;height:100%;background:var(--surface);overflow:hidden}
 .bv__falta{position:absolute;left:16px;bottom:56px;margin:0;background:rgba(15,30,61,.8);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px/18px var(--font-body)}
 .bv h1{font-size:34px!important;line-height:40px!important;text-wrap:balance}
 @media (max-width:1023px){.bv h1{font-size:27px!important;line-height:32px!important}.bv{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}}
+.vc{box-sizing:border-box;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:auto minmax(0,1fr);gap:14px 28px;padding:20px 28px 22px 40px;font-family:var(--font-body);color:var(--ink)}
+.vc__sep{grid-column:1/-1;margin:0}
+.vc__video{grid-column:2;grid-row:2;position:relative;align-self:center;width:100%;max-height:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:var(--shadow-lift)}
+.vc__video video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.vc__der{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0;min-height:0}
+.vc h1{font:700 28px/33px var(--font-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.vc .bv__aru .tt-pet{width:58px;height:64px}
+.vc .bv__nota{padding:8px 14px}.vc .bv__nota p{font-size:14px;line-height:20px}
+.vc__tips{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-card)}
+.vc__tt{margin:0 0 8px;font:600 15px/20px var(--font-display);color:var(--entender)}
+.vc__tips ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vc__tips li{display:flex;gap:10px;align-items:center;font:400 13px/18px var(--font-body);color:var(--ink-muted)}
+.vc__tips b{color:var(--ink);font-weight:600}
+.vc .bv__chip{width:30px;height:30px;border-radius:9px}.vc .bv__chip .tt-icon{font-size:18px}
+@media (max-width:1023px){.vc{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px 18px;padding:16px 20px 18px 24px}.vc h1{font-size:22px;line-height:27px}.vc__tips li{font-size:12.5px;line-height:17px}.vc .bv__nota p{font-size:13px;line-height:18px}}
+@media (max-height:320px){.vc__tips{display:none}}
 </style>
 </head>
 <body>
-<main class="bv" aria-label="Bienvenida al curso">
- <section class="bv__izq">
-  <div class="tt-sep" role="presentation"><span>Video de bienvenida</span></div>
+<main class="vc" aria-label="Video de bienvenida">
+ <div class="tt-sep vc__sep" role="presentation"><span>Video de bienvenida · 2 min</span></div>
+ <div class="vc__video">
+  <video id="vid" controls preload="metadata" playsinline poster="../../assets/img/video-docente-tiza.jpg"></video>
+  <p class="bv__falta" id="falta" hidden>Aquí va el video de bienvenida.</p>
+ </div>
+ <section class="vc__der">
   <h1>¡Bienvenidos al Teacher Training de Python Nivel 1!</h1>
+  <div class="vc__tips">
+   <p class="vc__tt">Para aprovecharlo al máximo</p>
+   <ul>
+    <li><span class="bv__chip c1"><span class="tt-icon" aria-hidden="true">alt_route</span></span><span><b>Elige tu orden.</b> Los 4 capítulos de conceptos se toman en el orden que prefieras.</span></li>
+    <li><span class="bv__chip c2"><span class="tt-icon" aria-hidden="true">code</span></span><span><b>Resuelve los retos.</b> Son los mismos que harán tus estudiantes.</span></li>
+    <li><span class="bv__chip c3"><span class="tt-icon" aria-hidden="true">smart_toy</span></span><span><b>Prepara con Tutor Kay.</b> Pídele ejemplos y preguntas para tu clase.</span></li>
+   </ul>
+  </div>
   <div class="bv__aru" role="note" aria-label="Nota de Aru">
    <div class="tt-pet" data-estado="saluda" id="aru"></div>
    <div class="bv__nota"><b><span class="tt-icon" aria-hidden="true">sticky_note_2</span>Nota de Aru</b>
     <p>Antes de comenzar, te invito a ver el video de bienvenida al curso y cómo aprovecharlo al máximo en tu práctica docente.</p></div>
   </div>
  </section>
- <div class="bv__video">
-  <video id="vid" controls preload="metadata" playsinline poster="../../assets/img/video-docente-tiza.jpg"></video>
-  <p class="bv__falta" id="falta" hidden>Aquí va el video de bienvenida.</p>
- </div>
 </main>
 <script src="../../assets/buho.js"></script>
 <script>
