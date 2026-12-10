@@ -422,7 +422,7 @@
     $('#barra').style.width = Math.round(p.hechos / p.total * 100) + '%';
     $('#cuenta').textContent = p.hechos + ' de ' + p.total + ' recursos';
     if (p.hechos > 0 && p.siguiente) $('#continua').innerHTML = ico('play_circle', 'font-size:18px;color:var(--entender)') + '<span><strong>Continúa donde ibas:</strong> recurso ' + p.siguiente.n + ', ' + esc(p.siguiente.nombre) + '.</span>';
-    else if (p.total && p.hechos >= p.total) $('#continua').innerHTML = ico('check_circle', 'font-size:18px;color:var(--success)') + '<span><strong>Completaste el capítulo.</strong> Puedes repasar cuando quieras.</span>';
+    else if (p.total && p.hechos >= p.total) $('#continua').innerHTML = ico('check_circle', 'font-size:18px;color:var(--success)') + '<span><strong>Completaste el capítulo.</strong> Puedes volver a cualquier recurso para profundizar cuando quieras.</span>';
     var enCapitulo = false; try { enCapitulo = window.parent !== window && !!window.parent.document.querySelector('.cc'); } catch (e) {}
     if (enCapitulo && !(p.hechos > 0)) $('#continua').innerHTML = ico('touch_app', 'font-size:18px') + 'Toca un recurso de la ruta o usa el botón Empezar.';
   };
@@ -531,7 +531,7 @@
       $('#nx').addEventListener('click', function () { if (i < q.length - 1) { i++; pinta(); } else fin(); });
     }
     function fin() {
-      $('#izq').innerHTML = '<p class="tt-eyebrow" style="margin:0">Resultado</p><h2 class="tt-cover-h1" style="font-size:44px;line-height:50px">' + aciertos + ' de ' + q.length + '</h2><p class="tt-text">' + (aciertos === q.length ? 'Lo tienes claro. Sigue con Practicar.' : 'Repasa las tarjetas o la infografía y vuelve a intentarlo cuando quieras.') + '</p>' + pausa();
+      $('#izq').innerHTML = '<p class="tt-eyebrow" style="margin:0">Resultado</p><h2 class="tt-cover-h1" style="font-size:44px;line-height:50px">' + aciertos + ' de ' + q.length + '</h2><p class="tt-text">' + (aciertos === q.length ? 'Lo tienes claro. Sigue con Practicar.' : 'Vuelve a las tarjetas o a la infografía para consolidar la idea, y luego inténtalo de nuevo.') + '</p>' + pausa();
       $('#der').innerHTML = '<div class="tt-row" style="height:100%;align-items:center;justify-content:center"><button type="button" class="tt-btn tt-btn--secondary" id="rep">' + ico('replay') + 'Repetir el quiz</button></div>';
       $('#rep').addEventListener('click', function () { i = 0; aciertos = 0; pinta(); }); terminar(d.cierraMomento);
     }
