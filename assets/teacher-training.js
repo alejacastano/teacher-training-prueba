@@ -364,18 +364,54 @@
   };
 
   /* ===== Capítulo ===== */
+  /* Ruta del capítulo: grupos de recursos (índices desde 1), con tiempo. Se puede sobrescribir con d.ruta. */
+  function rutaDe(d) {
+    if (d.ruta) return d.ruta;
+    if (d.kay) return [
+      { t: 'Conoce a Tutor Kay', i: 'smart_toy', c: 'kay', r: [1, 2], min: 5 },
+      { t: 'Míralo en acción', i: 'play_circle', c: 'entender', r: [3], min: 4 },
+      { t: 'Pídele tú', i: 'edit_note', c: 'practicar', r: [4, 5], min: 6 }];
+    if (d.stem) return [
+      { t: 'Empatizar', f: 'empatizar', r: [1], min: 10 }, { t: 'Definir', f: 'definir', r: [2], min: 10 },
+      { t: 'Idear', f: 'idear', r: [3], min: 20 }, { t: 'Prototipar', f: 'prototipar', r: [4, 5], min: 15 },
+      { t: 'Evaluar', f: 'evaluar', r: [6], min: 10 }];
+    return [
+      { m: 'entender', r: [1, 2, 3], min: 15 }, { m: 'fijar', r: [4, 5], min: 10 },
+      { m: 'practicar', r: [6, 7], min: 15 }, { m: 'mediar', r: [8, 9, 10], min: 10 }];
+  }
   P.portada = function (d, root) {
-    var chips = d.kay ? [['bug_report', 'Encuentra errores'], ['exercise', 'Crea ejercicios'], ['help', 'Resuelve dudas']].map(function (x) { return '<span class="tt-momento tt-momento--kay">' + ico(x[0]) + x[1] + '</span>'; }).join('') : d.stem ? FASES.map(function (f) { return '<span class="tt-fase" style="flex:none"><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('')
-      : ['entender', 'fijar', 'practicar', 'mediar'].map(function (k) { return '<span class="tt-momento tt-momento--' + k + '">' + ico(MOMENTOS[k][1]) + MOMENTOS[k][0] + '</span>'; }).join('');
-    root.innerHTML = '<div class="tt-body tt-bleed" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px">' +
-      '<div class="tt-col" style="padding:28px 0 24px 40px;justify-content:center"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
+    var hechos = (function () { try { return (JSON.parse(localStorage.getItem('tt:' + d.curso + ':c' + d.capitulo)) || {}).done || []; } catch (e) { return []; } })();
+    var nombres = d.recursos || [];
+    var ruta = rutaDe(d);
+    var filas = ruta.map(function (g, k) {
+      var nom = g.m ? MOMENTOS[g.m][0] : g.t, icono = g.m ? MOMENTOS[g.m][1] : (g.i || 'flag');
+      var chip = g.f ? '<span class="tt-ruta2__chip tt-ruta2__chip--fase" style="background:var(--dt-' + g.f + ')">' + ico('flag') + '</span>' : '<span class="tt-ruta2__chip tt-ruta2__chip--' + (g.m || g.c) + '">' + ico(icono) + '</span>';
+      var n = g.r.filter(function (x) { return hechos.indexOf(x) >= 0; }).length, listo = n === g.r.length;
+      var det = g.r.map(function (x) { var ok = hechos.indexOf(x) >= 0; return '<span class="tt-ruta2__rec' + (ok ? ' ok' : '') + '">' + (ok ? ico('check') : '<b>' + x + '</b>') + esc(nombres[x - 1] || ('Recurso ' + x)) + '</span>'; }).join('');
+      return '<li class="tt-ruta2__fila' + (listo ? ' listo' : '') + '"><button type="button" class="tt-ruta2__btn" aria-expanded="false" aria-controls="rd' + k + '">' + chip +
+        '<span class="tt-ruta2__nom">' + esc(nom) + '<small>' + g.r.length + (g.r.length === 1 ? ' recurso' : ' recursos') + ' · ' + g.min + ' min</small></span>' +
+        '<span class="tt-ruta2__est">' + (listo ? ico('check_circle') : n + '/' + g.r.length) + '</span>' + '<span class="tt-icon tt-ruta2__flecha" aria-hidden="true">expand_more</span>' + '</button>' +
+        '<div class="tt-ruta2__det" id="rd' + k + '" hidden>' + det + '</div></li>';
+    }).join('');
+    root.classList.add('es-intro');
+    root.innerHTML = '<div class="tt-body tt-bleed tt-capx tt-introx' + (d.stem ? ' es-stem' : '') + '">' +
+      '<div class="tt-capx__izq"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
       '<p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + (d.stem ? 'Parte 2 · ' : '') + 'Capítulo ' + d.capitulo + (d.sesiones ? ' · ' + esc(d.sesiones) : '') + '</p>' +
-      '<h1 class="tt-cover-h1">' + esc(d.capituloNombre) + '</h1><p class="tt-text" style="font-size:17px;line-height:27px;max-width:440px">' + rt(d.promesa) + '</p>' +
-      '<div class="tt-row" style="gap:8px">' + chips + '</div>' +
-      '<div style="display:flex;align-items:center;gap:12px;max-width:440px"><div class="tt-progreso" style="flex:1"><div id="barra" style="width:0%"></div></div><span id="cuenta" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)"></span></div>' +
-      '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'Baja por la página: los recursos están en orden. Tu avance se guarda en este navegador.</p></div>' +
-      '<div class="tt-photo"><img src="' + esc(img(d.foto)) + '" alt=""></div></div>';
-    var p = TT.progress({ curso: d.curso, capitulo: d.capitulo }, d.recursos);
+      '<h1 class="tt-introx__h1">' + esc(d.capituloNombre) + '</h1><p class="tt-capx__res">' + rt(d.promesa) + '</p>' +
+      '<div style="display:flex;align-items:center;gap:12px;max-width:460px"><div class="tt-progreso" style="flex:1"><div id="barra" style="width:0%"></div></div><span id="cuenta" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)"></span></div>' +
+      '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('arrow_downward', 'font-size:18px') + 'Baja por la página: los recursos están en este orden.</p>' +
+      '<div class="tt-nota-slot"></div></div>' +
+      '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto)) + '" alt=""></div>' +
+      '<div class="tt-capx__panel tt-ruta2"><p class="tt-capx__ptit">' + (d.stem ? 'Las 5 fases del proyecto' : 'Ruta del capítulo') + '</p><ul>' + filas + '</ul></div></div></div>';
+    root.querySelectorAll('.tt-ruta2__btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var abrir = b.getAttribute('aria-expanded') !== 'true';
+        root.querySelectorAll('.tt-ruta2__btn').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); $('#' + o.getAttribute('aria-controls')).hidden = true; });
+        if (abrir) { b.setAttribute('aria-expanded', 'true'); $('#' + b.getAttribute('aria-controls')).hidden = false; }
+        root.classList.toggle('ruta-abierta', abrir);
+      });
+    });
+    var p = TT.progress({ curso: d.curso, capitulo: d.capitulo }, nombres);
     $('#barra').style.width = Math.round(p.hechos / p.total * 100) + '%';
     $('#cuenta').textContent = p.hechos + ' de ' + p.total + ' recursos';
     if (p.hechos > 0 && p.siguiente) $('#continua').innerHTML = ico('play_circle', 'font-size:18px;color:var(--entender)') + '<span><strong>Continúa donde ibas:</strong> recurso ' + p.siguiente.n + ', ' + esc(p.siguiente.nombre) + '.</span>';

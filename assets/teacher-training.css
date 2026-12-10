@@ -406,6 +406,35 @@ select.tt-input{appearance:auto;min-height:44px}
 [data-tema="pulso"] .es-capacidades .tt-sep span{color:var(--dt-evaluar)}
 @media (max-width:1023px){.es-capacidades .tt-capx__res{font-size:15px;line-height:23px}.es-capacidades .tt-capx__aprende p{font-size:14px;line-height:20px}}
 
+/* ===== Portada de capítulo: ruta del capítulo (menú de momentos) ===== */
+.tt-introx .tt-capx__foto{flex-basis:36%}
+.tt-introx.es-stem .tt-capx__foto{flex-basis:28%}
+.tt-ruta2{gap:8px;justify-content:center;padding-top:36px}
+.tt-ruta2 .tt-capx__ptit{font-size:17px;line-height:22px}
+.tt-ruta2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.tt-ruta2__btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:11px;padding:6px 10px 6px 6px;border-radius:12px;cursor:pointer;color:#fff;transition:background .2s}
+.tt-ruta2__btn:hover,.tt-ruta2__btn[aria-expanded=true]{background:rgba(255,255,255,.08)}
+.tt-ruta2__btn:focus-visible{outline:2px solid var(--dt-evaluar);outline-offset:1px}
+.tt-ruta2__chip{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.tt-ruta2__chip .tt-icon{font-size:19px}
+.tt-ruta2__chip--entender{background:var(--entender-tint);color:var(--entender)}.tt-ruta2__chip--fijar{background:var(--fijar-tint);color:var(--fijar-ink)}
+.tt-ruta2__chip--practicar{background:var(--practicar-tint);color:var(--practicar-ink)}.tt-ruta2__chip--mediar{background:#fff;color:var(--marino)}
+.tt-ruta2__chip--kay{background:var(--dt-evaluar);color:var(--marino)}.tt-ruta2__chip--fase{color:var(--marino)}
+.tt-ruta2__nom{flex:1;min-width:0;font:600 15px/19px var(--font-display)}
+.tt-ruta2__nom small{display:block;font:400 12.5px/16px var(--font-body);color:#b9c7e2}
+.tt-ruta2__est{font:600 12.5px/16px var(--font-body);color:#b9c7e2;min-width:28px;text-align:right}
+.tt-ruta2__fila.listo .tt-ruta2__est{color:var(--dt-prototipar)}.tt-ruta2__est .tt-icon{font-size:20px}
+.tt-ruta2__flecha{font-size:20px;color:#b9c7e2;transition:transform .2s}
+.tt-ruta2__btn[aria-expanded=true] .tt-ruta2__flecha{transform:rotate(180deg)}
+.tt-ruta2__det{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 6px 49px}
+.tt-ruta2__rec{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);color:#e7edf8;border-radius:999px;padding:3px 10px 3px 5px;font:500 12.5px/17px var(--font-body)}
+.tt-ruta2__rec b{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font:700 10.5px/1 var(--font-body)}
+.tt-ruta2__rec.ok{background:rgba(140,192,132,.22)}.tt-ruta2__rec .tt-icon{font-size:16px;color:var(--dt-prototipar)}
+/* Al abrir un momento, la foto cede espacio */
+.ruta-abierta .tt-introx .tt-capx__foto{flex-basis:28%;transition:flex-basis .25s}
+.tt-introx .tt-capx__foto{transition:flex-basis .25s}
+@media (max-width:1023px){.tt-ruta2__nom{font-size:14px}.tt-ruta2__nom small{font-size:12px}.tt-ruta2__det{padding-left:12px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
