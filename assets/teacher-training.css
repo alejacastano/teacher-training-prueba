@@ -522,3 +522,11 @@ html[data-tema="pulso"],html[data-tema="pulso"] body{background:var(--m-t,#f5f7f
 /* Búho sobrio: gestos más contenidos */
 .tt-pet[data-estado="celebra"] .tt-buho--sobrio .b-todo{animation:b-salta .5s cubic-bezier(.3,0,.5,1) 2 alternate}
 .tt-pet[data-estado="celebra"] .tt-buho--sobrio .b-ala--i{transform:rotate(38deg)}.tt-pet[data-estado="celebra"] .tt-buho--sobrio .b-ala--d{transform:rotate(-38deg)}
+
+/* Capacidades: la columna derecha está llena; la nota va abajo a la izquierda, compacta */
+.tt-guia--suelta.tt-guia--en-capacidades{left:32px;right:auto;bottom:10px;flex-direction:row}
+.tt-guia--en-capacidades .tt-guia__globo{max-width:500px}
+.clara--mascota .tt-guia--suelta.tt-guia--en-capacidades .tt-pet--head:has(.tt-buho){width:54px;height:60px}
+.tt-guia--suelta.tt-guia--en-capacidades{bottom:6px}
+/* Portadas: la nota no sale de la foto en pantallas angostas */
+.tt-guia--en-introduccion .tt-guia__globo,.tt-guia--en-portada .tt-guia__globo{max-width:min(340px,calc(45vw - 140px))}

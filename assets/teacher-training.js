@@ -769,7 +769,7 @@
     var el = document.createElement('div'); el.innerHTML = html; el.setAttribute('role', 'note'); el.setAttribute('aria-label', 'Nota de Clara, docente mentora');
     if (head && head.firstElementChild && head.firstElementChild.className.indexOf('tt-momento') >= 0 || head && head.firstElementChild && head.firstElementChild.className.indexOf('tt-eyebrow') >= 0) {
       el.className = 'tt-guia'; head.replaceChild(el, head.firstElementChild);
-    } else { el.className = 'tt-guia tt-guia--suelta'; root.appendChild(el); }
+    } else { el.className = 'tt-guia tt-guia--suelta tt-guia--en-' + d.plantilla; root.appendChild(el); }
     var v = document.documentElement.dataset.clara;
     if (v) variante(v, d, root, el, dice);
   }
