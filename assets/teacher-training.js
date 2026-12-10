@@ -320,6 +320,7 @@
       '<p class="tt-capx__res">' + rt(d.resumen) + '</p>' +
       '<div class="tt-capx__aprende"><p class="tt-capx__h2">¿Qué aprenderás?</p><p>' + rt(d.aprenderas) + '</p></div>' +
       '<p class="tt-capx__cap">' + ico('menu_book') + '<b>' + n + ' capítulos</b>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEAM')) + '<span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></p>' +
+      (d.metodologia ? '<p class="tt-capx__cap tt-capx__met">' + ico('neurology') + '<b>Metodología</b>' + esc(d.metodologia) + '</p>' : '') +
       '<div class="tt-nota-slot"></div></div>' +
       '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt=""></div>' +
       '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
@@ -338,14 +339,25 @@
     var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' };
     var FN = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
     var tira = '<ol class="tt-menu2__fases" aria-label="Fases del curso">' + FN.map(function (f, k) { var on = f[0] === 'idear' || f[0] === 'prototipar'; return '<li class="' + (on ? 'on' : '') + '" style="--f:var(--dt-' + f[0] + ')"><b>' + (k + 1) + '</b>' + f[1] + '</li>'; }).join('') + '</ol>';
+    function bandas() {
+      var out = '', ini = 0, NUM = { empatizar: 1, definir: 2, idear: 3, prototipar: 4, evaluar: 5 }, NOM = { idear: 'Idear', prototipar: 'Prototipar' };
+      for (var k = 1; k <= caps.length; k++) {
+        if (k === caps.length || caps[k].fase !== caps[ini].fase) {
+          var f = caps[ini].fase || 'idear';
+          out += '<p class="tt-menu2__banda" style="--f:var(--dt-' + f + ');grid-column:' + (ini + 1) + ' / ' + (k + 1) + '"><span>Fase ' + NUM[f] + ' · ' + (NOM[f] || f) + '</span></p>';
+          ini = k;
+        }
+      }
+      return out;
+    }
     root.classList.add('es-menu');
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Capítulos') +
       '<div class="tt-row" style="justify-content:space-between;align-items:center"><h2 class="tt-menu2__h">Elige por dónde empezar</h2>' + tira + '</div>' +
-      '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + caps.map(function (c, i) {
+      '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + bandas() + caps.map(function (c, i) {
         var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
         return '<article class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
           '<div class="tt-menu2__top">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="">' : '') +
-          '<span class="tt-menu2__num"><small>' + (c.fase === 'prototipar' ? 'Prototipar · ' : (c.fase === 'idear' ? 'Idear · ' : '')) + 'Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
+          '<span class="tt-menu2__num"><small>Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
           '<div class="tt-menu2__body"><h3>' + esc(c.titulo) + '</h3><p class="tt-menu2__ses">' + esc(c.sesiones) + '</p>' +
           (c.pregunta ? '<p class="tt-menu2__q">' + esc(c.pregunta) + '</p>' : '') +
           '<div class="tt-progreso" title="' + pc + ' %"><div style="width:' + pc + '%"></div></div>' +

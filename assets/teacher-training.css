@@ -528,6 +528,16 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-check2__lista input:checked+span{color:var(--ink-muted);text-decoration:line-through}
 @media (max-width:1023px){.tt-reco2{gap:14px}.tt-reco2__p{font-size:11.5px}.tt-reco2__b p{font-size:13.5px;line-height:19px}.tt-reco2__t{font-size:18px}}
 
+/* Menú: bandas de fase del Design Thinking sobre los capítulos */
+.tt-menu2{grid-template-rows:auto minmax(0,1fr);row-gap:8px}
+.tt-menu2__banda{grid-row:1;margin:0;display:flex;align-items:center;gap:8px;font:700 12px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tt-menu2__banda::before,.tt-menu2__banda::after{content:"";flex:1;height:3px;border-radius:3px;background:var(--f)}
+.tt-menu2__banda span{flex:none;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--f) 30%,#fff)}
+.tt-menu2__c{grid-row:2}
+.tt-menu2__top{height:92px}
+.tt-capx__met b{white-space:nowrap}
+@media (max-width:1023px){.tt-menu2__banda{font-size:10.5px}.tt-menu2__top{height:78px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
