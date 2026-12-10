@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="pulso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz rápido · Capítulo 3, Funciones, métodos y listas · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Quiz rápido · Capítulo 3, Funciones, métodos y listas · Python Nivel 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-pulso",
+ "cursoNombre": "Python Nivel 1",
+ "linea": "script",
+ "capitulo": 3,
+ "capituloNombre": "Funciones, métodos y listas",
+ "plantilla": "quiz",
+ "nombre": "Quiz rápido",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "preguntas": [
+  {
+   "enunciado": "¿Qué imprime este código?",
+   "visual": {
+    "codigo": "nombre = \"Sofía Gómez\"\nprint(nombre.split()[0][0])"
+   },
+   "opciones": [
+    "S",
+    "Sofía",
+    "G",
+    "Da error"
+   ],
+   "correcta": 0,
+   "porque": "`split()` da la lista, `[0]` toma \"Sofía\" y el segundo `[0]` su primera letra."
+  },
+  {
+   "enunciado": "¿Qué imprime este código?",
+   "visual": {
+    "codigo": "compras = [\"pan\", \"café\"]\ncompras.append(\"leche\")\nprint(len(compras))"
+   },
+   "opciones": [
+    "2",
+    "3",
+    "4",
+    "leche"
+   ],
+   "correcta": 1,
+   "porque": "`append` agrega un elemento: ahora son 3."
+  },
+  {
+   "enunciado": "¿Qué imprime este código?",
+   "visual": {
+    "codigo": "notas = (3.5, 4.0, 4.5)\nprint(max(notas) - min(notas))"
+   },
+   "opciones": [
+    "1.0",
+    "4.5",
+    "12.0",
+    "Da error porque es tupla"
+   ],
+   "correcta": 0,
+   "porque": "`max` es 4.5 y `min` es 3.5. Leer una tupla está permitido; cambiarla no."
+  }
+ ],
+ "clara": "La pregunta 1 encadena tres pasos: resuélvela de adentro hacia afuera.",
+ "recurso": 5,
+ "total": 10
+}
+</script>
+<script src="../../assets/teacher-training.js"></script>
+</body>
+</html>

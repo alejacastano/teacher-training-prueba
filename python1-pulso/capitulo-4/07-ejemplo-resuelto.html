@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="pulso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo resuelto · Capítulo 4, Ciclos · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Ejemplo resuelto · Capítulo 4, Ciclos · Python Nivel 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-pulso",
+ "cursoNombre": "Python Nivel 1",
+ "linea": "script",
+ "capitulo": 4,
+ "capituloNombre": "Ciclos",
+ "plantilla": "ejemplo",
+ "nombre": "Ejemplo resuelto",
+ "momento": "practicar",
+ "problema": "Sumar los precios de 3 productos de la tienda virtual.",
+ "visual": {
+  "codigo": "precios = [3500, 2200, 7800]\ntotal = 0\nfor p in precios:\n    total = total + p\nprint(\"Total:\", total)"
+ },
+ "pasos": [
+  {
+   "titulo": "Guarda los precios en una lista",
+   "texto": "Una sola variable guarda los tres valores, en orden.",
+   "marcar": [
+    1
+   ]
+  },
+  {
+   "titulo": "Empieza el total en cero",
+   "texto": "Antes del ciclo, `total` vale 0. Si lo pones dentro, se borra en cada vuelta.",
+   "marcar": [
+    2
+   ]
+  },
+  {
+   "titulo": "Recorre la lista",
+   "texto": "En cada vuelta, `p` toma un precio: 3500, luego 2200, luego 7800.",
+   "marcar": [
+    3
+   ]
+  },
+  {
+   "titulo": "Suma en cada vuelta",
+   "texto": "La línea con sangría se repite: el total crece 3500 → 5700 → 13500.",
+   "marcar": [
+    4
+   ]
+  },
+  {
+   "titulo": "Muestra el resultado",
+   "texto": "Sin sangría, se ejecuta una sola vez al terminar: **Total: 13500**.",
+   "marcar": [
+    5
+   ]
+  }
+ ],
+ "clara": "Mira dónde está `total = 0`: dentro del ciclo se borraría en cada vuelta.",
+ "recurso": 6,
+ "total": 10
+}
+</script>
+<script src="../../assets/teacher-training.js"></script>
+</body>
+</html>
