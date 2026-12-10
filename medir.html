@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Medir iframe</title>
+<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#0f1e3d;color:#fff}
+body{display:grid;place-items:center;text-align:center;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 100px)}
+b{display:block;font-size:72px;line-height:1;color:#f5ce3e}p{margin:8px 0;font-size:18px}small{opacity:.7}</style></head>
+<body><div><p>Alto de este iframe</p><b id="h">…</b><p>Ancho: <span id="w">…</span> px</p><small>Las líneas marcan cada 100 px</small></div>
+<script>function m(){h.textContent=innerHeight+' px';w.textContent=innerWidth}m();addEventListener('resize',m)</script></body></html>
