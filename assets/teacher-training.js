@@ -534,7 +534,7 @@
       var x = s[i]; vistos[i] = 1;
       if (x.pantalla) { $('#cimg').hidden = true; var pv = $('#cpant') || (function () { var e = document.createElement('div'); e.id = 'cpant'; e.className = 'tt-car__pant'; $('.tt-car__foto').insertBefore(e, $('#cp')); return e; })();
         pv.innerHTML = '<div class="tt-car__pcab"><span>' + esc(x.pantalla.sesion) + '</span><b>' + esc(x.pantalla.titulo) + '</b></div><ul>' + x.pantalla.lineas.map(function (l) { return '<li>' + rt(l) + '</li>'; }).join('') + '</ul>' + (x.pantalla.marca ? '<span class="tt-car__marca">' + ico('ads_click', 'font-size:16px') + esc(x.pantalla.marca) + '</span>' : ''); }
-      else { $('#cimg').hidden = false; $('#cimg').src = img(x.foto); }
+      else { $('#cimg').hidden = false; $('#cimg').src = img(x.foto); $('#cimg').classList.toggle('ajustar', !!x.ajustar); }
       root.querySelectorAll('.tt-car__dots button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
       $('#cpan').innerHTML = '<p class="tt-eyebrow" style="margin:0">' + (i + 1) + ' de ' + s.length + '</p><h3 class="tt-reco2__t" style="font-size:20px">' + rt(x.titulo) + '</h3>' +
         '<ul class="tt-car__lista">' + x.puntos.map(function (p) { return '<li>' + rt(p) + '</li>'; }).join('') + '</ul>' +
