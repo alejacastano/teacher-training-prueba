@@ -1189,6 +1189,7 @@
     root.classList.add('clara--' + v);
     var estado = { tarjetas: 'piensa', quiz: 'piensa', caso: 'piensa', quizintro: 'piensa', fase: 'piensa', medio: 'senala', infografia: 'senala', mapa: 'senala', ejemplo: 'senala', reto: 'senala', menu: 'senala', introduccion: 'saluda', portada: 'saluda', videointro: 'saluda', fin: 'celebra' }[d.plantilla] || '';
     if (v === 'mascota-cabeza') {
+      if (!dice || !String(dice).trim()) dice = 'Aquí estoy si me necesitas. Tu avance se guarda solo.';
       var mm2 = document.documentElement.dataset.momento, momEl2 = el.querySelector('.tt-guia__mom');
       var hc = document.createElement('div'); hc.className = 'tt-aruf tt-aruf--cab'; hc.setAttribute('tabindex', '0'); hc.setAttribute('role', 'note'); hc.setAttribute('aria-label', 'Nota de ' + m.nombre + ': ' + String(dice).replace(/[*`]/g, ''));
       hc.innerHTML = '<div class="tt-pet" data-estado="' + estado + '">' + m.svg + '</div><span class="tt-aruf__aviso" aria-hidden="true"></span>' +
