@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="pulso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo resuelto · Capítulo 3, Funciones, métodos y listas · Python 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Ejemplo resuelto · Capítulo 3, Funciones, métodos y listas · Python 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-pulso",
+ "cursoNombre": "Python 1",
+ "linea": "script",
+ "capitulo": 3,
+ "capituloNombre": "Funciones, métodos y listas",
+ "plantilla": "ejemplo",
+ "nombre": "Ejemplo resuelto",
+ "momento": "practicar",
+ "problema": "Normalizar un nombre para una base de datos (sesión 10).",
+ "visual": {
+  "codigo": "nombre_completo = \"Sofía Gómez\"\nnombre_completo = nombre_completo.lower()\nprimer_nombre = nombre_completo.split()[0]\ninicial = primer_nombre[0]\nlargo = len(nombre_completo)\nformateado = nombre_completo.replace(\" \", \"_\")\nprint(inicial, largo, formateado)"
+ },
+ "pasos": [
+  {
+   "titulo": "Guarda el nombre",
+   "texto": "En la guía llega con `input()`.",
+   "marcar": [
+    1
+   ]
+  },
+  {
+   "titulo": "Todo en minúsculas",
+   "texto": "`lower()` normaliza: **sofía gómez**. Se guarda en la misma variable.",
+   "marcar": [
+    2
+   ]
+  },
+  {
+   "titulo": "Separa y toma el primero",
+   "texto": "`split()` da una lista y `[0]` toma **sofía**.",
+   "marcar": [
+    3
+   ]
+  },
+  {
+   "titulo": "La inicial y el largo",
+   "texto": "`[0]` sobre un texto da su primera letra; `len()` cuenta 11 caracteres.",
+   "marcar": [
+    4,
+    5
+   ]
+  },
+  {
+   "titulo": "Reemplaza y muestra",
+   "texto": "Resultado: **s 11 sofía_gómez**.",
+   "marcar": [
+    6,
+    7
+   ]
+  }
+ ],
+ "clara": "Es la solución de la sesión 10 paso a paso: tenla a mano en esa clase.",
+ "recurso": 6,
+ "total": 10
+}
+</script>
+<script src="../../assets/teacher-training.js"></script>
+</body>
+</html>
