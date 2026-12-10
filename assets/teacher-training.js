@@ -742,7 +742,7 @@
   var DICE = {
     introduccion: 'Soy Clara, docente mentora. No soy un chat: te dejo una nota útil en cada pantalla. Para preguntar, usa **Tutor Kay**.',
     capacidades: 'Al final de cada capítulo vas a poder hacer esto con tus estudiantes.',
-    videointro: 'Un minuto para que sepas qué te espera.',
+    videointro: 'Antes de comenzar, te invito a ver el video de bienvenida al curso y cómo aprovecharlo al máximo en tu práctica docente.',
     menu: 'Empieza por el capítulo que más te inquiete. No hay un orden obligatorio.',
     quizintro: 'Sin tiempo y sin trampas: aquí vemos si ya sabes guiar.',
     fin: '¡Lo lograste! Tu certificado ya está listo.',
