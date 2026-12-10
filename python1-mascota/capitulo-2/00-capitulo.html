@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 2 · Condicionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
+.cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
+/* Barra lateral */
+.cc__lado{background:var(--marino);color:#fff;display:flex;flex-direction:column;min-height:0;position:relative;z-index:2}
+.cc__cab{padding:16px 18px 10px}
+.cc__cap{margin:0;font:700 11.5px/15px var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--dt-evaluar)}
+.cc__tit{margin:3px 0 0;font:700 21px/25px var(--font-display)}
+.cc__prog{display:flex;align-items:center;gap:8px;margin-top:9px;font:600 12px/16px var(--font-body);color:#b9c7e2}
+.cc__barra{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.cc__barra i{display:block;height:100%;width:0;background:var(--dt-prototipar);border-radius:3px;transition:width .4s}
+.cc__lista{flex:1;min-height:0;overflow-y:auto;padding:4px 10px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.cc__grupo{margin:8px 0 2px;padding:0 8px;display:flex;align-items:center;gap:7px;font:700 11px/15px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#b9c7e2}
+.cc__grupo i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.cc__item{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;cursor:pointer;font:500 13.5px/18px var(--font-body);color:#e7edf8;transition:background .2s}
+.cc__item:hover{background:rgba(255,255,255,.08)}
+.cc__item:focus-visible{outline:2px solid var(--dt-evaluar)}
+.cc__item[aria-current=step]{background:#fff;color:var(--marino);font-weight:700}
+.cc__dot{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.35);font:700 10.5px/1 var(--font-body)}
+.cc__item[aria-current=step] .cc__dot{border-color:var(--g,var(--entender));background:var(--g,var(--entender));color:#fff}
+.cc__item.ok .cc__dot{border-color:var(--dt-prototipar);background:var(--dt-prototipar);color:var(--marino)}
+.cc__dot .tt-icon{font-size:14px}
+.cc__nota{margin:0 12px 10px;background:#fffbea;color:var(--ink);border-radius:14px;padding:10px 12px;border-left:4px solid var(--dt-idear);font:500 13px/18px var(--font-body);max-height:132px;overflow:auto}
+.cc__nota b{display:block;font:700 11px/15px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#6b5200;margin-bottom:2px}
+.cc__nota:empty{display:none}
+.cc__nav{display:flex;gap:8px;padding:0 12px 12px}
+.cc__btn{all:unset;box-sizing:border-box;flex:1;display:inline-flex;justify-content:center;align-items:center;gap:4px;min-height:40px;border-radius:999px;cursor:pointer;font:600 14px/1 var(--font-body)}
+.cc__btn--sig{background:var(--practicar);color:#fff}.cc__btn--sig:hover{filter:brightness(1.08)}
+.cc__btn--ant{border:1.5px solid rgba(255,255,255,.35);color:#fff;flex:0 0 44px}
+.cc__btn[disabled]{opacity:.35;pointer-events:none}
+.cc__btn:focus-visible{outline:2px solid var(--dt-evaluar);outline-offset:2px}
+/* Recurso */
+.cc__vista{position:relative;min-width:0;background:var(--surface)}
+.cc__vista iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1;transition:opacity .25s}
+.cc__vista iframe.sale{opacity:0}
+.cc__pie{position:absolute;right:16px;bottom:12px;z-index:3;display:none}
+/* Pantallas más angostas: barra lateral compacta */
+@media (max-width:1180px){.cc{grid-template-columns:240px minmax(0,1fr)}.cc__tit{font-size:18px;line-height:22px}.cc__item{font-size:12.5px}.cc__nota{font-size:12px;line-height:17px;max-height:110px}}
+@media (max-width:980px){.cc{grid-template-columns:200px minmax(0,1fr)}.cc__nota{display:none}}
+@media (prefers-reduced-motion:reduce){.cc *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cc">
+ <nav class="cc__lado" aria-label="Ruta del capítulo">
+  <div class="cc__cab"><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
+   <div class="cc__prog"><div class="cc__barra"><i id="barra"></i></div><span id="cuenta"></span></div></div>
+  <div class="cc__lista" id="lista"></div>
+  <div class="cc__nota" id="nota" aria-live="polite"></div>
+  <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
+   <button class="cc__btn cc__btn--sig" id="sig" type="button"><span id="sigtxt">Siguiente</span><span class="tt-icon" aria-hidden="true">arrow_forward</span></button></div>
+ </nav>
+ <main class="cc__vista" id="vista"><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe></main>
+</div>
+<script type="application/json" id="cc-datos">{"curso": "python1-mascota", "cursoNombre": "Python Nivel 1", "capitulo": 2, "nombre": "Condicionales", "pregunta": "¿Por qué mi programa responde siempre lo mismo?", "stem": false, "pasos": [{"f": "01-portada.html", "n": "Portada del capítulo", "m": "inicio", "t": ""}, {"f": "02-video.html", "n": "Video", "m": "entender", "t": ""}, {"f": "03-infografia.html", "n": "Infografía", "m": "entender", "t": ""}, {"f": "04-mapa-mental.html", "n": "Mapa mental", "m": "entender", "t": ""}, {"f": "05-tarjetas.html", "n": "Tarjetas de memoria", "m": "fijar", "t": ""}, {"f": "06-quiz-rapido.html", "n": "Quiz rápido", "m": "fijar", "t": ""}, {"f": "07-ejemplo-resuelto.html", "n": "Ejemplo resuelto", "m": "practicar", "t": ""}, {"f": "08-reto.html", "n": "Reto del curso", "m": "practicar", "t": ""}, {"f": "09-caso-de-aula.html", "n": "Caso de aula", "m": "mediar", "t": ""}, {"f": "10-comunidad.html", "n": "Comunidad", "m": "mediar", "t": ""}, {"f": "11-para-tu-clase.html", "n": "Para tu clase", "m": "mediar", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"]}}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('cc-datos').textContent), P = D.pasos;
+  var COL = { entender: 'var(--entender)', fijar: 'var(--fijar)', practicar: 'var(--practicar)', mediar: '#8fa3c9', kay: 'var(--dt-evaluar)', inicio: 'var(--dt-idear)' };
+  var KEY = 'tt:' + D.curso + ':c' + D.capitulo, POS = 'tt:' + D.curso + ':c' + D.capitulo + ':pos';
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  $('cap').textContent = (D.stem ? 'Parte 2 · ' : '') + 'Capítulo ' + D.capitulo;
+  $('tit').textContent = D.nombre;
+  function grupoDe(m) {
+    if (m === 'inicio') return ['Inicio', COL.inicio];
+    if (m.indexOf('fase-') === 0) { var f = m.slice(5); return [f.charAt(0).toUpperCase() + f.slice(1), 'var(--dt-' + f + ')']; }
+    var x = D.momentos[m]; return [x ? x[0] : m, COL[m] || 'var(--entender)'];
+  }
+  var html = '', ult = null;
+  P.forEach(function (p, i) {
+    var g = grupoDe(p.m);
+    if (g[0] !== ult) { html += '<p class="cc__grupo" style="--g:' + g[1] + '"><i></i>' + esc(g[0]) + '</p>'; ult = g[0]; }
+    html += '<button type="button" class="cc__item" data-i="' + i + '" style="--g:' + g[1] + '"><span class="cc__dot">' + (i === 0 ? '<span class="tt-icon">flag</span>' : i) + '</span>' + esc(p.n) + '</button>';
+  });
+  $('lista').innerHTML = html;
+  var botones = [].slice.call(document.querySelectorAll('.cc__item'));
+  function hechos() { try { return (JSON.parse(localStorage.getItem(KEY)) || {}).done || []; } catch (e) { return []; } }
+  function pintar() {
+    var h = hechos(), total = P.length - 1, n = 0;
+    botones.forEach(function (b, i) { var ok = i > 0 && h.indexOf(i) >= 0; b.classList.toggle('ok', ok); if (ok) { n++; b.querySelector('.cc__dot').innerHTML = '<span class="tt-icon">check</span>'; } else if (i > 0) b.querySelector('.cc__dot').textContent = i; });
+    $('barra').style.width = Math.round(n / total * 100) + '%'; $('cuenta').textContent = n + ' de ' + total;
+  }
+  var actual = -1;
+  function ir(i, foco) {
+    i = Math.max(0, Math.min(P.length - 1, i)); if (i === actual) return; actual = i;
+    var m = $('marco'); m.classList.add('sale');
+    setTimeout(function () { m.src = P[i].f; }, 150);
+    m.onload = function () { m.classList.remove('sale'); escucharRuta(); };
+    botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    botones[i].scrollIntoView({ block: 'nearest' });
+    $('nota').innerHTML = P[i].t ? '<b>' + (i === 0 ? (D.pregunta || 'Para empezar') : 'Antes de empezar') + '</b>' + esc(P[i].t) : '';
+    $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1;
+    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? 'Fin del capítulo' : 'Siguiente');
+    try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
+    if (foco) botones[i].focus();
+    pintar();
+  }
+  /* La ruta dentro de la portada también navega: sus recursos se vuelven clicables */
+  function escucharRuta() {
+    try {
+      var doc = $('marco').contentDocument; if (!doc) return;
+      doc.querySelectorAll('.tt-ruta2__rec').forEach(function (r) {
+        var n = parseInt((r.querySelector('b') || {}).textContent, 10) || null;
+        if (!n) { var t = r.textContent.trim(); P.forEach(function (p, k) { if (k && t.indexOf(p.n) >= 0) n = k; }); }
+        if (!n) return; r.style.cursor = 'pointer'; r.title = 'Ir a este recurso'; r.tabIndex = 0;
+        r.addEventListener('click', function () { ir(n); });
+        r.addEventListener('keydown', function (e) { if (e.key === 'Enter') ir(n); });
+      });
+    } catch (e) {}
+  }
+  botones.forEach(function (b, i) { b.addEventListener('click', function () { ir(i); }); });
+  $('ant').addEventListener('click', function () { ir(actual - 1); });
+  $('sig').addEventListener('click', function () { ir(actual + 1); });
+  addEventListener('storage', function (e) { if (e.key === KEY) pintar(); });
+  setInterval(pintar, 2500);
+  var inicio = 0; try { var h = location.hash.match(/^#r(\d+)/); inicio = h ? +h[1] : (+localStorage.getItem(POS) || 0); } catch (e) {}
+  ir(inicio);
+})();
+</script>
+</body>
+</html>
