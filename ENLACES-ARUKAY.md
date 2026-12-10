@@ -12,7 +12,7 @@ Opción 1 · Pulso: carpeta `python1-pulso/`. Opción 2 · Guía con Aru: carpet
 - `<iframe src="https://alejacastano.github.io/teacher-training-prueba/python1-pulso/introduccion/02-capacidades.html" width="100%" height="540" style="border:0;display:block"></iframe>`
 
 ## Pestaña Video Intro
-- `<iframe src="https://alejacastano.github.io/teacher-training-prueba/python1-pulso/video-intro/01-video.html" width="100%" height="540" style="border:0;display:block"></iframe>`
+Sin iframe: video nativo de Arukay, con título y descripción en el texto editable.
 
 ## Pestaña Capítulos · Página 1 · Menú
 - `<iframe src="https://alejacastano.github.io/teacher-training-prueba/python1-pulso/capitulos/00-menu.html" width="100%" height="540" style="border:0;display:block"></iframe>`
