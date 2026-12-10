@@ -53,6 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc__lista{padding-top:0;padding-bottom:0}.cc__grupo{margin:5px 0 0;font-size:10.5px;line-height:14px}
 .cc__item{padding:3px 8px;font-size:13px;line-height:17px}.cc__dot{width:18px;height:18px;font-size:10px}
 .cc__nav{padding:8px 12px 10px}.cc__btn{min-height:38px}
+.cc__cab{padding:10px 18px 4px}.cc__grupo{margin:4px 0 0}.cc__item{padding:2px 8px;line-height:16px}.cc__dot{width:17px;height:17px}.cc__nav{padding:6px 12px 10px}.cc__btn{min-height:36px}
 </style>
 </head>
 <body>
@@ -66,31 +67,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
  </nav>
  <main class="cc__vista" id="vista"><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe></main>
 </div>
-<script type="application/json" id="cc-datos">{"curso": "python1-aru-flota", "cursoNombre": "Python Nivel 1", "capitulo": 3, "nombre": "Funciones, métodos y listas", "pregunta": "¿Diez veces el mismo código?", "stem": false, "pasos": [{"f": "01-portada.html", "n": "Bienvenida", "m": "inicio", "t": ""}, {"f": "02-video.html", "n": "Video", "m": "entender", "t": ""}, {"f": "03-infografia.html", "n": "Infografía", "m": "entender", "t": ""}, {"f": "04-mapa-mental.html", "n": "Mapa mental", "m": "entender", "t": ""}, {"f": "05-tarjetas.html", "n": "Tarjetas de memoria", "m": "fijar", "t": ""}, {"f": "06-quiz-rapido.html", "n": "Quiz rápido", "m": "fijar", "t": ""}, {"f": "07-ejemplo-resuelto.html", "n": "Ejemplo resuelto", "m": "practicar", "t": ""}, {"f": "08-reto.html", "n": "Reto del curso", "m": "practicar", "t": ""}, {"f": "09-caso-de-aula.html", "n": "Caso de aula", "m": "mediar", "t": ""}, {"f": "10-comunidad.html", "n": "Comunidad", "m": "mediar", "t": ""}, {"f": "11-para-tu-clase.html", "n": "Para tu clase", "m": "mediar", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"]}}</script>
+<script type="application/json" id="cc-datos">{"curso": "python1-aru-flota", "cursoNombre": "Python Nivel 1", "capitulo": 3, "nombre": "Funciones, métodos y listas", "fase": "3 · Idear", "pregunta": "¿Diez veces el mismo código?", "stem": false, "pasos": [{"f": "01-portada.html", "n": "Bienvenida", "m": "inicio", "t": ""}, {"f": "02-video.html", "n": "Video", "m": "entender", "t": ""}, {"f": "03-infografia.html", "n": "Infografía", "m": "entender", "t": ""}, {"f": "04-mapa-mental.html", "n": "Mapa mental", "m": "entender", "t": ""}, {"f": "05-tarjetas.html", "n": "Tarjetas de memoria", "m": "fijar", "t": ""}, {"f": "06-quiz-rapido.html", "n": "Quiz rápido", "m": "fijar", "t": ""}, {"f": "07-ejemplo-resuelto.html", "n": "Ejemplo resuelto", "m": "practicar", "t": ""}, {"f": "08-reto.html", "n": "Reto del curso", "m": "practicar", "t": ""}, {"f": "09-caso-de-aula.html", "n": "Caso de aula", "m": "mediar", "t": ""}, {"f": "10-comunidad.html", "n": "Comunidad", "m": "mediar", "t": ""}, {"f": "11-para-tu-clase.html", "n": "Para tu clase", "m": "mediar", "t": ""}, {"f": "12-reto-integrador.html", "n": "Reto integrador", "m": "practicar", "t": "", "g": "Reto integrador"}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "evaluar": ["5 · Evaluar", "task_alt"]}}</script>
 <script>
 (function () {
   var D = JSON.parse(document.getElementById('cc-datos').textContent), P = D.pasos;
-  var COL = { entender: 'var(--entender)', fijar: 'var(--fijar)', practicar: 'var(--practicar)', mediar: '#8fa3c9', kay: 'var(--dt-evaluar)', inicio: 'var(--dt-idear)' };
+  var COL = { entender: 'var(--entender)', fijar: 'var(--fijar)', practicar: 'var(--practicar)', mediar: '#8fa3c9', kay: 'var(--dt-evaluar)', inicio: 'var(--dt-idear)', empatizar: 'var(--dt-empatizar)', definir: 'var(--dt-definir)', evaluar: 'var(--dt-evaluar)' };
   var KEY = 'tt:' + D.curso + ':c' + D.capitulo, POS = 'tt:' + D.curso + ':c' + D.capitulo + ':pos';
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  $('cap').textContent = (D.stem ? 'Parte 2 · ' : '') + 'Capítulo ' + D.capitulo;
+  $('cap').textContent = D.sinNumero ? ('Fase ' + D.fase) : ((D.fase ? 'Fase ' + D.fase + ' · ' : '') + 'Capítulo ' + D.capitulo);
   $('tit').textContent = D.nombre;
-  function grupoDe(m) {
+  function grupoDe(m, p) {
+    if (p && p.g) return [p.g, 'var(--dt-idear)'];
     if (m === 'inicio') return ['Inicio', COL.inicio];
     if (m.indexOf('fase-') === 0) { var f = m.slice(5); return [f.charAt(0).toUpperCase() + f.slice(1), 'var(--dt-' + f + ')']; }
     var x = D.momentos[m]; return [x ? x[0] : m, COL[m] || 'var(--entender)'];
   }
   var html = '', ult = null;
   P.forEach(function (p, i) {
-    var g = grupoDe(p.m);
+    var g = grupoDe(p.m, p);
     if (g[0] !== ult) { html += '<p class="cc__grupo" style="--g:' + g[1] + '"><i></i>' + esc(g[0]) + '</p>'; ult = g[0]; }
-    html += '<button type="button" class="cc__item" data-i="' + i + '" style="--g:' + g[1] + '"><span class="cc__dot">' + (i === 0 ? '<span class="tt-icon">flag</span>' : i) + '</span>' + esc(p.n) + '</button>';
+    html += '<button type="button" class="cc__item" data-i="' + i + '" style="--g:' + g[1] + '"><span class="cc__dot">' + (i === 0 && !D.sinNumero ? '<span class="tt-icon">flag</span>' : (D.sinNumero ? i + 1 : i)) + '</span>' + esc(p.n) + '</button>';
   });
   $('lista').innerHTML = html;
   var botones = [].slice.call(document.querySelectorAll('.cc__item'));
   function hechos() { try { return (JSON.parse(localStorage.getItem(KEY)) || {}).done || []; } catch (e) { return []; } }
   function pintar() {
+    if (D.sinNumero) { document.querySelector('.cc__prog').style.display = 'none'; return; }
     var h = hechos(), total = P.length - 1, n = 0;
     botones.forEach(function (b, i) { var ok = i > 0 && h.indexOf(i) >= 0; b.classList.toggle('ok', ok); if (ok) { n++; b.querySelector('.cc__dot').innerHTML = '<span class="tt-icon">check</span>'; } else if (i > 0) b.querySelector('.cc__dot').textContent = i; });
     $('barra').style.width = Math.round(n / total * 100) + '%'; $('cuenta').textContent = n + ' de ' + total;
