@@ -434,6 +434,14 @@ select.tt-input{appearance:auto;min-height:44px}
 .ruta-abierta .tt-introx .tt-capx__foto{flex-basis:28%;transition:flex-basis .25s}
 .tt-introx .tt-capx__foto{transition:flex-basis .25s}
 @media (max-width:1023px){.tt-ruta2__nom{font-size:14px}.tt-ruta2__nom small{font-size:12px}.tt-ruta2__det{padding-left:12px}}
+/* Introducción y portadas: los bloques se reparten en toda la altura, sin huecos abajo */
+.tt-capx .tt-capx__izq,.es-capacidades .tt-capx__izq{justify-content:space-evenly;gap:12px}
+.es-capacidades .tt-capx__res{font-size:18px;line-height:28px}
+.es-capacidades .tt-capx__aprende{padding:18px 22px}
+.es-capacidades .tt-capx__aprende p{font-size:16px;line-height:25px}
+.es-capacidades .tt-capx__cap{font-size:15px}
+.tt-introx .tt-capx__res{font-size:17px;line-height:26px}
+@media (max-width:1023px){.es-capacidades .tt-capx__res{font-size:15.5px;line-height:23px}.es-capacidades .tt-capx__aprende{padding:12px 16px}.es-capacidades .tt-capx__aprende p{font-size:14px;line-height:20px}.tt-introx .tt-capx__res{font-size:15px;line-height:22px}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
