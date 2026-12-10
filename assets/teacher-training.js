@@ -722,6 +722,7 @@
       '<div class="tt-capx__izq"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
       '<p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + 'Capítulo ' + d.capitulo + (d.sesiones ? ' · ' + esc(d.sesiones) : '') + '</p>' +
       '<h1 class="tt-introx__h1">' + esc(d.capituloNombre) + '</h1><p class="tt-capx__res">' + rt(d.promesa) + '</p>' +
+      (d.activacion ? '<div class="tt-activa"><span class="tt-activa__et">' + ico('psychology_alt', 'font-size:16px') + 'Activación de saberes previos</span><p class="tt-activa__q">' + rt(d.activacion.pregunta) + '</p><p class="tt-activa__t">' + rt(d.activacion.texto) + '</p></div>' : '') +
       '<div style="display:flex;align-items:center;gap:12px;max-width:460px"><div class="tt-progreso" style="flex:1"><div id="barra" style="width:0%"></div></div><span id="cuenta" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)"></span></div>' +
       '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('arrow_downward', 'font-size:18px') + 'Baja por la página: los recursos están en este orden.</p>' +
       '<div class="tt-nota-slot"></div></div>' +
