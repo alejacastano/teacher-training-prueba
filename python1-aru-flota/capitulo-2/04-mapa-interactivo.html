@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa interactivo · Capítulo 2, Condicionales · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Mapa interactivo · Capítulo 2, Condicionales · Python Nivel 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-aru-flota",
+ "cursoNombre": "Python Nivel 1",
+ "linea": "script",
+ "capitulo": 2,
+ "capituloNombre": "Condicionales",
+ "plantilla": "mapacodigo",
+ "nombre": "Mapa interactivo",
+ "titulo": "¿Dónde se cuela el error?",
+ "texto": "Este programa de un estudiante tiene cuatro errores típicos de la sesión 7. Toquen cada punto para ver qué pasa y qué pregunta le harían.",
+ "codigo": "nota = input(\"Nota: \")\nif nota = 5\nprint(\"Excelente\")\nelif nota >= 3:\n    print(\"Aprobado\")\nelse:\n    print(\"Debe recuperar\")",
+ "puntos": [
+  {
+   "linea": 1,
+   "titulo": "`input()` devuelve texto",
+   "pasa": "La nota llega como texto, así que compararla con un número da error. Hay que convertirla: `float(input(\"Nota: \"))`.",
+   "guia": "¿Qué tipo de dato devuelve `input()`?"
+  },
+  {
+   "linea": 2,
+   "titulo": "`=` en lugar de `==`",
+   "pasa": "Un solo `=` guarda un valor; para comparar se usan dos: `nota == 5`.",
+   "guia": "¿Quieres guardar un valor o comparar dos?"
+  },
+  {
+   "linea": 2,
+   "titulo": "Faltan los dos puntos",
+   "pasa": "Toda condición termina en `:`. Sin ellos, Python no sabe dónde empieza el bloque.",
+   "guia": "¿Qué signo le avisa a Python que empieza un bloque?"
+  },
+  {
+   "linea": 3,
+   "titulo": "Falta la sangría",
+   "pasa": "El `print` debe ir con 4 espacios para que pertenezca al `if`.",
+   "guia": "¿Cómo sabe Python qué líneas pertenecen al `if`?"
+  }
+ ],
+ "clara": "Este mapa reúne los errores que más verán en la sesión 7.",
+ "momento": "entender",
+ "cierraMomento": true,
+ "recurso": 3,
+ "total": 11
+}
+</script>
+<script src="../../assets/teacher-training.js"></script>
+</body>
+</html>

@@ -364,6 +364,244 @@
           '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>Página ' + (i + 2) + ' ' + ico('arrow_upward', 'font-size:15px') + '</strong></div></div></article>';
       }).join('') + '</div>';
   };
+  /* ===== OVAs nuevos (portafolio Arukay, con identidad del curso) ===== */
+  function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* Fijar · Micro-quiz diagnóstico: sin cuenta regresiva; al final, tablero de resultados */
+  P.microquiz = function (d, root) {
+    var q = d.preguntas, i, ok, mal, t0, tiempos, resp;
+    root.innerHTML = head(d, d.nombre || 'Micro-quiz') + '<div class="tt-body" id="mq"></div>';
+    var cont = $('#mq');
+    function inicio() {
+      cont.className = 'tt-body tt-mq tt-mq--ini';
+      cont.innerHTML = '<div class="tt-mq__ini"><span class="tt-mq__sello">' + ico('quiz') + '</span><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
+        '<div class="tt-row" style="justify-content:center;gap:10px"><span class="tt-pill">' + q.length + ' preguntas</span><span class="tt-pill">Sin límite de tiempo</span><span class="tt-pill">Retroalimentación inmediata</span></div>' +
+        '<button type="button" class="tt-btn tt-btn--primary" id="mqgo">Comenzar' + ico('arrow_forward') + '</button></div>';
+      $('#mqgo').addEventListener('click', function () { i = 0; ok = 0; mal = 0; tiempos = []; pinta(); });
+    }
+    function pinta() {
+      resp = false; t0 = Date.now(); var x = q[i];
+      cont.className = 'tt-body tt-mq';
+      cont.innerHTML = '<div class="tt-mq__barra" aria-hidden="true">' + q.map(function (_, k) { return '<span class="' + (k < i ? 'h' : k === i ? 'a' : '') + '"></span>'; }).join('') + '</div>' +
+        '<div class="tt-mq__grid"><div class="tt-col"><p class="tt-eyebrow" style="margin:0">Pregunta ' + (i + 1) + ' de ' + q.length + '</p><h2 class="tt-title" style="margin:0">' + rt(x.enunciado) + '</h2>' + visual(x.visual) + '</div>' +
+        '<div class="tt-col"><div id="ops" class="tt-col" style="gap:0"></div><div id="qf" class="tt-feedback" hidden aria-live="polite"></div><div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--primary" id="nx" hidden>' + (i < q.length - 1 ? 'Siguiente' : 'Ver resultados') + ico('arrow_forward') + '</button></div></div></div>';
+      x.opciones.forEach(function (o, j) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.innerHTML = '<b>' + 'ABCD'[j] + '</b><span>' + rt(o) + '</span>';
+        b.addEventListener('click', function () {
+          if (resp) return; resp = true; tiempos.push((Date.now() - t0) / 1000);
+          var bien = j === x.correcta; bien ? ok++ : mal++;
+          b.classList.add(bien ? 'is-right' : 'is-wrong'); if (!bien) $('#ops').children[x.correcta].classList.add('is-right');
+          fb($('#qf'), bien, (bien ? '**Correcto.** ' : '**No es esa.** ') + x.porque); $('#nx').hidden = false; $('#nx').focus();
+        });
+        $('#ops').appendChild(b);
+      });
+      $('#nx').addEventListener('click', function () { if (i < q.length - 1) { i++; pinta(); } else fin(); });
+    }
+    function fin() {
+      var prom = tiempos.reduce(function (a, b) { return a + b; }, 0) / tiempos.length;
+      var msg = ok === q.length ? (d.mensajes || {}).todo || 'Dominan los conceptos clave. Avancen a Practicar.' : ok >= Math.ceil(q.length / 2) ? (d.mensajes || {}).casi || 'Van muy bien. Lean la retroalimentación de las que fallaron y avancen.' : (d.mensajes || {}).poco || 'Vuelvan a la infografía para consolidar la idea y intenten de nuevo.';
+      cont.className = 'tt-body tt-mq tt-mq--ini';
+      cont.innerHTML = '<div class="tt-mq__ini"><h2 class="tt-title" style="margin:0;color:var(--entender-ink)">Resultados del micro-quiz</h2><p class="tt-text" style="margin:0">' + rt(msg) + '</p>' +
+        '<div class="tt-mq__stats">' + [[ok + '/' + q.length, 'Aciertos', 'check_circle', 'ok'], [mal, 'Respuestas por revisar', 'refresh', 'no'], [prom.toFixed(1).replace('.', ',') + ' s', 'Tiempo medio por respuesta', 'schedule', '']].map(function (s) { return '<div class="tt-mq__stat ' + s[3] + '">' + ico(s[2]) + '<b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>' +
+        '<p class="tt-small" style="margin:0">El tiempo es solo informativo: no hay límite para responder.</p>' +
+        '<button type="button" class="tt-btn tt-btn--secondary" id="rep">' + ico('replay') + 'Intentar de nuevo</button>' + pausa() + '</div>';
+      $('#rep').addEventListener('click', function () { i = 0; ok = 0; mal = 0; tiempos = []; pinta(); });
+      terminar(d.cierraMomento);
+    }
+    inicio();
+  };
+
+  /* Entender · Mapa interactivo: puntos sobre el código; cada uno revela qué pasa y cómo guiar */
+  P.mapacodigo = function (d, root) {
+    var lineas = d.codigo.split('\n'), vistos = {};
+    root.innerHTML = head(d, d.nombre || 'Mapa interactivo') +
+      '<div class="tt-body tt-mapc"><div class="tt-mapc__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<div class="tt-mapc__pizarra"><pre>' + lineas.map(function (l, n) {
+        var p = d.puntos.filter(function (x) { return x.linea === n + 1; });
+        return '<span class="tt-mapc__l"><i>' + (n + 1) + '</i><code>' + esc(l) + '</code>' + p.map(function (x) { var k = d.puntos.indexOf(x); return '<button type="button" class="tt-mapc__pt" data-k="' + k + '" aria-label="Punto ' + (k + 1) + '"><span>' + (k + 1) + '</span></button>'; }).join('') + '</span>';
+      }).join('') + '</pre></div></div>' +
+      '<div class="tt-mapc__der" id="mdet" aria-live="polite"><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('touch_app', 'font-size:18px') + 'Toquen cada punto del código.</p><p class="tt-mapc__cuenta">0 de ' + d.puntos.length + ' puntos</p></div></div>';
+    root.querySelectorAll('.tt-mapc__pt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.dataset.k, p = d.puntos[k]; vistos[k] = 1;
+        root.querySelectorAll('.tt-mapc__pt').forEach(function (o) { o.classList.toggle('on', o === b); });
+        b.classList.add('visto');
+        var n = Object.keys(vistos).length;
+        $('#mdet').innerHTML = '<p class="tt-eyebrow" style="margin:0">Punto ' + (k + 1) + ' · línea ' + p.linea + '</p><h3 class="tt-reco2__t">' + rt(p.titulo) + '</h3>' +
+          '<div class="tt-reco2__b"><b>Qué pasa</b><p>' + rt(p.pasa) + '</p></div><div class="tt-reco2__b tt-reco2__b--uso"><b>Pregunta para guiar</b><p>' + rt(p.guia) + '</p></div>' +
+          '<p class="tt-mapc__cuenta">' + n + ' de ' + d.puntos.length + ' puntos</p>' + (n === d.puntos.length ? pausa() : '');
+        if (n === d.puntos.length) terminar(d.cierraMomento);
+      });
+    });
+  };
+
+  /* Fijar · Cadena: arrastrar (o tocar) la pieza correcta a cada eslabón, con distractores */
+  P.cadena = function (d, root) {
+    var s = d.cadenas, i = 0, sel = null;
+    root.innerHTML = head(d, d.nombre || 'Completa la cadena') + '<div class="tt-body tt-cad" id="cad"></div>';
+    function pinta() {
+      var c = s[i], piezas = mezcla(c.huecos.map(function (h) { return h.correcta; }).concat(c.distractores)); sel = null;
+      $('#cad').innerHTML = '<div class="tt-row" style="justify-content:space-between;align-items:baseline"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><span class="tt-eyebrow" style="margin:0">Cadena ' + (i + 1) + ' de ' + s.length + '</span></div>' +
+        '<p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
+        '<div class="tt-cad__fila">' + d.eslabones.map(function (e, k) {
+          var dado = c.dados[k], h = c.huecos.filter(function (x) { return x.pos === k; })[0];
+          return (k ? '<span class="tt-cad__fl" aria-hidden="true">' + ico('arrow_forward') + '</span>' : '') + '<div class="tt-cad__es"><span class="tt-cad__et">' + esc(e) + '</span>' +
+            (dado != null ? '<div class="tt-cad__dado">' + rt(dado) + '</div>' : '<button type="button" class="tt-cad__hueco" data-k="' + k + '" aria-label="Espacio para ' + esc(e) + '"><span class="tt-small">Arrastren o toquen una pieza</span></button>') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="tt-cad__banco" id="banco">' + piezas.map(function (p, n) { return '<button type="button" draggable="true" class="tt-cad__pz" data-v="' + esc(p) + '">' + ico('drag_indicator', 'font-size:16px') + '<span>' + rt(p) + '</span></button>'; }).join('') + '</div>' +
+        '<div id="cf" class="tt-feedback" hidden aria-live="polite"></div>' +
+        '<div class="tt-row" style="justify-content:flex-end;gap:10px"><button type="button" class="tt-btn tt-btn--ghost" id="cr">' + ico('restart_alt') + 'Reiniciar</button><button type="button" class="tt-btn tt-btn--primary" id="ce">Comprobar</button><button type="button" class="tt-btn tt-btn--primary" id="cn" hidden>' + (i < s.length - 1 ? 'Siguiente cadena' : 'Terminar') + ico('arrow_forward') + '</button></div>';
+      function poner(hueco, pz) {
+        var prev = hueco.querySelector('.tt-cad__pz'); if (prev) $('#banco').appendChild(prev);
+        hueco.innerHTML = ''; hueco.appendChild(pz); hueco.classList.add('lleno'); pz.classList.remove('sel'); sel = null;
+      }
+      root.querySelectorAll('.tt-cad__pz').forEach(function (pz) {
+        pz.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', pz.dataset.v); sel = pz; });
+        pz.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (pz.parentNode.classList.contains('tt-cad__hueco')) { var h = pz.parentNode; $('#banco').appendChild(pz); h.classList.remove('lleno'); h.innerHTML = '<span class="tt-small">Arrastren o toquen una pieza</span>'; return; }
+          root.querySelectorAll('.tt-cad__pz').forEach(function (o) { o.classList.toggle('sel', o === pz && !pz.classList.contains('sel')); });
+          sel = pz.classList.contains('sel') ? pz : null;
+          var vacio = root.querySelector('.tt-cad__hueco:not(.lleno)'); if (sel && vacio && root.querySelectorAll('.tt-cad__hueco').length === 1) poner(vacio, sel);
+        });
+      });
+      root.querySelectorAll('.tt-cad__hueco').forEach(function (h) {
+        h.addEventListener('dragover', function (e) { e.preventDefault(); h.classList.add('sobre'); });
+        h.addEventListener('dragleave', function () { h.classList.remove('sobre'); });
+        h.addEventListener('drop', function (e) { e.preventDefault(); h.classList.remove('sobre'); if (sel) poner(h, sel); });
+        h.addEventListener('click', function () { if (sel) poner(h, sel); });
+      });
+      $('#cr').addEventListener('click', pinta);
+      $('#ce').addEventListener('click', function () {
+        var bien = 0, todos = true;
+        c.huecos.forEach(function (h) { var el = root.querySelector('.tt-cad__hueco[data-k="' + h.pos + '"]'), pz = el.querySelector('.tt-cad__pz'); if (!pz) { todos = false; return; } var ok = pz.dataset.v === h.correcta; el.classList.toggle('ok', ok); el.classList.toggle('no', !ok); if (ok) bien++; });
+        if (!todos) { fb($('#cf'), false, 'Completen todos los espacios antes de comprobar.'); return; }
+        var ok = bien === c.huecos.length; fb($('#cf'), ok, (ok ? '**Cadena alineada.** ' : '**Aún no.** Revisen las piezas en rojo. ') + (ok ? c.porque : ''));
+        if (ok) { $('#ce').hidden = true; $('#cr').hidden = true; $('#cn').hidden = false; $('#cn').focus(); }
+      });
+      $('#cn').addEventListener('click', function () {
+        if (i < s.length - 1) { i++; pinta(); }
+        else { $('#cad').innerHTML = '<div class="tt-mq__ini"><span class="tt-mq__sello">' + ico('link') + '</span><h2 class="tt-title" style="margin:0">Completaron las ' + s.length + ' cadenas</h2><p class="tt-text" style="margin:0">' + rt(d.cierre) + '</p>' + pausa() + '</div>'; $('#cad').classList.add('tt-mq--ini'); terminar(d.cierraMomento); }
+      });
+    }
+    pinta();
+  };
+
+  /* Fijar · Verdadero o falso: arrastrar (o tocar) cada afirmación a su categoría */
+  P.clasificar = function (d, root) {
+    var a = d.afirmaciones, i = 0, ok = 0, cats = d.categorias || ['Falso', 'Verdadero'];
+    root.innerHTML = head(d, d.nombre || 'Verdadero o falso') + '<div class="tt-body tt-cla"><div class="tt-row" style="justify-content:space-between;align-items:baseline"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><span class="tt-eyebrow" style="margin:0" id="ccu"></span></div>' +
+      '<p class="tt-small" style="margin:0">' + rt(d.texto) + '</p><div class="tt-cla__zona"><div class="tt-cla__carta" id="carta" draggable="true"></div>' +
+      '<div class="tt-cla__cats">' + cats.map(function (c, k) { return '<button type="button" class="tt-cla__cat" data-k="' + k + '"><b>' + esc(c) + '</b><span class="tt-small" id="n' + k + '"></span></button>'; }).join('') + '</div></div>' +
+      '<div id="lf" class="tt-feedback" hidden aria-live="polite"></div><div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--primary" id="ln" hidden>Siguiente' + ico('arrow_forward') + '</button></div></div>';
+    var cuenta = [0, 0];
+    function pinta() {
+      $('#ccu').textContent = 'Afirmación ' + (i + 1) + ' de ' + a.length; $('#lf').hidden = true; $('#ln').hidden = true;
+      $('#carta').className = 'tt-cla__carta'; $('#carta').innerHTML = '<p>' + rt(a[i].texto) + '</p><span class="tt-small">' + ico('drag_indicator', 'font-size:16px') + 'Arrástrenla o toquen una categoría</span>';
+    }
+    function decide(k) {
+      if (!$('#ln').hidden) return;
+      var x = a[i], bien = k === x.cat; if (bien) ok++; cuenta[x.cat]++;
+      $('#n' + x.cat).textContent = cuenta[x.cat] + (cuenta[x.cat] === 1 ? ' afirmación' : ' afirmaciones');
+      $('#carta').className = 'tt-cla__carta ' + (bien ? 'ok' : 'no');
+      fb($('#lf'), bien, (bien ? '**Correcto.** ' : '**Es ' + cats[x.cat].toLowerCase() + '.** ') + x.porque);
+      $('#ln').innerHTML = (i < a.length - 1 ? 'Siguiente' : 'Ver resultado') + ico('arrow_forward'); $('#ln').hidden = false; $('#ln').focus();
+    }
+    root.querySelectorAll('.tt-cla__cat').forEach(function (b) {
+      b.addEventListener('click', function () { decide(+b.dataset.k); });
+      b.addEventListener('dragover', function (e) { e.preventDefault(); b.classList.add('sobre'); });
+      b.addEventListener('dragleave', function () { b.classList.remove('sobre'); });
+      b.addEventListener('drop', function (e) { e.preventDefault(); b.classList.remove('sobre'); decide(+b.dataset.k); });
+    });
+    $('#carta').addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'c'); });
+    $('#ln').addEventListener('click', function () {
+      if (i < a.length - 1) { i++; pinta(); return; }
+      $('#carta').className = 'tt-cla__carta ok'; $('#carta').innerHTML = '<p style="font-size:28px">' + ok + ' de ' + a.length + '</p><span class="tt-small">' + (ok === a.length ? 'Clasificaron todas bien.' : 'Lean de nuevo la explicación de las que fallaron.') + '</span>';
+      $('#lf').hidden = true; $('#ln').hidden = true; $('#ccu').textContent = 'Resultado';
+      var p = document.createElement('div'); p.innerHTML = pausa(); $('.tt-cla').appendChild(p.firstChild); terminar(d.cierraMomento);
+    });
+    pinta();
+  };
+
+  /* Entender o Practicar · Carrusel con prompts sugeridos */
+  P.carrusel = function (d, root) {
+    var s = d.diapositivas, i = 0, vistos = {};
+    root.innerHTML = head(d, d.nombre || 'Carrusel') + '<div class="tt-body tt-car"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div>' +
+      '<div class="tt-car__grid"><div class="tt-car__foto"><img id="cimg" alt=""><button type="button" class="tt-car__fl tt-car__fl--i" id="cp" aria-label="Anterior">' + ico('chevron_left') + '</button><button type="button" class="tt-car__fl tt-car__fl--d" id="cn" aria-label="Siguiente">' + ico('chevron_right') + '</button>' +
+      '<div class="tt-car__dots">' + s.map(function (_, k) { return '<button type="button" data-k="' + k + '" aria-label="Diapositiva ' + (k + 1) + '"></button>'; }).join('') + '</div></div>' +
+      '<div class="tt-car__panel" aria-live="polite" id="cpan"></div></div></div>';
+    function pinta() {
+      var x = s[i]; vistos[i] = 1;
+      if (x.pantalla) { $('#cimg').hidden = true; var pv = $('#cpant') || (function () { var e = document.createElement('div'); e.id = 'cpant'; e.className = 'tt-car__pant'; $('.tt-car__foto').insertBefore(e, $('#cp')); return e; })();
+        pv.innerHTML = '<div class="tt-car__pcab"><span>' + esc(x.pantalla.sesion) + '</span><b>' + esc(x.pantalla.titulo) + '</b></div><ul>' + x.pantalla.lineas.map(function (l) { return '<li>' + rt(l) + '</li>'; }).join('') + '</ul>' + (x.pantalla.marca ? '<span class="tt-car__marca">' + ico('ads_click', 'font-size:16px') + esc(x.pantalla.marca) + '</span>' : ''); }
+      else { $('#cimg').hidden = false; $('#cimg').src = img(x.foto); }
+      root.querySelectorAll('.tt-car__dots button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+      $('#cpan').innerHTML = '<p class="tt-eyebrow" style="margin:0">' + (i + 1) + ' de ' + s.length + '</p><h3 class="tt-reco2__t" style="font-size:20px">' + rt(x.titulo) + '</h3>' +
+        '<ul class="tt-car__lista">' + x.puntos.map(function (p) { return '<li>' + rt(p) + '</li>'; }).join('') + '</ul>' +
+        (x.prompt ? '<div class="tt-car__prompt"><b>' + ico('smart_toy', 'font-size:16px') + 'Prompt sugerido para Tutor Kay</b><p id="ptx">' + rt(x.prompt) + '</p><button type="button" class="tt-btn tt-btn--ghost" id="cop">' + ico('content_copy') + 'Copiar prompt</button></div>' : '') +
+        (x.dato ? '<div class="tt-car__prompt tt-car__prompt--dato"><b>' + ico('lightbulb', 'font-size:16px') + esc(x.datoTitulo || 'Para su clase') + '</b><p>' + rt(x.dato) + '</p></div>' : '');
+      if ($('#cop')) $('#cop').addEventListener('click', function () {
+        var t = x.prompt.replace(/`/g, '').replace(/\*\*/g, ''), b = $('#cop');
+        function listo() { b.innerHTML = ico('check') + 'Copiado'; }
+        try { navigator.clipboard.writeText(t).then(listo, listo); } catch (e) { listo(); }
+      });
+      if (Object.keys(vistos).length === s.length) terminar(d.cierraMomento);
+    }
+    $('#cp').addEventListener('click', function () { i = (i - 1 + s.length) % s.length; pinta(); });
+    $('#cn').addEventListener('click', function () { i = (i + 1) % s.length; pinta(); });
+    root.querySelectorAll('.tt-car__dots button').forEach(function (b) { b.addEventListener('click', function () { i = +b.dataset.k; pinta(); }); });
+    pinta();
+  };
+
+  /* Mediar · Error típico ↔ pregunta para guiar (listas desplegables y Entregar) */
+  P.emparejar = function (d, root) {
+    var f = d.pares, ops = mezcla(f.map(function (p) { return p.respuesta; }));
+    root.innerHTML = head(d, d.nombre || 'Emparejar') + '<div class="tt-body tt-emp"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div>' +
+      '<div class="tt-emp__lista">' + f.map(function (p, k) {
+        return '<div class="tt-emp__f" id="f' + k + '"><label for="s' + k + '"><span class="tt-emp__et">' + esc(d.etiqueta || 'Error típico') + '</span>' + rt(p.situacion) + '</label>' +
+          '<select id="s' + k + '" class="tt-input"><option value="">Elijan una opción</option>' + ops.map(function (o) { return '<option>' + esc(o.replace(/`/g, '')) + '</option>'; }).join('') + '</select></div>';
+      }).join('') + '</div>' +
+      '<div class="tt-row" style="justify-content:space-between;align-items:center;gap:12px"><div id="ef" class="tt-feedback" hidden aria-live="polite" style="flex:1"></div><button type="button" class="tt-btn tt-btn--primary" id="ee" style="margin-left:auto">' + ico('task_alt') + 'Entregar</button></div>' + pausa() + '</div>';
+    $('#ee').addEventListener('click', function () {
+      var bien = 0, vacios = 0;
+      f.forEach(function (p, k) { var v = $('#s' + k).value, el = $('#f' + k); if (!v) { vacios++; el.className = 'tt-emp__f'; return; } var ok = v === p.respuesta.replace(/`/g, ''); el.className = 'tt-emp__f ' + (ok ? 'ok' : 'no'); if (ok) bien++; });
+      if (vacios) { fb($('#ef'), false, 'Falta elegir ' + vacios + (vacios === 1 ? ' opción.' : ' opciones.')); return; }
+      var ok = bien === f.length; fb($('#ef'), ok, ok ? '**¡Todas emparejadas!** ' + (d.cierre || '') : '**' + bien + ' de ' + f.length + '.** Cambien las que están en rojo y entreguen de nuevo.');
+      if (ok) terminar(d.cierraMomento);
+    });
+  };
+
+  /* Mediar · Elige una ruta: mini-casos con decisión A/B por ruta */
+  P.rutas = function (d, root) {
+    var hechas = {};
+    root.innerHTML = head(d, d.nombre || 'Elige una ruta') + '<div class="tt-body tt-rut" id="rut"></div>';
+    function menu() {
+      $('#rut').innerHTML = '<div class="tt-rut__izq"><h2>' + rt(d.titulo) + '</h2><p>' + rt(d.texto) + '</p><span class="tt-rut__linea"></span></div>' +
+        '<div class="tt-rut__der"><p class="tt-rut__h">Elijan una ruta</p><p class="tt-small" style="margin:0">' + rt(d.meta) + '</p><div class="tt-rut__bots">' +
+        d.rutas.map(function (r, k) { return '<button type="button" class="tt-rut__b' + (hechas[k] ? ' hecha' : '') + '" data-k="' + k + '">' + ico(hechas[k] ? 'check_circle' : (r.icono || 'radio_button_unchecked')) + '<span>' + esc(r.nombre) + '</span></button>'; }).join('') +
+        '</div><p class="tt-small" style="margin:0">' + Object.keys(hechas).length + ' de ' + d.rutas.length + ' rutas recorridas</p>' + (Object.keys(hechas).length === d.rutas.length ? pausa() : '') + '</div>';
+      root.querySelectorAll('.tt-rut__b').forEach(function (b) { b.addEventListener('click', function () { caso(+b.dataset.k, 0); }); });
+      if (Object.keys(hechas).length === d.rutas.length) terminar(d.cierraMomento);
+    }
+    function caso(k, n) {
+      var r = d.rutas[k], c = r.casos[n], resp = false;
+      $('#rut').innerHTML = '<div class="tt-rut__izq tt-rut__izq--caso"><button type="button" class="tt-rut__casa" id="rh" aria-label="Volver a las rutas">' + ico('home') + '</button><p class="tt-rut__et">' + esc(r.nombre) + ' · Caso ' + (n + 1) + ' de ' + r.casos.length + '</p><h2>' + rt(c.situacion) + '</h2>' + (c.codigo ? codigo(c.codigo) : '') + '</div>' +
+        '<div class="tt-rut__der"><p class="tt-rut__h">¿Qué harían?</p><div class="tt-col" style="gap:0" id="rops"></div><div id="rf" class="tt-feedback" hidden aria-live="polite"></div><div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--primary" id="rn" hidden>' + (n < r.casos.length - 1 ? 'Siguiente caso' : 'Volver a las rutas') + ico('arrow_forward') + '</button></div></div>';
+      c.opciones.forEach(function (o, j) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.innerHTML = '<b>' + 'AB'[j] + '</b><span>' + rt(o) + '</span>';
+        b.addEventListener('click', function () {
+          if (resp) return; resp = true; var ok = j === c.correcta;
+          b.classList.add(ok ? 'is-right' : 'is-wrong'); if (!ok) $('#rops').children[c.correcta].classList.add('is-right');
+          fb($('#rf'), ok, (ok ? '**Buena decisión.** ' : '**Mejor la otra.** ') + c.porque); $('#rn').hidden = false; $('#rn').focus();
+        });
+        $('#rops').appendChild(b);
+      });
+      $('#rh').addEventListener('click', menu);
+      $('#rn').addEventListener('click', function () { if (n < r.casos.length - 1) caso(k, n + 1); else { hechas[k] = 1; menu(); } });
+    }
+    menu();
+  };
+
   /* Guía docente · Recorrido guiado: réplica del menú de la guía; cada parte muestra qué trae y cómo usarla */
   P.recorrido = function (d, root) {
     root.innerHTML = head(d, d.nombre) +
