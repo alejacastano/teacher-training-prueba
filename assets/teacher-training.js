@@ -352,6 +352,46 @@
           '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>Página ' + (i + 2) + ' ' + ico('arrow_upward', 'font-size:15px') + '</strong></div></div></article>';
       }).join('') + '</div>';
   };
+  /* Guía docente · Recorrido guiado: réplica del menú de la guía; cada parte muestra qué trae y cómo usarla */
+  P.recorrido = function (d, root) {
+    root.innerHTML = head(d, d.nombre) +
+      '<div class="tt-body tt-reco2"><div class="tt-reco2__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<div class="tt-reco2__guia" role="group" aria-label="Menú de la guía"><div class="tt-reco2__cab"><span>' + esc(d.sesion) + '</span><b>¿Qué harás hoy?</b></div><div class="tt-reco2__grid">' +
+      d.partes.map(function (p, i) { return '<button type="button" class="tt-reco2__p" data-i="' + i + '" aria-pressed="false"><span class="tt-reco2__n">' + (i + 1) + '</span>' + ico(p.icono) + '<span>' + esc(p.titulo) + '</span></button>'; }).join('') +
+      '</div></div></div><div class="tt-reco2__der" id="rdet" aria-live="polite"><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('touch_app', 'font-size:18px') + 'Toquen una parte de la guía para ver qué trae.</p></div></div>';
+    var vistos = {};
+    root.querySelectorAll('.tt-reco2__p').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i, p = d.partes[i]; vistos[i] = 1;
+        root.querySelectorAll('.tt-reco2__p').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        b.classList.add('visto');
+        $('#rdet').innerHTML = '<p class="tt-eyebrow" style="margin:0">Parte ' + (i + 1) + ' de ' + d.partes.length + '</p><h3 class="tt-reco2__t">' + ico(p.icono) + esc(p.titulo) + '</h3>' +
+          '<div class="tt-reco2__b"><b>Qué trae</b><p>' + rt(p.trae) + '</p></div><div class="tt-reco2__b tt-reco2__b--uso"><b>Cómo usarla en clase</b><p>' + rt(p.uso) + '</p></div>' +
+          '<p class="tt-small" style="margin:0">' + Object.keys(vistos).length + ' de ' + d.partes.length + ' partes vistas</p>';
+        if (Object.keys(vistos).length === d.partes.length) TT.complete();
+      });
+    });
+  };
+
+  /* Guía docente · Tu próxima clase: tres marcas sencillas, sin carga extra */
+  P.checklist = function (d, root) {
+    var K = 'tt:' + d.curso + ':proxima', g = {}; try { g = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+    var ses = ''; for (var n = 1; n <= 15; n++) ses += '<option value="' + n + '"' + (+g.s === n ? ' selected' : '') + '>Sesión ' + n + '</option>';
+    root.innerHTML = head(d, d.nombre) +
+      '<div class="tt-body tt-check2"><div><h2 class="tt-title" style="margin:0 0 6px">' + rt(d.titulo) + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p></div>' +
+      '<div class="tt-check2__caja"><label class="tt-check2__ses"><span>Mi próxima clase es la</span><select id="ses" class="tt-input"><option value="">Elige la sesión</option>' + ses + '</select></label>' +
+      '<ul class="tt-check2__lista">' + d.pasos.map(function (p, i) { return '<li><label><input type="checkbox" data-i="' + i + '"' + ((g.c || [])[i] ? ' checked' : '') + '><span>' + rt(p) + '</span></label></li>'; }).join('') + '</ul>' +
+      '<p class="tt-feedback" id="cfb" aria-live="polite" hidden></p></div></div>';
+    function guardar() {
+      var c = [].map.call(root.querySelectorAll('.tt-check2__lista input'), function (x) { return x.checked; }), s = $('#ses').value;
+      try { localStorage.setItem(K, JSON.stringify({ s: s, c: c })); } catch (e) {}
+      var listo = s && c.every(Boolean), fb = $('#cfb');
+      fb.hidden = !listo; if (listo) { fb.className = 'tt-feedback ok'; fb.innerHTML = ico('check_circle') + ' ¡Listo! La sesión ' + s + ' está preparada. ' + pausa(); TT.complete(); }
+    }
+    root.querySelectorAll('input,select').forEach(function (x) { x.addEventListener('change', guardar); });
+    if (g.s) guardar();
+  };
+
   P.quizintro = function (d, root) {
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Quiz final') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">' +
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Demuestra que sabes guiar</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
@@ -373,6 +413,11 @@
   /* Ruta del capítulo: grupos de recursos (índices desde 1), con tiempo. Se puede sobrescribir con d.ruta. */
   function rutaDe(d) {
     if (d.ruta) return d.ruta;
+    if (d.guiaDoc) return [
+      { t: 'Cómo está organizada', i: 'auto_stories', c: 'entender', r: [1], min: 4 },
+      { t: 'Recorrido por una guía real', i: 'travel_explore', c: 'fijar', r: [2], min: 5 },
+      { t: 'Tu próxima clase', i: 'event_available', c: 'practicar', r: [3], min: 4 },
+      { t: 'Ficha para imprimir', i: 'print', c: 'mediar', r: [4], min: 2 }];
     if (d.kay) return [
       { t: 'Conoce a Tutor Kay', i: 'smart_toy', c: 'kay', r: [1, 2], min: 5 },
       { t: 'Míralo en acción', i: 'play_circle', c: 'entender', r: [3], min: 4 },
