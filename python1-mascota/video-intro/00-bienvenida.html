@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenida · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+<style>
+html,body{margin:0;height:100%;background:var(--surface);overflow:hidden}
+.bv{box-sizing:border-box;height:100vh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:26px 28px 24px 40px;font-family:var(--font-body);color:var(--ink)}
+.bv__izq{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
+.bv__img{border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow-lift)}.bv__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.bv__ojo{margin:0;font:700 13px/18px var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--fijar-ink);display:flex;align-items:center;gap:10px}
+.bv__ojo i{font-style:normal;background:var(--marino);color:#fff;border-radius:999px;padding:2px 10px;letter-spacing:.02em;font-weight:600;text-transform:none}
+.bv h1{font:700 42px/48px var(--font-display);margin:0;letter-spacing:-.015em}
+.bv__aru{display:flex;align-items:center;gap:12px}
+.bv__aru .tt-pet{width:72px;height:80px;flex:none}
+.bv__nota{background:#fffbea;border:1px solid #f3e3a1;border-left:4px solid var(--dt-idear);border-radius:14px;padding:10px 16px}
+.bv__nota b{display:flex;align-items:center;gap:6px;font:700 13px/18px var(--font-body);color:#6b5200}
+.bv__nota b .tt-icon{font-size:17px}
+.bv__nota p{margin:2px 0 0;font:500 16px/23px var(--font-body)}
+.bv__abajo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--practicar);color:#fff;border-radius:999px;padding:9px 18px 9px 14px;font:600 15px/20px var(--font-body);box-shadow:0 6px 16px rgba(240,83,45,.28)}
+.bv__abajo .tt-icon{font-size:22px;animation:bv-baja 1.4s ease-in-out infinite}
+@keyframes bv-baja{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.bv__der{background:var(--marino);color:#fff;border-radius:20px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:0}
+.bv__foto{flex:0 0 38%;min-height:0;position:relative}.bv__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.bv__panel{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 26px 20px;position:relative;z-index:1}
+.bv__der::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(124,200,240,.18),transparent 70%)}
+.bv__der p.t{margin:0;font:700 19px/24px var(--font-display)}
+.bv__lista{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bv__lista li{display:flex;align-items:center;gap:12px;font:400 15px/21px var(--font-body);color:#e7edf8;opacity:0;transform:translateX(12px);animation:bv-entra .5s cubic-bezier(.2,.8,.2,1) forwards}
+.bv__lista li:nth-child(2){animation-delay:.12s}.bv__lista li:nth-child(3){animation-delay:.24s}.bv__lista li:nth-child(4){animation-delay:.36s}
+@keyframes bv-entra{to{opacity:1;transform:none}}
+.bv__chip{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;color:var(--marino)}
+.bv__chip .tt-icon{font-size:20px}
+.c1{background:var(--dt-evaluar)}.c2{background:var(--dt-definir)}.c3{background:var(--dt-prototipar)}.c4{background:var(--dt-idear)}
+/* Si Arukay da poca altura: franja compacta en una fila */
+@media (max-height:320px){
+ .bv{padding:14px 24px}
+ .bv{grid-template-columns:minmax(0,1fr) 260px}
+ .bv__izq{gap:8px}
+ .bv h1{font-size:24px;line-height:28px}
+ .bv__aru .tt-pet{width:52px;height:58px}
+ .bv__nota p{font-size:14px;line-height:19px}
+}
+@media (max-width:1023px){.bv__panel{padding:14px 18px 16px}.bv__lista li{line-height:18px}.bv{gap:18px;padding:20px 20px 18px 24px}.bv h1{font-size:32px;line-height:37px}.bv__nota p{font-size:15px;line-height:21px}.bv__lista li{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.bv *{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<main class="bv" aria-label="Bienvenida al curso">
+ <section class="bv__izq">
+  <div class="tt-sep" role="presentation"><span>Video de bienvenida</span></div>
+  <h1>¡Bienvenidos al Teacher Training de Python Nivel 1!</h1>
+  <div class="bv__aru" role="note" aria-label="Nota de Aru">
+   <div class="tt-pet" data-estado="saluda" id="aru"></div>
+   <div class="bv__nota"><b><span class="tt-icon" aria-hidden="true">sticky_note_2</span>Nota de Aru</b>
+    <p>Antes de comenzar, te invito a ver el video de bienvenida al curso y cómo aprovecharlo al máximo en tu práctica docente.</p></div>
+  </div>
+ </section>
+ <div class="bv__img"><img src="../../assets/img/video-docente-tiza.jpg" alt=""></div>
+</main>
+<script src="../../assets/buho.js"></script>
+<script>
+(function(){var a=document.getElementById('aru');if(!window.TT_BUHO)return;a.innerHTML=window.TT_BUHO('script','bv');
+setTimeout(function(){a.dataset.estado='senala';},3800);})();
+</script>
+</body>
+</html>
