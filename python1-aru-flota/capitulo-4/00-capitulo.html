@@ -107,7 +107,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     botones[i].scrollIntoView({ block: 'nearest' });
     $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1;
-    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? 'Fin del capítulo' : 'Siguiente');
+    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (D.sinNumero ? 'Listo' : 'Fin del capítulo') : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
     pintar();
