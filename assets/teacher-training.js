@@ -308,22 +308,23 @@
   };
   /* Introducción · Capacidades: qué podrá hacer el docente al terminar (una por eje del curso). */
   P.capacidades = function (d, root) {
-    var EJES = [['school', 'Dominar el tema'], ['map', 'Conocer el curso'], ['psychology_alt', 'Guiar sin dar la respuesta']], n = d.capitulos || 5;
-    var puntos = ''; for (var i = 0; i < n; i++) puntos += '<i style="width:8px;height:8px;border-radius:50%;background:' + (i < n - 1 ? 'rgba(255,255,255,.55)' : 'var(--dt-idear)') + '"></i>';
-    root.innerHTML = '<div class="tt-body tt-bleed" style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">' +
-      '<div class="tt-col" style="padding:26px 28px 22px 40px;gap:12px;justify-content:center">' +
+    var EJES = [['school', 'Dominar el tema', 'v'], ['map', 'Conocer el curso', 'd'], ['psychology_alt', 'Guiar sin dar la respuesta', 'p']], n = d.capitulos || 5;
+    var puntos = ''; for (var i = 0; i < n; i++) puntos += '<i' + (i === n - 1 ? ' class="es-stem"' : '') + '></i>';
+    root.classList.add('es-capacidades');
+    root.innerHTML = '<div class="tt-body tt-bleed tt-capx">' +
+      '<div class="tt-capx__izq">' +
       '<p class="tt-eyebrow" style="margin:0">Teacher Training · Línea ' + esc(LINEAS[d.linea].nombre) + '</p>' +
-      '<h1 style="font:700 34px/40px var(--font-display);margin:0">' + esc(d.cursoNombre) + ' para docentes</h1>' +
-      '<p class="tt-text" style="color:var(--ink-muted)">' + rt(d.resumen) + '</p>' +
-      '<div style="background:var(--marino);color:#fff;border-radius:14px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px">' +
-      '<div style="display:flex;align-items:center;gap:12px">' + ico('schedule', 'font-size:26px;width:26px;color:var(--dt-evaluar)') + '<div><p style="font:600 16px/22px var(--font-display);margin:0">5 horas de formación</p><p style="font:500 13px/18px var(--font-body);margin:0;color:#c9d6ee">' + esc(d.detalleHoras || 'Práctica guiada · Tutor Kay · Certificado') + '</p></div></div>' +
-      '<div style="display:flex;align-items:center;gap:12px">' + ico('menu_book', 'font-size:24px;width:24px;color:var(--dt-evaluar)') + '<div><p style="font:600 16px/22px var(--font-display);margin:0">' + n + ' capítulos</p><p style="font:500 13px/18px var(--font-body);margin:0;color:#c9d6ee">' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '</p></div><span style="display:flex;gap:5px" aria-hidden="true">' + puntos + '</span></div></div>' +
-      '<h2 style="font:600 19px/26px var(--font-display);margin:4px 0 0;color:var(--entender)">¿Qué aprenderás en este curso?</h2>' +
-      '<p class="tt-text" style="color:var(--ink-muted)">' + rt(d.aprenderas) + '</p></div>' +
-      '<div style="display:flex;flex-direction:column;background:var(--surface-sunken);padding:20px 24px 0"><div style="flex:none;height:178px;border-radius:14px 14px 0 0;overflow:hidden"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>' +
-      '<div style="flex:1;margin:0 -24px;background:var(--marino);color:#fff;padding:16px 26px 18px;display:flex;flex-direction:column;gap:10px"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
-      '<p style="font:700 19px/25px var(--font-display);margin:0">Al terminar serás capaz de:</p><ul class="tt-lista" style="gap:9px">' +
-      d.capacidades.map(function (c, i) { var e = EJES[i] || EJES[0]; return '<li style="font-size:14px;line-height:20px">' + ico(e[0], 'color:var(--dt-evaluar)') + '<span><strong style="display:block;font:700 11px/15px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#c9d6ee">' + e[1] + '</strong>' + rt(c) + '</span></li>'; }).join('') +
+      '<h1 class="tt-capx__h1">' + esc(d.cursoNombre) + ' para docentes</h1>' +
+      '<p class="tt-capx__res">' + rt(d.resumen) + '</p>' +
+      '<div class="tt-capx__datos">' +
+      '<div class="tt-capx__dato"><span class="tt-capx__ico">' + ico('schedule') + '</span><div><b>5 horas</b><small>' + esc(d.detalleHoras || 'Práctica guiada · Tutor Kay · Certificado') + '</small></div></div>' +
+      '<div class="tt-capx__dato"><span class="tt-capx__ico">' + ico('menu_book') + '</span><div><b>' + n + ' capítulos <span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></b><small>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '</small></div></div></div>' +
+      '<div class="tt-capx__aprende"><p class="tt-capx__h2">¿Qué aprenderás en este curso?</p><p>' + rt(d.aprenderas) + '</p></div>' +
+      '<div class="tt-nota-slot"></div></div>' +
+      '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt=""></div>' +
+      '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
+      '<p class="tt-capx__ptit">Al terminar serás capaz de:</p><ul class="tt-capx__lista">' +
+      d.capacidades.map(function (c, i) { var e = EJES[i] || EJES[0]; return '<li><span class="tt-capx__chip tt-capx__chip--' + e[2] + '">' + ico(e[0]) + '</span><span><strong>' + e[1] + '</strong>' + rt(c) + '</span></li>'; }).join('') +
       '</ul></div></div></div>';
   };
   P.videointro = function (d, root) {
@@ -769,7 +770,7 @@
     var el = document.createElement('div'); el.innerHTML = html; el.setAttribute('role', 'note'); el.setAttribute('aria-label', 'Nota de Clara, docente mentora');
     if (head && head.firstElementChild && head.firstElementChild.className.indexOf('tt-momento') >= 0 || head && head.firstElementChild && head.firstElementChild.className.indexOf('tt-eyebrow') >= 0) {
       el.className = 'tt-guia'; head.replaceChild(el, head.firstElementChild);
-    } else { el.className = 'tt-guia tt-guia--suelta tt-guia--en-' + d.plantilla; root.appendChild(el); }
+    } else if (root.querySelector('.tt-nota-slot')) { el.className = 'tt-guia tt-guia--slot'; root.querySelector('.tt-nota-slot').appendChild(el); } else { el.className = 'tt-guia tt-guia--suelta tt-guia--en-' + d.plantilla; root.appendChild(el); }
     var v = document.documentElement.dataset.clara;
     if (v) variante(v, d, root, el, dice);
   }

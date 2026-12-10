@@ -339,6 +339,39 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-ig__t{flex:none}
 @media (max-width:1000px){.tt-ig__t{display:none}.tt-ig__h{font-size:16px;line-height:21px}}
 
+/* ===== Introducción · Capacidades (v2, más aire) ===== */
+.tt-frame.es-capacidades{max-width:none}
+.tt-capx{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;box-sizing:border-box;gap:28px;padding:26px 28px 24px 40px;background:var(--surface)}
+.tt-capx__izq{display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
+.tt-capx__h1{font:700 36px/40px var(--font-display);margin:0;letter-spacing:-.01em}
+.tt-capx__res{margin:0;font:400 15.5px/23px var(--font-body);color:var(--ink-muted)}
+.tt-capx__res strong{color:var(--ink)}
+.tt-capx__datos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tt-capx__dato{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-card)}
+.tt-capx__ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--entender-tint);color:var(--entender)}
+.tt-capx__ico .tt-icon{font-size:21px;width:21px}
+.tt-capx__dato b{display:block;white-space:nowrap;font:600 16px/21px var(--font-display);color:var(--ink)}
+.tt-capx__dato small{display:block;font:500 12.5px/17px var(--font-body);color:var(--ink-muted)}
+.tt-capx__puntos{display:flex;gap:4px;margin-top:5px}.tt-capx__puntos i{width:7px;height:7px;border-radius:50%;background:#c3cde0}.tt-capx__puntos i.es-stem{background:var(--dt-idear)}
+.tt-capx__aprende{background:var(--entender-tint);border-radius:14px;padding:12px 16px;border-left:4px solid var(--entender)}
+.tt-capx__aprende p{margin:0;font:400 14.5px/21px var(--font-body);color:var(--entender-ink)}
+.tt-capx__aprende .tt-capx__h2{font:600 16px/22px var(--font-display);margin:0 0 3px;color:var(--entender)}
+.tt-capx__der{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.tt-capx__foto{flex:0 0 44%;min-height:0;border-radius:20px 20px 0 0;overflow:hidden;margin:0 18px -26px;position:relative;z-index:1;box-shadow:var(--shadow-lift)}
+.tt-capx__foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tt-capx__panel{flex:1 1 auto;min-height:0;background:var(--marino);color:#fff;border-radius:20px;padding:40px 24px 18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.tt-capx__ptit{font:700 19px/24px var(--font-display);margin:0}
+.tt-capx__lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tt-capx__lista li{display:flex;gap:12px;align-items:flex-start;font:400 14px/19px var(--font-body);color:#e7edf8}
+.tt-capx__lista strong{display:block;font:700 11px/15px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:#fff;margin-bottom:1px}
+.tt-capx__chip{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--marino)}
+.tt-capx__chip .tt-icon{font-size:19px;width:19px}
+.tt-capx__chip--v{background:var(--dt-evaluar)}.tt-capx__chip--d{background:var(--dt-definir)}.tt-capx__chip--p{background:var(--dt-prototipar)}
+.tt-nota-slot:empty{display:none}
+.tt-guia--slot{margin:0}
+.clara--mascota .tt-guia--slot .tt-pet--head:has(.tt-buho){width:56px;height:62px;margin:0 2px 0 -4px}
+@media (max-width:1023px){.tt-capx{gap:18px;padding:20px 20px 18px 24px}.tt-capx__h1{font-size:30px;line-height:34px}.tt-capx__res{font-size:14.5px;line-height:21px}.tt-capx__aprende p{font-size:13.5px;line-height:19px}.tt-capx__panel{padding:36px 18px 14px}.tt-capx__lista li{font-size:13px;line-height:18px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
