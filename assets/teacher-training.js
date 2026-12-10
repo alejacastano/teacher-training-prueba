@@ -602,6 +602,28 @@
     menu();
   };
 
+  /* Cierre de los capítulos: logros por capítulo (con su avance real) y lo que sigue */
+  P.cierrecaps = function (d, root) {
+    var hechos = 0;
+    var items = d.logros.map(function (l) {
+      var pr = TT.progress({ curso: d.curso, capitulo: l.capitulo }, new Array(l.recursos || 9)), ok = pr.hechos >= pr.total; if (ok) hechos++;
+      return '<li class="' + (ok ? 'ok' : '') + '">' + ico(ok ? 'check_circle' : 'radio_button_unchecked') + '<span>' + rt(l.texto) + '<small>Capítulo ' + l.capitulo + (ok ? '' : ' · pendiente, página ' + (l.capitulo + 1)) + '</small></span></li>';
+    }).join('');
+    var todos = hechos === d.logros.length, faltan = d.logros.length - hechos;
+    root.classList.add('es-cierrecaps');
+    root.innerHTML = head(d, d.nombre || 'Cierre de los capítulos') + '<div class="tt-body tt-cierre">' +
+      '<div class="tt-cierre__izq"><p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + hechos + ' de ' + d.logros.length + ' capítulos</p>' +
+      '<h2 class="tt-cierre__h">' + (todos ? rt(d.titulo) : hechos === 0 ? 'Este es su punto de llegada' : 'Van muy bien: les ' + (faltan === 1 ? 'falta 1 capítulo' : 'faltan ' + faltan + ' capítulos')) + '</h2>' +
+      '<p class="tt-cierre__sub">' + (todos ? rt(d.texto) : hechos === 0 ? 'Al completar los capítulos, tendrán:' : 'Esto es lo que ya tienen. Los capítulos pendientes se retoman desde la página indicada.') + '</p>' +
+      '<ul class="tt-cierre__lista">' + items + '</ul>' +
+      (todos ? '<p class="tt-cierre__sello">' + ico('workspace_premium') + rt(d.sello) + '</p>' : '') + '</div>' +
+      '<div class="tt-cierre__der"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
+      '<p class="tt-cierre__ptit">' + ico('task_alt') + 'Lo que sigue · Fase 5, Evaluar</p><ol class="tt-cierre__pasos">' +
+      d.siguientes.map(function (s, k) { return '<li><b>' + (k + 1) + '</b><span><em class="tt-cierre__pt">' + esc(s.titulo) + '</em>' + rt(s.texto) + '</span></li>'; }).join('') + '</ol></div>' +
+      (todos ? '<div class="tt-confeti" aria-hidden="true">' + new Array(26).join('<i></i>') + '</div>' : '') + '</div>';
+    if (todos) TT.complete();
+  };
+
   /* Guía docente · Recorrido guiado: réplica del menú de la guía; cada parte muestra qué trae y cómo usarla */
   P.recorrido = function (d, root) {
     root.innerHTML = head(d, d.nombre) +
