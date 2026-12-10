@@ -293,18 +293,20 @@
   /* ===== Páginas fijas ===== */
   P.introduccion = function (d, root) {
     var L = LINEAS[d.linea];
-    root.innerHTML = '<div class="tt-body tt-bleed" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">' +
-      '<div class="tt-col" style="padding:30px 28px 26px 40px;justify-content:center;gap:14px">' +
-      '<div class="tt-row" style="justify-content:space-between"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><img src="' + TT.base + 'img/logo.png" alt="Arukay AI Campus" style="height:44px"></div>' +
+    root.classList.add('es-intro');
+    root.innerHTML = '<div class="tt-body tt-bleed tt-capx tt-introx">' +
+      '<div class="tt-capx__izq">' +
+      '<div class="tt-row" style="justify-content:space-between;align-items:center"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><img src="' + TT.base + 'img/logo.png" alt="Arukay AI Campus" style="height:40px"></div>' +
       '<p class="tt-eyebrow" style="margin:0">Teacher Training · Línea ' + esc(L.nombre) + '</p>' +
-      '<h1 class="tt-cover-h1">' + esc(d.cursoNombre) + '</h1>' +
-      '<p class="tt-text" style="max-width:470px">' + rt(d.promesa) + '</p>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' +
-      [['school', 'Dominar el tema'], ['map', 'Conocer el curso'], ['psychology_alt', 'Guiar sin dar la respuesta']].map(function (e) {
-        return '<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 14px/19px var(--font-body);display:flex;flex-direction:column;gap:4px">' + ico(e[0], 'color:var(--entender)') + e[1] + '</div>';
+      '<h1 class="tt-introx__h1">' + esc(d.cursoNombre) + '</h1>' +
+      '<p class="tt-capx__res">' + rt(d.promesa) + '</p>' +
+      '<div class="tt-introx__ejes">' +
+      [['school', 'Dominar el tema', 'v'], ['map', 'Conocer el curso', 'd'], ['psychology_alt', 'Guiar sin dar la respuesta', 'p']].map(function (e) {
+        return '<div class="tt-introx__eje"><span class="tt-capx__chip tt-capx__chip--' + e[2] + '">' + ico(e[0]) + '</span><span>' + e[1] + '</span></div>';
       }).join('') + '</div>' +
-      '<div class="tt-row tt-small" style="gap:18px">' + ico('schedule') + ' 5 horas · ' + ico('workspace_premium') + ' Certificado individual · ' + ico('devices') + ' Computador o tablet</div>' +
-      '</div><div class="tt-photo"><img src="' + esc(img(d.foto || 'intro-docente-tablero.jpg')) + '" alt=""></div></div>';
+      '<div class="tt-introx__meta">' + '<span>' + ico('schedule') + '5 horas</span><span>' + ico('workspace_premium') + 'Certificado individual</span><span>' + ico('devices') + 'Computador o tablet</span></div>' +
+      '<div class="tt-nota-slot"></div></div>' +
+      '<div class="tt-capx__der"><div class="tt-introx__foto"><img src="' + esc(img(d.foto || 'intro-docente-tablero.jpg')) + '" alt=""></div></div></div>';
   };
   /* Introducción · Capacidades: qué podrá hacer el docente al terminar (una por eje del curso). */
   P.capacidades = function (d, root) {
