@@ -103,3 +103,759 @@
 
   TT.base = BASE;
 })();
+/* ===== El búho de Arukay: compañero del curso, uno por línea =====
+   Personaje vectorial con piezas separadas para animarlas (cuerpo, alas, ojos, pupilas, accesorio).
+   Máquina de estados como la de Gentle Dot: el contenedor .tt-pet lleva data-estado =
+   "" (reposo) | senala | piensa | saluda | celebra. Lo único que cambia por línea es el accesorio. */
+(function () {
+  var AZ = '#3d84d9', AZ2 = '#2a63b8', AZ3 = '#1f4f99', CARA = '#eef5fe', NAR = '#f7a35c', NAR2 = '#e07f2e', TINTA = '#0f1e3d';
+  function defs(id) {
+    return '<defs>' +
+      '<linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa0ec"/><stop offset=".55" stop-color="' + AZ + '"/><stop offset="1" stop-color="' + AZ2 + '"/></linearGradient>' +
+      '<linearGradient id="' + id + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + AZ2 + '"/><stop offset="1" stop-color="' + AZ3 + '"/></linearGradient>' +
+      '<radialGradient id="' + id + 'p" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcebfd"/></radialGradient>' +
+      '<radialGradient id="' + id + 'o" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#2b3f6e"/><stop offset="1" stop-color="' + TINTA + '"/></radialGradient>' +
+      '</defs>';
+  }
+  var ACC = {
+    /* Script: las llaves de la marca, flotando y brillando */
+    script: '<g class="b-acc b-acc--flota"><path d="M24 74c-11 0-9 15-9 22 0 8-6 10-10 10 4 0 10 2 10 10 0 7-2 22 9 22" fill="none" stroke="#7cc8f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M176 74c11 0 9 15 9 22 0 8 6 10 10 10-4 0-10 2-10 10 0 7 2 22-9 22" fill="none" stroke="#7cc8f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>',
+    /* Bloques + Robótica: dos bloques que encajan */
+    bloques: '<g class="b-acc b-acc--mano"><rect x="146" y="152" width="34" height="22" rx="5" fill="#8cc084"/><rect x="152" y="130" width="34" height="22" rx="5" fill="' + NAR + '"/><circle cx="169" cy="129" r="5" fill="' + NAR + '"/>' +
+      '<rect x="146" y="152" width="34" height="22" rx="5" fill="none" stroke="#5b9450" stroke-width="2.5"/><rect x="152" y="130" width="34" height="22" rx="5" fill="none" stroke="' + NAR2 + '" stroke-width="2.5"/><path d="M158 136h10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>',
+    /* Iconográfico: un crayón */
+    iconografico: '<g class="b-acc b-acc--mano" transform="rotate(-28 168 150)"><rect x="158" y="128" width="18" height="50" rx="4" fill="#f5ce3e"/><path d="M158 128l9-20 9 20z" fill="#e8b52a"/><path d="M164 114l3-6 3 6z" fill="#ee3b3b"/>' +
+      '<rect x="158" y="160" width="18" height="10" fill="' + AZ2 + '"/><rect x="161" y="132" width="4" height="22" rx="2" fill="#fff" opacity=".55"/></g>',
+    /* Diseño: un lápiz y un cubo 3D */
+    diseno: '<g class="b-acc b-acc--flota"><path d="M168 38l16 9v18l-16 9-16-9V47z" fill="#b89af0"/><path d="M168 56l16-9v18l-16 9z" fill="#8a63d2"/><path d="M152 47l16 9v18l-16-9z" fill="#9f7ee3"/><path d="M152 47l16-9 16 9-16 9z" fill="#d4c2f8"/></g>' +
+      '<g class="b-acc b-acc--mano" transform="rotate(-35 168 150)"><rect x="162" y="124" width="14" height="48" rx="3" fill="#ee3b3b"/><path d="M162 172l7 14 7-14z" fill="#f3d2a2"/><path d="M167 182l2 4 2-4z" fill="' + TINTA + '"/><rect x="162" y="124" width="14" height="8" rx="2" fill="#f7a35c"/></g>',
+    /* Ofimática: una moneda y una mini gráfica */
+    ofimatica: '<g class="b-acc b-acc--mano"><circle cx="168" cy="150" r="17" fill="#f5ce3e"/><circle cx="168" cy="150" r="12" fill="none" stroke="#e8b52a" stroke-width="3"/><path d="M172 143c-2-2-8-2-8 2s8 2 8 6-6 4-9 2M168 139v22" fill="none" stroke="#a87a10" stroke-width="2.5" stroke-linecap="round"/></g>' +
+      '<g class="b-acc b-acc--flota"><rect x="160" y="52" width="7" height="16" rx="2" fill="#8cc084"/><rect x="170" y="42" width="7" height="26" rx="2" fill="#1aa3db"/><rect x="180" y="32" width="7" height="36" rx="2" fill="' + NAR + '"/></g>'
+  };
+  function buho(linea, id) {
+    return '<svg class="tt-buho" viewBox="0 0 200 222" role="img" aria-label="Búho de Arukay">' + defs(id) +
+      '<ellipse class="b-sombra" cx="100" cy="212" rx="48" ry="6" fill="' + TINTA + '" opacity=".14"/>' +
+      '<g class="b-todo">' +
+      '<g class="b-pies"><ellipse cx="82" cy="200" rx="12" ry="6" fill="' + NAR + '"/><ellipse cx="118" cy="200" rx="12" ry="6" fill="' + NAR + '"/></g>' +
+      '<g class="b-ala b-ala--i"><path d="M38 112c-20 16-22 52 2 70 10-16 14-44 8-70z" fill="url(#' + id + 'a)"/><path d="M34 140c4 4 8 4 12 0M33 154c4 4 8 4 12 0" fill="none" stroke="#5aa0ec" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>' +
+      '<path d="M54 62c-10-16-14-32-8-46 14 10 28 22 36 32z" fill="url(#' + id + 'a)"/><path d="M146 62c10-16 14-32 8-46-14 10-28 22-36 32z" fill="url(#' + id + 'a)"/>' +
+      '<path class="b-cuerpo" d="M100 38c52 0 72 40 70 84-2 48-30 78-70 78s-68-30-70-78c-2-44 18-84 70-84z" fill="url(#' + id + 'c)"/>' +
+      '<path d="M62 56c10-10 24-14 38-14" fill="none" stroke="#9cc8f6" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+      '<ellipse cx="100" cy="162" rx="40" ry="30" fill="#d6e7fb"/>' +
+      '<path d="M84 152q6 7 12 0M104 152q6 7 12 0M94 167q6 7 12 0M74 166q5 6 10 0M116 166q5 6 10 0" fill="none" stroke="#a9c8ef" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M100 72c-18-20-58-14-56 22 2 30 28 42 56 32 28 10 54-2 56-32 2-36-38-42-56-22z" fill="' + CARA + '"/>' +
+      '<g class="b-ojos">' +
+      '<circle cx="73" cy="94" r="22" fill="url(#' + id + 'p)" stroke="' + AZ2 + '" stroke-width="3"/><circle cx="127" cy="94" r="22" fill="url(#' + id + 'p)" stroke="' + AZ2 + '" stroke-width="3"/>' +
+      '<g class="b-pupilas"><circle cx="75" cy="96" r="12" fill="url(#' + id + 'o)"/><circle cx="125" cy="96" r="12" fill="url(#' + id + 'o)"/>' +
+      '<circle cx="80" cy="90" r="4.5" fill="#fff"/><circle cx="130" cy="90" r="4.5" fill="#fff"/><circle cx="71" cy="101" r="2" fill="#fff"/><circle cx="121" cy="101" r="2" fill="#fff"/></g></g>' +
+      '<ellipse cx="56" cy="120" rx="8" ry="4.5" fill="#ff8fab" opacity=".55"/><ellipse cx="144" cy="120" rx="8" ry="4.5" fill="#ff8fab" opacity=".55"/>' +
+      '<path d="M91 112q9-9 18 0-9 16-18 0z" fill="' + NAR + '"/><path d="M95 112q5-4 10 0" fill="none" stroke="#ffd0a3" stroke-width="2" stroke-linecap="round"/>' +
+      '<g class="b-ala b-ala--d"><path d="M162 112c20 16 22 52-2 70-10-16-14-44-8-70z" fill="url(#' + id + 'a)"/><path d="M154 140c4 4 8 4 12 0M155 154c4 4 8 4 12 0" fill="none" stroke="#5aa0ec" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>' +
+      (ACC[linea] || ACC.script) +
+      '</g>' +
+      '<g class="b-extra b-extra--piensa"><circle cx="158" cy="36" r="5" fill="#fff" stroke="' + AZ2 + '" stroke-width="2"/><circle cx="172" cy="24" r="7" fill="#fff" stroke="' + AZ2 + '" stroke-width="2"/><circle cx="190" cy="8" r="9" fill="#fff" stroke="' + AZ2 + '" stroke-width="2"/></g>' +
+      '<g class="b-extra b-extra--celebra"><path d="M30 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f5ce3e"/><path d="M170 20l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#7cc8f0"/><path d="M180 90l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ee3b3b"/></g>' +
+      '</svg>';
+  }
+
+  /* Versión sobria: misma silueta de marca, geometría del logo, marino plano,
+     ojos serenos con párpado y gafas de profesor. Sin mejillas ni brillos grandes. */
+  var M1 = '#1b3363', M2 = '#2a4a86', M3 = '#13254a', CL = '#e9eef7';
+  function sobrio(linea, id) {
+    return '<svg class="tt-buho tt-buho--sobrio" viewBox="0 0 200 222" role="img" aria-label="Búho de Arukay">' +
+      '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + M2 + '"/><stop offset="1" stop-color="' + M1 + '"/></linearGradient>' +
+      '<radialGradient id="' + id + 'p" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcebfd"/></radialGradient>' +
+      '<radialGradient id="' + id + 'o" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#2b3f6e"/><stop offset="1" stop-color="' + TINTA + '"/></radialGradient></defs>' +
+      '<ellipse class="b-sombra" cx="100" cy="212" rx="44" ry="5" fill="' + TINTA + '" opacity=".14"/>' +
+      '<g class="b-todo">' +
+      '<g class="b-pies"><path d="M74 196h18l-3 8h-12z" fill="' + NAR2 + '"/><path d="M108 196h18l-3 8h-12z" fill="' + NAR2 + '"/></g>' +
+      '<g class="b-ala b-ala--i"><path d="M38 110c-18 18-20 52 0 72 10-18 14-46 10-72z" fill="' + M3 + '"/><path d="M36 146l8 6M36 160l8 6" stroke="' + M2 + '" stroke-width="2.5" stroke-linecap="round"/></g>' +
+      '<path d="M58 60L46 16l40 30z" fill="' + M3 + '"/><path d="M142 60l12-44-40 30z" fill="' + M3 + '"/>' +
+      '<path class="b-cuerpo" d="M100 36c50 0 70 36 68 82-2 50-30 82-68 82s-66-32-68-82c-2-46 18-82 68-82z" fill="url(#' + id + 'c)"/>' +
+      '<path d="M100 140c22 0 38 14 38 32 0 14-16 26-38 26s-38-12-38-26c0-18 16-32 38-32z" fill="' + M2 + '"/>' +
+      '<path d="M86 154l7 6 7-6 7 6 7-6M80 170l7 6 7-6 7 6 7-6 7 6 7-6" fill="none" stroke="#7cc8f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>' +
+      '<path d="M100 74c-14-16-54-16-54 18 0 26 24 38 54 32 30 6 54-6 54-32 0-34-40-34-54-18z" fill="' + CL + '"/>' +
+      '<g class="b-ojos">' +
+      '<circle cx="73" cy="94" r="22" fill="url(#' + id + 'p)" stroke="' + M1 + '" stroke-width="3"/><circle cx="127" cy="94" r="22" fill="url(#' + id + 'p)" stroke="' + M1 + '" stroke-width="3"/>' +
+      '<g class="b-pupilas"><circle cx="75" cy="96" r="12" fill="url(#' + id + 'o)"/><circle cx="125" cy="96" r="12" fill="url(#' + id + 'o)"/>' +
+      '<circle cx="80" cy="90" r="4.5" fill="#fff"/><circle cx="130" cy="90" r="4.5" fill="#fff"/><circle cx="71" cy="101" r="2" fill="#fff"/><circle cx="121" cy="101" r="2" fill="#fff"/></g></g>' +
+      '<path d="M94 112l6-5 6 5-6 11z" fill="' + NAR + '"/>' +
+      '<g class="b-ala b-ala--d"><path d="M162 110c18 18 20 52 0 72-10-18-14-46-10-72z" fill="' + M3 + '"/><path d="M164 146l-8 6M164 160l-8 6" stroke="' + M2 + '" stroke-width="2.5" stroke-linecap="round"/></g>' +
+      (ACC[linea] || ACC.script) +
+      '</g>' +
+      '<g class="b-extra b-extra--piensa"><circle cx="160" cy="34" r="4" fill="#fff" stroke="' + M1 + '" stroke-width="2"/><circle cx="174" cy="22" r="6" fill="#fff" stroke="' + M1 + '" stroke-width="2"/></g>' +
+      '<g class="b-extra b-extra--celebra"><path d="M172 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#7cc8f0"/><path d="M30 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f5ce3e"/></g>' +
+      '</svg>';
+  }
+  var NOMBRES = { script: 'Aru', bloques: 'Aru', iconografico: 'Aru', diseno: 'Aru', ofimatica: 'Aru' };
+  var M = {};
+  var ESTILO = (document.documentElement.getAttribute('data-buho') || '');
+  /* Diseño elegido (10 dic 2026): colores, orejas y alas del sobrio + ojos del tierno, sin gafas.
+     buho() (tierno original) queda como referencia. */
+  function dibuja(l, id, estilo) { return (estilo === 'tierno' ? buho : sobrio)(l, id); }
+  ['script', 'bloques', 'iconografico', 'diseno', 'ofimatica'].forEach(function (l) { M[l] = { nombre: NOMBRES[l], svg: dibuja(l, 'bh' + l, ESTILO), buho: true }; });
+  window.TT_MASCOTAS = M;
+  window.TT_BUHO = dibuja;
+})();
+
+/* ===== Plantillas del esqueleto generalizable =====
+   Cada recurso es un HTML casi vacío con un bloque de datos:
+     <main class="tt-frame tt-root" id="tt"></main>
+     <script type="application/json" id="tt-datos">{ "plantilla": "tarjetas", ... }</script>
+   Este script dibuja la pantalla según "plantilla". El contenido cambia por curso;
+   el código es el mismo para los 53 cursos. */
+(function () {
+  var TT = window.TT;
+  var LINEAS = {
+    iconografico: { nombre: 'Iconográfico', icono: 'touch_app', motor: 'flechas' },
+    bloques: { nombre: 'Bloques + Robótica', icono: 'extension', motor: 'bloques' },
+    script: { nombre: 'Script', icono: 'terminal', motor: 'python' },
+    diseno: { nombre: 'Diseño', icono: 'view_in_ar', motor: 'hotspots' },
+    ofimatica: { nombre: 'Ofimática', icono: 'table_chart', motor: 'hoja' }
+  };
+  var MOMENTOS = {
+    entender: ['Entender', 'lightbulb'], fijar: ['Fijar', 'style'],
+    practicar: ['Practicar', 'code'], mediar: ['Mediar', 'forum'], kay: ['Tutor Kay', 'smart_toy']
+  };
+  var FASES = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
+  TT.LINEAS = LINEAS; TT.MOMENTOS = MOMENTOS; TT.FASES = FASES;
+
+  /* --- utilidades --- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* Texto enriquecido mínimo para el equipo de contenido: `código` y **negrita**. */
+  function rt(s) { return esc(s).replace(/`([^`]+)`/g, '<code class="tt-c">$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>'); }
+  function ico(n, st) { return '<span class="tt-icon" aria-hidden="true"' + (st ? ' style="' + st + '"' : '') + '>' + n + '</span>'; }
+  function img(src) { return /^(https?:|\/|\.)/.test(src) ? src : TT.base + 'img/' + src; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function press(list, el) { list.forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); }); }
+  function fb(el, ok, txt) { el.hidden = false; el.className = 'tt-feedback ' + (ok ? 'ok' : 'no'); el.style.margin = '0'; el.innerHTML = rt(txt); }
+  TT.rt = rt; TT.esc = esc;
+
+  /* Python: resalta palabras clave para mostrar código (no para editar). */
+  var KW = /\b(for|in|while|if|elif|else|def|return|break|continue|and|or|not|True|False|None|import|from|let|const|function|var)\b/g;
+  function hl(line) {
+    var out = esc(line), parts = [];
+    function guarda(cls) { return function (m) { parts.push('<span class="' + cls + '">' + m + '</span>'); return String.fromCharCode(0xE000 + parts.length - 1); }; }
+    out = out.replace(/(#.*)$/, guarda('c'));
+    out = out.replace(/(&quot;.*?&quot;|'[^']*')/g, guarda('s'));
+    out = out.replace(KW, '<span class="k">$1</span>').replace(/\b(\d+)\b/g, '<span class="n">$1</span>').replace(/\b([a-z_]+)(?=\()/g, '<span class="f">$1</span>');
+    return out.replace(/[\uE000-\uE0FF]/g, function (m) { return parts[m.charCodeAt(0) - 0xE000]; });
+  }
+  function codigo(src, marcar) {
+    return '<pre class="tt-vis">' + String(src).split('\n').map(function (l, i) {
+      return '<span class="ln' + ((marcar || []).indexOf(i + 1) >= 0 ? ' on' : '') + '">' + (hl(l) || ' ') + '</span>';
+    }).join('') + '</pre>';
+  }
+  function bloques(lista) {
+    return '<div class="tt-bloques">' + lista.map(function (b) {
+      return '<span class="tt-bloque' + (b.dentro ? ' dentro' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + esc(b.texto) + '</span>';
+    }).join('') + '</div>';
+  }
+  function hojaEstatica(t) {
+    var cols = t.filas[0].length, h = '<table class="tt-hoja"><tr><th class="fila"></th>';
+    for (var c = 0; c < cols; c++) h += '<th>' + String.fromCharCode(65 + c) + '</th>';
+    h += '</tr>';
+    t.filas.forEach(function (f, i) {
+      h += '<tr><th class="fila">' + (i + 1) + '</th>' + f.map(function (v) { return '<td class="' + (typeof v === 'number' || /^=/.test(v) ? 'num' : '') + '"><span>' + esc(v) + '</span></td>'; }).join('') + '</tr>';
+    });
+    return h + '</table>';
+  }
+  /* Un "visual" sirve en infografía, ejemplo resuelto y caso de aula, en cualquier línea. */
+  function visual(v) {
+    if (!v) return '';
+    if (v.codigo) return codigo(v.codigo, v.marcar);
+    if (v.bloques) return bloques(v.bloques);
+    if (v.hoja) return hojaEstatica(v.hoja);
+    if (v.imagen) return '<img class="tt-img" src="' + esc(img(v.imagen)) + '" alt="' + esc(v.alt || '') + '">';
+    if (v.fichas) return '<div class="tt-fichas">' + v.fichas.map(function (f) { return '<span>' + rt(f) + '</span>'; }).join('') + '</div>';
+    if (v.destacado) return '<div class="tt-destacado">' + ico(v.icono || 'lightbulb') + '<span>' + rt(v.destacado) + '</span></div>';
+    if (v.flechas) return '<div class="tt-fichas">' + v.flechas.map(function (f) { return '<span style="font-size:20px">' + esc({ arriba: '↑', abajo: '↓', izquierda: '←', derecha: '→' }[f] || f) + '</span>'; }).join('') + '</div>';
+    return '';
+  }
+
+  /* --- encabezado común --- */
+  function head(d, nombre) {
+    var m = MOMENTOS[d.momento], izq;
+    if (m) izq = '<span class="tt-momento tt-momento--' + d.momento + '">' + ico(m[1]) + m[0] + ' · ' + esc(nombre) + '</span>';
+    else if (d.fase) { var f = FASES.filter(function (x) { return x[0] === d.fase; })[0]; izq = '<span class="tt-momento tt-momento--mediar">' + ico('rocket_launch') + 'Proyecto STEM · ' + f[1] + '</span>'; }
+    else izq = '<span class="tt-eyebrow" style="margin:0">' + esc(nombre) + '</span>';
+    var der = d.capitulo ? 'Capítulo ' + d.capitulo + ' · ' + esc(d.capituloNombre) + (d.recurso ? ' · Recurso ' + d.recurso + ' de ' + d.total : '') : esc(d.cursoNombre || '');
+    return '<header class="tt-head">' + izq + '<span class="tt-where">' + der + (d.recurso ? ' <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span>' : '') + '</span></header>';
+  }
+  function pausa() { return '<p class="tt-pausa" hidden id="tt-pausa">' + ico('check_circle', 'font-size:18px') + 'Aquí puedes hacer una pausa: tu avance quedó guardado.</p>'; }
+  function terminar(conPausa) { TT.complete(); if (conPausa) { var p = $('#tt-pausa'); if (p) p.hidden = false; } }
+
+  var P = {};
+
+  /* ===== Páginas fijas ===== */
+  P.introduccion = function (d, root) {
+    var L = LINEAS[d.linea];
+    root.innerHTML = '<div class="tt-body tt-bleed" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">' +
+      '<div class="tt-col" style="padding:30px 28px 26px 40px;justify-content:center;gap:14px">' +
+      '<div class="tt-row" style="justify-content:space-between"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><img src="' + TT.base + 'img/logo.png" alt="Arukay AI Campus" style="height:44px"></div>' +
+      '<p class="tt-eyebrow" style="margin:0">Teacher Training · Línea ' + esc(L.nombre) + '</p>' +
+      '<h1 class="tt-cover-h1">' + esc(d.cursoNombre) + '</h1>' +
+      '<p class="tt-text" style="max-width:470px">' + rt(d.promesa) + '</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' +
+      [['school', 'Dominar el tema'], ['map', 'Conocer el curso'], ['psychology_alt', 'Guiar sin dar la respuesta']].map(function (e) {
+        return '<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 14px/19px var(--font-body);display:flex;flex-direction:column;gap:4px">' + ico(e[0], 'color:var(--entender)') + e[1] + '</div>';
+      }).join('') + '</div>' +
+      '<div class="tt-row tt-small" style="gap:18px">' + ico('schedule') + ' 5 horas · ' + ico('workspace_premium') + ' Certificado individual · ' + ico('devices') + ' Computador o tablet</div>' +
+      '</div><div class="tt-photo"><img src="' + esc(img(d.foto || 'intro-docente-tablero.jpg')) + '" alt=""></div></div>';
+  };
+  /* Introducción · Capacidades: qué podrá hacer el docente al terminar (una por eje del curso). */
+  P.capacidades = function (d, root) {
+    var EJES = [['school', 'Dominar el tema'], ['map', 'Conocer el curso'], ['psychology_alt', 'Guiar sin dar la respuesta']], n = d.capitulos || 5;
+    var puntos = ''; for (var i = 0; i < n; i++) puntos += '<i style="width:8px;height:8px;border-radius:50%;background:' + (i < n - 1 ? 'rgba(255,255,255,.55)' : 'var(--dt-idear)') + '"></i>';
+    root.innerHTML = '<div class="tt-body tt-bleed" style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">' +
+      '<div class="tt-col" style="padding:26px 28px 22px 40px;gap:12px;justify-content:center">' +
+      '<p class="tt-eyebrow" style="margin:0">Teacher Training · Línea ' + esc(LINEAS[d.linea].nombre) + '</p>' +
+      '<h1 style="font:700 34px/40px var(--font-display);margin:0">' + esc(d.cursoNombre) + ' para docentes</h1>' +
+      '<p class="tt-text" style="color:var(--ink-muted)">' + rt(d.resumen) + '</p>' +
+      '<div style="background:var(--marino);color:#fff;border-radius:14px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px">' +
+      '<div style="display:flex;align-items:center;gap:12px">' + ico('schedule', 'font-size:26px;width:26px;color:var(--dt-evaluar)') + '<div><p style="font:600 16px/22px var(--font-display);margin:0">5 horas de formación</p><p style="font:500 13px/18px var(--font-body);margin:0;color:#c9d6ee">' + esc(d.detalleHoras || 'Práctica guiada · Tutor Kay · Certificado') + '</p></div></div>' +
+      '<div style="display:flex;align-items:center;gap:12px">' + ico('menu_book', 'font-size:24px;width:24px;color:var(--dt-evaluar)') + '<div><p style="font:600 16px/22px var(--font-display);margin:0">' + n + ' capítulos</p><p style="font:500 13px/18px var(--font-body);margin:0;color:#c9d6ee">' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '</p></div><span style="display:flex;gap:5px" aria-hidden="true">' + puntos + '</span></div></div>' +
+      '<h2 style="font:600 19px/26px var(--font-display);margin:4px 0 0;color:var(--entender)">¿Qué aprenderás en este curso?</h2>' +
+      '<p class="tt-text" style="color:var(--ink-muted)">' + rt(d.aprenderas) + '</p></div>' +
+      '<div style="display:flex;flex-direction:column;background:var(--surface-sunken);padding:20px 24px 0"><div style="flex:none;height:178px;border-radius:14px 14px 0 0;overflow:hidden"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>' +
+      '<div style="flex:1;margin:0 -24px;background:var(--marino);color:#fff;padding:16px 26px 18px;display:flex;flex-direction:column;gap:10px"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
+      '<p style="font:700 19px/25px var(--font-display);margin:0">Al terminar serás capaz de:</p><ul class="tt-lista" style="gap:9px">' +
+      d.capacidades.map(function (c, i) { var e = EJES[i] || EJES[0]; return '<li style="font-size:14px;line-height:20px">' + ico(e[0], 'color:var(--dt-evaluar)') + '<span><strong style="display:block;font:700 11px/15px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#c9d6ee">' + e[1] + '</strong>' + rt(c) + '</span></li>'; }).join('') +
+      '</ul></div></div></div>';
+  };
+  P.videointro = function (d, root) {
+    root.innerHTML = head(d, 'Video de bienvenida') + '<div class="tt-body tt-medio">' +
+      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? '<video controls preload="none" src="' + esc(d.src) + '"></video>' : '<img src="' + esc(img(d.foto || 'video-docente-tiza.jpg')) + '" alt=""><button class="tt-play" type="button" aria-label="Reproducir video">' + ico('play_arrow', 'font-size:40px') + '</button>') + '<span class="tt-medio__dur">' + esc(d.duracion || '1 min') + '</span></div>' +
+      '<div class="tt-col" style="justify-content:center"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small">Lo que encontrarás en este curso:</p><ul class="tt-lista">' +
+      d.puntos.map(function (p) { return '<li>' + ico(p.icono || 'check') + '<span>' + rt(p.texto) + '</span></li>'; }).join('') + '</ul></div></div>';
+    var b = $('.tt-play', root); if (b) b.addEventListener('click', function () { terminar(); });
+  };
+  P.menu = function (d, root) {
+    var caps = d.capitulos;
+    root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Capítulos') +
+      '<div class="tt-row" style="justify-content:space-between"><h2 class="tt-title">Elige por dónde empezar</h2><p class="tt-small">' + ico('touch_app', 'font-size:18px') + ' Toca el número de página arriba para abrir el capítulo.</p></div>' +
+      '<div class="tt-body tt-caps" style="--n:' + caps.length + '">' + caps.map(function (c, i) {
+        var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9));
+        return '<article class="tt-cap' + (stem ? ' tt-cap--stem' : '') + '"><div class="tt-cap__foto">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:' + (stem ? '.45' : '1') + '">' : '') + (c.foto ? '' : ico(c.icono || 'menu_book')) + '</div>' +
+          '<div class="tt-cap__body"><span class="tt-cap__n">' + (stem ? 'Parte 2 · Capítulo ' + (i + 1) : 'Capítulo ' + (i + 1)) + '</span><h3 class="tt-cap__t">' + esc(c.titulo) + '</h3>' +
+          '<p class="tt-small" style="font-size:13px;line-height:18px">' + esc(c.sesiones) + '</p>' +
+          '<div class="tt-progreso"><div style="width:' + Math.round(prog.hechos / prog.total * 100) + '%"></div></div>' +
+          '<div class="tt-cap__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong style="color:var(--marino)">Página ' + (i + 2) + '</strong></div></div></article>';
+      }).join('') + '</div>';
+  };
+  P.quizintro = function (d, root) {
+    root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Quiz final') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">' +
+      '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Demuestra que sabes guiar</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
+      '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'El quiz está justo debajo de este recuadro.</p></div>' +
+      '<div class="tt-card"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body"><ul class="tt-lista">' +
+      [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite: piénsalo con calma'], ['percent', 'Apruebas con ' + d.aprobacion + ' %'], ['replay', 'Si te equivocas, ves por qué y puedes repetirlo'], ['workspace_premium', 'Al aprobar, se activa tu certificado']].map(function (x) { return '<li>' + ico(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul></div></div></div>';
+  };
+  P.fin = function (d, root) {
+    root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Fin de sesión') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px">' +
+      '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Terminaste el curso</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
+      '<ul class="tt-lista">' + d.siguientes.map(function (s) { return '<li>' + ico(s.icono) + '<span>' + rt(s.texto) + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div class="tt-cert"><div class="tt-row" style="justify-content:space-between;margin-top:6px"><span class="tt-eyebrow" style="margin:0">Certificado de formación docente</span><img src="' + TT.base + 'img/logo.png" alt="Arukay AI Campus" style="height:48px"></div>' +
+      '<p class="tt-small">Se certifica que</p><p style="font:700 28px/34px var(--font-display);margin:0;border-bottom:1.5px solid var(--line);padding-bottom:8px">[Nombre del docente]</p>' +
+      '<p class="tt-text">completó el Teacher Training</p><p style="font:700 26px/32px var(--font-display);margin:0">' + esc(d.cursoNombre) + '</p>' +
+      '<div class="tt-row" style="margin-top:auto;justify-content:space-between"><span class="tt-linea">' + ico('schedule') + '5 horas</span><span class="tt-linea">' + ico('calendar_month') + '[Fecha]</span></div></div></div>';
+  };
+
+  /* ===== Capítulo ===== */
+  P.portada = function (d, root) {
+    var chips = d.kay ? [['bug_report', 'Encuentra errores'], ['exercise', 'Crea ejercicios'], ['help', 'Resuelve dudas']].map(function (x) { return '<span class="tt-momento tt-momento--kay">' + ico(x[0]) + x[1] + '</span>'; }).join('') : d.stem ? FASES.map(function (f) { return '<span class="tt-fase" style="flex:none"><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('')
+      : ['entender', 'fijar', 'practicar', 'mediar'].map(function (k) { return '<span class="tt-momento tt-momento--' + k + '">' + ico(MOMENTOS[k][1]) + MOMENTOS[k][0] + '</span>'; }).join('');
+    root.innerHTML = '<div class="tt-body tt-bleed" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px">' +
+      '<div class="tt-col" style="padding:28px 0 24px 40px;justify-content:center"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
+      '<p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + (d.stem ? 'Parte 2 · ' : '') + 'Capítulo ' + d.capitulo + (d.sesiones ? ' · ' + esc(d.sesiones) : '') + '</p>' +
+      '<h1 class="tt-cover-h1">' + esc(d.capituloNombre) + '</h1><p class="tt-text" style="font-size:17px;line-height:27px;max-width:440px">' + rt(d.promesa) + '</p>' +
+      '<div class="tt-row" style="gap:8px">' + chips + '</div>' +
+      '<div style="display:flex;align-items:center;gap:12px;max-width:440px"><div class="tt-progreso" style="flex:1"><div id="barra" style="width:0%"></div></div><span id="cuenta" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)"></span></div>' +
+      '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'Baja por la página: los recursos están en orden. Tu avance se guarda en este navegador.</p></div>' +
+      '<div class="tt-photo"><img src="' + esc(img(d.foto)) + '" alt=""></div></div>';
+    var p = TT.progress({ curso: d.curso, capitulo: d.capitulo }, d.recursos);
+    $('#barra').style.width = Math.round(p.hechos / p.total * 100) + '%';
+    $('#cuenta').textContent = p.hechos + ' de ' + p.total + ' recursos';
+    if (p.hechos > 0 && p.siguiente) $('#continua').innerHTML = ico('play_circle', 'font-size:18px;color:var(--entender)') + '<span><strong>Continúa donde ibas:</strong> recurso ' + p.siguiente.n + ', ' + esc(p.siguiente.nombre) + '.</span>';
+    else if (p.total && p.hechos >= p.total) $('#continua').innerHTML = ico('check_circle', 'font-size:18px;color:var(--success)') + '<span><strong>Completaste el capítulo.</strong> Puedes repasar cuando quieras.</span>';
+  };
+
+  /* Entender · Video o podcast */
+  P.medio = function (d, root) {
+    var audio = d.tipo === 'podcast', onda = '';
+    if (audio) { onda = '<div class="tt-onda" aria-hidden="true">'; for (var i = 0; i < 48; i++) onda += '<span style="height:' + (18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 38)) + 'px"></span>'; onda += '</div>'; }
+    root.innerHTML = head(d, audio ? 'Podcast' : 'Video') + '<div class="tt-body tt-medio">' +
+      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? (audio ? '' : '<video controls preload="none" src="' + esc(d.src) + '"></video>') : '') +
+      '<img src="' + esc(img(d.foto)) + '" alt="">' + onda + '<button class="tt-play" type="button" aria-label="Reproducir">' + ico(audio ? 'headphones' : 'play_arrow', 'font-size:38px') + '</button><span class="tt-medio__dur">' + esc(d.duracion) + '</span></div>' +
+      '<div class="tt-col" style="justify-content:center"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small">' + (audio ? 'En este episodio:' : 'En este video:') + '</p><ul class="tt-lista">' +
+      d.puntos.map(function (p) { return '<li>' + ico('check') + '<span>' + rt(p) + '</span></li>'; }).join('') + '</ul>' +
+      '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico(audio ? 'description' : 'closed_caption', 'font-size:18px') + (audio ? 'Incluye transcripción.' : 'Con subtítulos en español.') + '</p>' + pausa() + '</div></div>';
+    $('.tt-play', root).addEventListener('click', function () { terminar(d.cierraMomento); });
+  };
+
+  /* Entender · Infografía: todo en una sola vista, interactiva (3 o 4 partes conectadas) */
+  P.infografia = function (d, root) {
+    var p = d.pasos;
+    root.innerHTML = head(d, 'Infografía') +
+      '<div class="tt-row" style="justify-content:space-between;align-items:flex-end"><h2 class="tt-title">' + rt(d.titulo || d.capituloNombre) + '</h2><p class="tt-small" id="ig-hint">' + ico('touch_app', 'font-size:18px') + ' Toca cada parte para ver el detalle</p></div>' +
+      '<div class="tt-body tt-ig" style="--n:' + p.length + '">' + p.map(function (x, i) {
+        return '<button type="button" class="tt-ig__p" data-i="' + i + '" aria-expanded="false" style="--d:' + (i * 0.12) + 's">' +
+          '<span class="tt-ig__top"><span class="tt-ig__n">' + (i + 1) + '</span><span class="tt-ig__k">' + esc(x.titulo) + '</span>' + (x.icono ? ico(x.icono, 'margin-left:auto') : '') + '</span>' +
+          '<span class="tt-ig__h">' + rt(x.encabezado || x.titulo) + '</span>' +
+          '<span class="tt-ig__v">' + visual(x.visual) + '</span>' +
+          '<span class="tt-ig__t">' + rt(x.texto) + '</span></button>' + (i < p.length - 1 ? '<span class="tt-ig__flecha" aria-hidden="true">' + ico('arrow_forward') + '</span>' : '');
+      }).join('') + '</div>' +
+      '<div class="tt-ig__det" id="ig-det" aria-live="polite"><span class="tt-icon" aria-hidden="true">lightbulb</span><span id="ig-txt">' + rt(d.resumen || 'Cada parte tiene un detalle para tu clase.') + '</span></div>';
+    var bs = $$('.tt-ig__p', root), vistos = {};
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-expanded') !== 'true';
+      bs.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      root.querySelector('.tt-ig').classList.toggle('hay-sel', on);
+      if (on) { b.setAttribute('aria-expanded', 'true'); var x = p[+b.dataset.i]; $('#ig-txt').innerHTML = '<strong>' + (+b.dataset.i + 1) + ' · ' + esc(x.titulo) + ':</strong> ' + rt(x.nota || x.texto); }
+      vistos[b.dataset.i] = 1; if (Object.keys(vistos).length === p.length) terminar();
+    }); });
+  };
+
+  /* Entender · Mapa mental radial (6 a 8 ramas, cada una con hojas) */
+  P.mapa = function (d, root) {
+    var r = d.ramas, n = r.length;
+    root.innerHTML = head(d, 'Mapa mental') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px">' +
+      '<div class="tt-mm" id="mm"><svg class="tt-mm__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="mms"></svg>' +
+      '<div class="tt-mm__c">' + rt(d.centro) + '</div></div>' +
+      '<div class="tt-card" style="display:flex;flex-direction:column"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body tt-col" id="det" aria-live="polite" style="gap:10px;padding:18px 20px">' +
+      '<p class="tt-eyebrow" style="margin:0">' + n + ' ramas</p><h2 class="tt-title">' + rt(d.centro) + '</h2><p class="tt-text">' + rt(d.intro || 'Toca cada rama para ver qué contiene y cómo se conecta con las demás.') + '</p><p class="tt-small" id="mmc">0 de ' + n + ' ramas exploradas</p></div></div></div>';
+    var mm = $('#mm'), svg = $('#mms'), paths = '', nodes = '';
+    r.forEach(function (x, i) {
+      var ang = -Math.PI / 2 + i * 2 * Math.PI / n, cx = 50 + Math.cos(ang) * 37, cy = 50 + Math.sin(ang) * 36;
+      var mx = 50 + Math.cos(ang) * 18 + Math.sin(ang) * 6, my = 50 + Math.sin(ang) * 18 - Math.cos(ang) * 6;
+      paths += '<path d="M50 50 Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + '" data-p="' + i + '" style="--d:' + (0.1 + i * 0.08) + 's" vector-effect="non-scaling-stroke"/>';
+      nodes += '<button type="button" class="tt-mm__r" data-r="' + i + '" aria-pressed="false" style="left:' + cx.toFixed(1) + '%;top:' + cy.toFixed(1) + '%;--d:' + (0.35 + i * 0.08) + 's;--f:' + (i % 3) + 's">' +
+        '<span class="tt-mm__b">' + rt(x.titulo) + (x.hojas ? '<small>' + x.hojas.length + '</small>' : '') + '</span></button>';
+    });
+    svg.innerHTML = paths; mm.insertAdjacentHTML('beforeend', nodes);
+    var bs = $$('.tt-mm__r', root), vistos = {};
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      var i = +b.dataset.r, x = r[i]; press(bs, b); mm.classList.add('hay-sel');
+      $$('path', svg).forEach(function (p) { p.classList.toggle('on', +p.dataset.p === i); });
+      vistos[i] = 1;
+      $('#det').innerHTML = '<p class="tt-eyebrow" style="margin:0">Rama ' + (i + 1) + ' de ' + n + '</p><h2 class="tt-title">' + rt(x.titulo) + '</h2><p class="tt-text">' + rt(x.texto) + '</p>' +
+        (x.hojas ? '<div class="tt-mm__hojas">' + x.hojas.map(function (h, k) { return '<span style="--d:' + (k * 0.07) + 's">' + rt(h) + '</span>'; }).join('') + '</div>' : '') + visual(x.visual) +
+        '<p class="tt-small" style="margin-top:auto">' + Object.keys(vistos).length + ' de ' + n + ' ramas exploradas</p>';
+      if (Object.keys(vistos).length === n) terminar(true);
+    }); });
+  };
+
+  /* Fijar · Tarjetas de memoria (5) */
+  P.tarjetas = function (d, root) {
+    var t = d.tarjetas, i = 0, giradas = {};
+    root.innerHTML = head(d, 'Tarjetas de memoria') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center">' +
+      '<div class="tt-col"><h2 class="tt-title">Primero responde en tu cabeza. Después gira la tarjeta.</h2><p class="tt-text tt-muted">Recordar una respuesta la fija más que releerla. Sin nota: úsalas las veces que quieras.</p><div class="tt-dots" id="dots"></div>' + pausa() + '</div>' +
+      '<div class="tt-col" style="align-items:center"><button type="button" class="tt-flash" id="fl" style="max-width:520px;height:270px" aria-live="polite"><div class="tt-flash__inner"><div class="tt-flash__face tt-flash__front"><p class="tt-flash__q" id="fq"></p><span class="tt-flash__hint">' + ico('touch_app', 'font-size:16px') + 'Toca para girar</span></div><div class="tt-flash__face tt-flash__back"><p class="tt-text" id="fa"></p><span class="tt-flash__hint" id="fn"></span></div></div></button>' +
+      '<div class="tt-row" style="gap:10px"><button type="button" class="tt-btn tt-btn--secondary" id="ant">' + ico('arrow_back') + 'Anterior</button><span class="tt-small" id="cnt" style="min-width:90px;text-align:center"></span><button type="button" class="tt-btn tt-btn--primary" id="sig">Siguiente' + ico('arrow_forward') + '</button></div></div></div>';
+    function pinta() {
+      var fl = $('#fl'); fl.classList.remove('is-flipped');
+      $('#fq').innerHTML = rt(t[i].frente); $('#fa').innerHTML = rt(t[i].reverso); $('#fn').textContent = 'Tarjeta ' + (i + 1) + ' de ' + t.length;
+      $('#cnt').textContent = (i + 1) + ' de ' + t.length; $('#ant').disabled = i === 0; $('#sig').disabled = i === t.length - 1;
+      $('#dots').innerHTML = t.map(function (x, j) { return '<i class="' + (j === i ? 'on' : giradas[j] ? 'ok' : '') + '"></i>'; }).join('');
+    }
+    $('#fl').addEventListener('click', function () { this.classList.toggle('is-flipped'); giradas[i] = 1; if (Object.keys(giradas).length === t.length) terminar(d.cierraMomento); $('#dots').children[i].className = 'on'; });
+    $('#ant').addEventListener('click', function () { i--; pinta(); }); $('#sig').addEventListener('click', function () { i++; pinta(); }); pinta();
+  };
+
+  /* Fijar · Quiz rápido (3 preguntas, sin tiempo) */
+  P.quiz = function (d, root) {
+    var q = d.preguntas, i = 0, aciertos = 0, resp = false;
+    root.innerHTML = head(d, 'Quiz rápido') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px"><div class="tt-col" id="izq"></div><div class="tt-col" id="der"></div></div>';
+    function pinta() {
+      resp = false; var x = q[i];
+      $('#izq').innerHTML = '<p class="tt-eyebrow" style="margin:0">Pregunta ' + (i + 1) + ' de ' + q.length + ' · sin tiempo</p><h2 class="tt-title">' + rt(x.enunciado) + '</h2>' + visual(x.visual);
+      $('#der').innerHTML = '<div id="ops" class="tt-col" style="gap:0"></div><div id="qf" class="tt-feedback" hidden aria-live="polite"></div><div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--primary" id="nx" hidden>' + (i < q.length - 1 ? 'Siguiente pregunta' : 'Ver resultado') + ico('arrow_forward') + '</button></div>';
+      x.opciones.forEach(function (o, j) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.innerHTML = '<b>' + 'ABCD'[j] + '</b><span>' + rt(o) + '</span>';
+        b.addEventListener('click', function () {
+          if (resp) return; resp = true; var ok = j === x.correcta; if (ok) aciertos++;
+          b.classList.add(ok ? 'is-right' : 'is-wrong'); if (!ok) $('#ops').children[x.correcta].classList.add('is-right');
+          fb($('#qf'), ok, (ok ? '**Correcto.** ' : '**No es esa.** ') + x.porque); $('#nx').hidden = false;
+        });
+        $('#ops').appendChild(b);
+      });
+      $('#nx').addEventListener('click', function () { if (i < q.length - 1) { i++; pinta(); } else fin(); });
+    }
+    function fin() {
+      $('#izq').innerHTML = '<p class="tt-eyebrow" style="margin:0">Resultado</p><h2 class="tt-cover-h1" style="font-size:44px;line-height:50px">' + aciertos + ' de ' + q.length + '</h2><p class="tt-text">' + (aciertos === q.length ? 'Lo tienes claro. Sigue con Practicar.' : 'Repasa las tarjetas o la infografía y vuelve a intentarlo cuando quieras.') + '</p>' + pausa();
+      $('#der').innerHTML = '<div class="tt-row" style="height:100%;align-items:center;justify-content:center"><button type="button" class="tt-btn tt-btn--secondary" id="rep">' + ico('replay') + 'Repetir el quiz</button></div>';
+      $('#rep').addEventListener('click', function () { i = 0; aciertos = 0; pinta(); }); terminar(d.cierraMomento);
+    }
+    pinta();
+  };
+
+  /* Practicar · Ejemplo resuelto paso a paso (cualquier línea: código, bloques, hoja, imagen) */
+  P.ejemplo = function (d, root) {
+    var s = d.pasos, i = 0;
+    root.innerHTML = head(d, 'Ejemplo resuelto') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px">' +
+      '<div class="tt-col"><p class="tt-text"><strong>El problema:</strong> ' + rt(d.problema) + '</p><div id="vis" style="flex:1;min-height:0"></div></div>' +
+      '<div class="tt-card" style="display:flex;flex-direction:column"><div class="tt-card__top" style="background:var(--practicar)"></div><div class="tt-card__body tt-col" style="flex:1"><p class="tt-eyebrow" id="np" style="margin:0;color:var(--practicar-ink)"></p><h2 class="tt-title" id="tp"></h2><p class="tt-text" id="xp" aria-live="polite"></p>' +
+      '<div class="tt-nav" style="margin-top:auto"><button type="button" class="tt-btn tt-btn--secondary" id="ant">' + ico('arrow_back') + 'Anterior</button><div class="tt-dots" id="dots"></div><button type="button" class="tt-btn tt-btn--primary" id="sig">Siguiente paso' + ico('arrow_forward') + '</button></div></div></div></div>';
+    function pinta() {
+      var p = s[i]; $('#vis').innerHTML = visual(p.visual || d.visual && Object.assign({}, d.visual, { marcar: p.marcar }));
+      $('#np').textContent = 'Paso ' + (i + 1) + ' de ' + s.length; $('#tp').innerHTML = rt(p.titulo); $('#xp').innerHTML = rt(p.texto);
+      $('#ant').disabled = i === 0; $('#sig').disabled = i === s.length - 1;
+      $('#dots').innerHTML = s.map(function (x, j) { return '<i class="' + (j <= i ? 'on' : '') + '"></i>'; }).join('');
+      if (i === s.length - 1) terminar();
+    }
+    $('#ant').addEventListener('click', function () { i--; pinta(); }); $('#sig').addEventListener('click', function () { i++; pinta(); }); pinta();
+  };
+
+  /* Practicar · Reto del curso del estudiante. El motor depende de la línea. */
+  P.reto = function (d, root) {
+    var motor = d.motor || LINEAS[d.linea].motor;
+    root.innerHTML = head(d, 'Reto de la sesión ' + d.sesion) + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:24px">' +
+      '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.enunciado) + '</p>' +
+      '<div id="pista" class="tt-caso__student" hidden style="padding:12px 14px"><span class="tt-icon" aria-hidden="true" style="color:var(--entender)">tips_and_updates</span><p class="tt-small" style="color:var(--ink)">' + rt(d.pista) + '</p></div>' +
+      '<div id="rf" class="tt-feedback" hidden aria-live="polite"></div>' + pausa() +
+      '<div class="tt-row" style="margin-top:auto"><button type="button" class="tt-btn tt-btn--ghost" id="vp">' + ico('tips_and_updates') + 'Ver una pista</button>' + (d.guia ? '<a class="tt-btn tt-btn--ghost" href="' + esc(d.guia) + '" target="_blank" rel="noopener">' + ico('description') + 'Abrir guía docente</a>' : '') + '</div></div>' +
+      '<div id="motor" style="min-height:0;display:flex;flex-direction:column;gap:10px"></div></div>';
+    $('#vp').addEventListener('click', function () { $('#pista').hidden = false; });
+    function exito(ok, txt) { fb($('#rf'), ok, txt); if (ok) terminar(d.cierraMomento); }
+    MOTORES[motor](d, $('#motor'), exito);
+  };
+
+  var MOTORES = {};
+  /* Script · Python real (Pyodide). Para JavaScript o HTML se agrega un motor hermano. */
+  MOTORES.python = function (d, el, exito) {
+    el.innerHTML = '<div class="tt-code" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="tt-code__head"><span class="tt-code__file">' + ico('description', 'font-size:18px') + esc(d.nombreArchivo || 'reto.py') + '</span><button type="button" class="tt-btn tt-btn--run" id="run">' + ico('play_arrow') + 'Ejecutar</button></div>' +
+      '<textarea spellcheck="false" aria-label="Código del reto" style="flex:1;min-height:0;resize:none">' + esc(d.codigo) + '</textarea><div class="tt-console" style="min-height:78px"><div class="tt-console__label">Consola</div><div id="out" aria-live="polite">Toca Ejecutar para ver el resultado.</div></div></div>';
+    $('#run', el).addEventListener('click', function () {
+      var out = $('#out', el); out.textContent = 'Ejecutando… (la primera vez tarda unos segundos)';
+      TT.runPython($('textarea', el).value).then(function (r) {
+        out.className = r.ok ? '' : 'err'; out.textContent = r.ok ? (r.text || '(sin salida)') : TT.explainError(r.text);
+        if (!r.ok) return exito(false, TT.explainError(r.text));
+        var ok = String(r.text).indexOf(d.esperado) >= 0; exito(ok, ok ? d.bien : d.mal);
+      }, function () { out.textContent = 'No se pudo cargar Python. Revisa la conexión.'; });
+    });
+  };
+  /* Bloques + Robótica · Ordenar bloques: toca los bloques en el orden correcto. */
+  MOTORES.bloques = function (d, el, exito) {
+    var pool = d.bloques.map(function (b, i) { return { b: b, i: i }; }).sort(function (a, b) { return ((a.i * 7) % 5) - ((b.i * 7) % 5) || a.i - b.i; }), prog = [];
+    el.innerHTML = '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1;min-height:0"><div class="tt-col"><p class="tt-eyebrow" style="margin:0">Bloques disponibles</p><div class="tt-bloques" id="pool"></div></div>' +
+      '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Tu programa</p><div class="tt-zona"><div class="tt-bloques" id="prog"><p class="tt-small" id="vacio">Toca los bloques en el orden en que deben ejecutarse.</p></div></div></div></div>' +
+      '<div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--secondary" id="lim">' + ico('restart_alt') + 'Empezar de nuevo</button><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('play_arrow') + 'Probar programa</button></div>';
+    function blk(x, enProg) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && x.b.dentro ? ' dentro' : ''); b.dataset.cat = x.b.cat; b.textContent = x.b.texto; return b; }
+    function pinta() {
+      var po = $('#pool', el), pr = $('#prog', el); po.innerHTML = ''; pr.innerHTML = prog.length ? '' : '<p class="tt-small">Toca los bloques en el orden en que deben ejecutarse.</p>';
+      pool.forEach(function (x) { if (prog.indexOf(x) < 0) { var b = blk(x); b.addEventListener('click', function () { prog.push(x); pinta(); }); po.appendChild(b); } });
+      prog.forEach(function (x, k) { var b = blk(x, true); b.setAttribute('aria-label', x.b.texto + ', quitar'); b.addEventListener('click', function () { prog.splice(k, 1); pinta(); }); pr.appendChild(b); });
+    }
+    $('#lim', el).addEventListener('click', function () { prog = []; pinta(); });
+    $('#chk', el).addEventListener('click', function () {
+      if (prog.length < d.bloques.length) return exito(false, 'Aún faltan bloques. ¿Qué tiene que pasar después?');
+      var mal = -1; prog.forEach(function (x, k) { if (mal < 0 && x.i !== k) mal = k; });
+      exito(mal < 0, mal < 0 ? d.bien : 'El bloque ' + (mal + 1) + ' no va ahí. ' + (d.mal || 'Recorre el programa en voz alta, bloque por bloque.'));
+    });
+    pinta();
+  };
+  /* Iconográfico · Flechas: arma la secuencia para que el personaje llegue a la meta. */
+  MOTORES.flechas = function (d, el, exito) {
+    var n = d.tam, seq = [], F = { arriba: [0, -1, '↑'], abajo: [0, 1, '↓'], izquierda: [-1, 0, '←'], derecha: [1, 0, '→'] };
+    function es(p, l) { return l.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); }
+    var cel = ''; for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var c = [x, y]; cel += '<div class="tt-celda' + (es(c, d.muros) ? ' muro' : '') + (es(c, [d.meta]) ? ' meta' : '') + (es(c, [d.inicio]) ? ' inicio' : '') + '">' + (es(c, [d.meta]) ? 'META' : '') + '</div>'; }
+    el.innerHTML = '<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;flex:1;min-height:0"><div style="position:relative;height:300px;aspect-ratio:1"><div class="tt-cuadricula" style="grid-template-columns:repeat(' + n + ',1fr)">' + cel + '</div><div id="pj" class="tt-ficha-pj" aria-hidden="true" style="position:absolute;left:0;top:0;width:' + (70 / n) + '%;height:' + (70 / n) + '%;margin:' + (15 / n) + '%">' + esc(d.personaje || 'S') + '</div></div>' +
+      '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Secuencia</p><div class="tt-secuencia" id="seq" aria-live="polite"></div><div class="tt-row">' +
+      Object.keys(F).map(function (k) { return '<button type="button" class="tt-flecha" data-f="' + k + '" aria-label="' + k + '">' + F[k][2] + '</button>'; }).join('') + '</div>' +
+      '<div class="tt-row"><button type="button" class="tt-btn tt-btn--secondary" id="lim">' + ico('backspace') + 'Borrar</button><button type="button" class="tt-btn tt-btn--run" id="go">' + ico('play_arrow') + 'Ejecutar</button></div></div></div>';
+    var pj = $('#pj', el), paso = 100 / n * 1;
+    function mover(p) { pj.style.transform = 'translate(' + (p[0] * 100 / 0.7) + '%,' + (p[1] * 100 / 0.7) + '%)'; }
+    function pintaSeq() { $('#seq', el).innerHTML = seq.map(function (k) { return '<span>' + F[k][2] + '</span>'; }).join(''); }
+    $$('[data-f]', el).forEach(function (b) { b.addEventListener('click', function () { if (seq.length < 12) { seq.push(b.dataset.f); pintaSeq(); } }); });
+    $('#lim', el).addEventListener('click', function () { seq.pop(); pintaSeq(); });
+    $('#go', el).addEventListener('click', function () {
+      var p = d.inicio.slice(), k = 0; mover(p);
+      var t = setInterval(function () {
+        if (k >= seq.length) { clearInterval(t); var ok = p[0] === d.meta[0] && p[1] === d.meta[1]; return exito(ok, ok ? d.bien : 'El personaje no llegó a la meta. Compara lo que esperabas con lo que hizo, paso por paso.'); }
+        var f = F[seq[k++]], q = [p[0] + f[0], p[1] + f[1]];
+        if (q[0] < 0 || q[1] < 0 || q[0] >= n || q[1] >= n || es(q, d.muros)) { clearInterval(t); return exito(false, 'En el paso ' + k + ' el personaje choca. ' + (d.mal || '')); }
+        p = q; mover(p);
+      }, 380);
+    });
+    mover(d.inicio);
+  };
+  /* Diseño · Hotspots sobre una captura: toca dónde se hace la acción. */
+  MOTORES.hotspots = function (d, el, exito) {
+    var mock = d.imagen ? '<img src="' + esc(img(d.imagen)) + '" alt="' + esc(d.alt || 'Captura de la herramienta') + '">' :
+      (d.maqueta || []).map(function (z) { return '<div class="tt-zona-mock" style="left:' + z[0] + '%;top:' + z[1] + '%;width:' + z[2] + '%;height:' + z[3] + '%">' + esc(z[4] || '') + '</div>'; }).join('');
+    el.innerHTML = '<p class="tt-eyebrow" style="margin:0">' + rt(d.pregunta) + '</p><div class="tt-captura" style="flex:1">' + mock +
+      d.zonas.map(function (z, i) { return '<button type="button" class="tt-hot" data-z="' + i + '" aria-label="' + esc(z.nombre) + '" style="left:' + z.x + '%;top:' + z.y + '%;width:' + z.w + '%;height:' + z.h + '%"></button>'; }).join('') + '</div>';
+    $$('[data-z]', el).forEach(function (b) { b.addEventListener('click', function () { var z = d.zonas[+b.dataset.z]; $$('.tt-hot', el).forEach(function (x) { x.classList.remove('is-right', 'is-wrong'); }); b.classList.add(z.correcta ? 'is-right' : 'is-wrong'); exito(!!z.correcta, z.fb); }); });
+  };
+  /* Ofimática · Hoja de cálculo: escribe la fórmula o el valor en la celda marcada. */
+  MOTORES.hoja = function (d, el, exito) {
+    var f = d.filas, cols = f[0].length, h = '<div style="overflow:hidden;border-radius:10px;border:1px solid var(--line)"><table class="tt-hoja"><tr><th class="fila"></th>';
+    for (var c = 0; c < cols; c++) h += '<th>' + String.fromCharCode(65 + c) + '</th>'; h += '</tr>';
+    f.forEach(function (r, i) { h += '<tr><th class="fila">' + (i + 1) + '</th>' + r.map(function (v, j) { var id = String.fromCharCode(65 + j) + (i + 1); return id === d.celda ? '<td><input id="cel" aria-label="Celda ' + id + '" placeholder="Escribe aquí"></td>' : '<td class="' + (typeof v === 'number' ? 'num' : '') + '"><span>' + esc(typeof v === 'number' ? v.toLocaleString('es-CO') : v) + '</span></td>'; }).join('') + '</tr>'; });
+    el.innerHTML = h + '</table></div><div class="tt-row" style="justify-content:space-between"><span class="tt-small">Celda <strong>' + esc(d.celda) + '</strong> · puedes usar <code class="tt-c">=SUMA(B2:B4)</code>, <code class="tt-c">+ - * /</code></span><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('calculate') + 'Calcular</button></div>';
+    function val(ref) { var m = ref.match(/^([A-Z])(\d+)$/); var v = f[+m[2] - 1][m[1].charCodeAt(0) - 65]; return typeof v === 'number' ? v : 0; }
+    function rango(a, b) { var s = [], c1 = a.charCodeAt(0), c2 = b.charCodeAt(0), r1 = +a.slice(1), r2 = +b.slice(1); for (var c = c1; c <= c2; c++) for (var r = r1; r <= r2; r++) s.push(val(String.fromCharCode(c) + r)); return s; }
+    function calc(t) {
+      t = t.trim().toUpperCase().replace(/^=/, '').replace(/,/g, '.');
+      t = t.replace(/(SUMA|SUM|PROMEDIO|AVERAGE)\(([A-Z]\d+):([A-Z]\d+)\)/g, function (m, fn, a, b) { var s = rango(a, b), tot = s.reduce(function (x, y) { return x + y; }, 0); return '(' + (/PROM|AVER/.test(fn) ? tot / s.length : tot) + ')'; });
+      t = t.replace(/\b([A-Z])(\d+)\b/g, function (m) { return '(' + val(m) + ')'; });
+      if (!/^[\d+\-*/().\s]+$/.test(t)) throw new Error('formula');
+      return Function('"use strict";return (' + t + ')')();
+    }
+    $('#chk', el).addEventListener('click', function () {
+      var v; try { v = calc($('#cel', el).value); } catch (e) { return exito(false, 'No entiendo esa fórmula. Empieza con = y usa letras y números de celda, como `=B2+B3`.'); }
+      var ok = Math.abs(v - d.esperado) < 0.01; exito(ok, (ok ? '' : 'Tu celda da **' + v.toLocaleString('es-CO') + '**. ') + (ok ? d.bien : d.mal));
+    });
+  };
+
+  /* Mediar · Caso de aula */
+  P.caso = function (d, root) {
+    var e = d.estudiante || { nombre: 'Sofía', edad: 11 };
+    root.innerHTML = head(d, 'Caso de aula') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px">' +
+      '<div class="tt-col"><div class="tt-caso__student" style="padding:18px"><div class="tt-caso__avatar" aria-hidden="true">' + esc(e.nombre[0]) + '</div><div><p style="font:600 15px/22px var(--font-body)">' + esc(e.nombre) + ', ' + e.edad + ' años</p><p class="tt-text" style="margin-top:4px">“' + rt(d.dice) + '”</p></div></div>' + visual(d.visual) + '</div>' +
+      '<div class="tt-col" style="gap:8px"><h2 style="font:600 21px/28px var(--font-display)">' + rt(d.pregunta || '¿Qué le preguntas?') + '</h2><div id="ops" class="tt-col" style="gap:0"></div><div id="cf" class="tt-feedback" hidden aria-live="polite"></div>' + pausa() + '</div></div>';
+    d.opciones.forEach(function (o, j) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.innerHTML = '<b>' + 'ABC'[j] + '</b><span>' + rt(o.texto) + '</span>';
+      b.addEventListener('click', function () { $$('.tt-opt', root).forEach(function (x) { x.classList.remove('is-right', 'is-wrong'); }); b.classList.add(o.correcta ? 'is-right' : 'is-wrong'); fb($('#cf'), o.correcta, (o.correcta ? '**Bien guiado.** ' : '**Piénsalo otra vez.** ') + o.fb); if (o.correcta) terminar(); });
+      $('#ops').appendChild(b);
+    });
+  };
+
+  /* Mediar · Prepara tu clase con Tutor Kay (el asistente real de Arukay; aquí se ven ejemplos y se copian los pedidos) */
+  P.kay = function (d, root) {
+    var p = d.pedidos, L = LINEAS[d.linea] || LINEAS.script;
+    root.innerHTML = head(d, d.nombre || 'Ejemplos') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px">' +
+      '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo || 'Prepara tu clase con Tutor Kay') + '</h2>' +
+      '<p class="tt-text">Tutor Kay está en Arukay y está entrenado con los cursos de la línea ' + esc(L.nombre) + '. A él sí le puedes escribir: pégale el código de un estudiante, pídele un ejercicio o resuelve una duda.</p>' +
+      '<div class="tt-col" style="gap:8px" role="tablist">' + p.map(function (x, i) { return '<button type="button" class="tt-kayop" data-k="' + i + '" aria-pressed="' + (i === 0) + '">' + ico(x.icono || ['bug_report', 'exercise', 'help'][i]) + '<span><b>' + esc(x.para) + '</b><small>' + esc(x.cuando || '') + '</small></span></button>'; }).join('') + '</div>' +
+      pausa() + '</div>' +
+      '<div class="tt-kaychat"><div class="tt-kaychat__h"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><b>Tutor Kay</b><small>Línea ' + esc(L.nombre) + ' · ' + esc(d.cursoNombre) + '</small></div><span class="tt-kaychat__ej">Ejemplo</span></div>' +
+      '<div class="tt-kaychat__b" id="kb" aria-live="polite"></div>' +
+      '<div class="tt-kaychat__f"><button type="button" class="tt-btn tt-btn--primary" id="kc">' + ico('content_copy') + 'Copiar este pedido</button><span class="tt-small" id="kok"></span></div></div></div>';
+    var bs = $$('.tt-kayop', root), vistos = {};
+    function pinta(i) {
+      var x = p[i]; press(bs, bs[i]); vistos[i] = 1;
+      $('#kb').innerHTML = '<div class="tt-kmsg tt-kmsg--yo"><p>' + rt(x.pide) + '</p>' + (x.codigo ? codigo(x.codigo) : '') + '</div>' +
+        '<div class="tt-kmsg tt-kmsg--kay"><p>' + rt(x.responde) + '</p></div>';
+      $('#kok').textContent = '';
+      if (Object.keys(vistos).length === p.length) terminar(d.cierraMomento);
+    }
+    bs.forEach(function (b) { b.addEventListener('click', function () { pinta(+b.dataset.k); }); });
+    $('#kc').addEventListener('click', function () {
+      var x = p[+root.querySelector('.tt-kayop[aria-pressed="true"]').dataset.k], t = x.pide.replace(/`/g, '') + (x.codigo ? '\n\n' + x.codigo : '');
+      var ok = function () { $('#kok').textContent = 'Copiado. Pégalo en Tutor Kay.'; };
+      try { navigator.clipboard.writeText(t).then(ok, function () { $('#kok').textContent = 'Selecciona el texto y cópialo con Ctrl + C.'; }); } catch (e) { $('#kok').textContent = 'Selecciona el texto y cópialo con Ctrl + C.'; }
+    });
+    pinta(0);
+  };
+
+  /* Tutor Kay · Arma tu pedido: elige sesión y necesidad, y copia un pedido bien escrito */
+  P.pedido = function (d, root) {
+    var T = d.tipos;
+    root.innerHTML = head(d, 'Arma tu pedido') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px">' +
+      '<div class="tt-col" style="gap:10px"><h2 class="tt-title">' + rt(d.titulo) + '</h2>' +
+      '<label class="tt-small" for="ses" style="color:var(--ink);font-weight:600">1. ¿Para qué sesión?</label><select id="ses" class="tt-input" style="padding:9px 12px">' + d.sesiones.map(function (x, i) { return '<option value="' + i + '">Sesión ' + (i + 1) + ' · ' + esc(x) + '</option>'; }).join('') + '</select>' +
+      '<span class="tt-small" style="color:var(--ink);font-weight:600">2. ¿Qué necesitas?</span><div class="tt-row" role="group" aria-label="Qué necesitas">' + T.map(function (x, i) { return '<button type="button" class="tt-pill" data-t="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+      '<label class="tt-small" for="det" style="color:var(--ink);font-weight:600" id="detl"></label><textarea id="det" class="tt-input" rows="3" style="font-size:14px;line-height:20px"></textarea></div>' +
+      '<div class="tt-kaychat"><div class="tt-kaychat__h"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><b>Tu pedido para Tutor Kay</b><small>Cópialo y pégalo en Tutor Kay, dentro de Arukay</small></div></div>' +
+      '<div class="tt-kaychat__b"><div class="tt-kmsg tt-kmsg--yo" style="max-width:100%;white-space:pre-wrap" id="prev" aria-live="polite"></div><p class="tt-small" id="tip"></p></div>' +
+      '<div class="tt-kaychat__f"><button type="button" class="tt-btn tt-btn--primary" id="cp">' + ico('content_copy') + 'Copiar pedido</button><span class="tt-small" id="ok"></span></div></div></div>';
+    var t = 0, bs = $$('[data-t]', root);
+    function texto() { var x = T[t], s = +$('#ses').value; return x.plantilla.replace('{s}', s + 1).replace('{tema}', d.sesiones[s]).replace('{detalle}', $('#det').value.trim() || x.ejemplo); }
+    function pinta() { $('#detl').textContent = '3. ' + T[t].pide; $('#det').placeholder = T[t].ejemplo; $('#prev').textContent = texto(); $('#tip').innerHTML = ico('tips_and_updates', 'font-size:16px') + ' ' + rt(T[t].tip); $('#ok').textContent = ''; }
+    bs.forEach(function (b) { b.addEventListener('click', function () { t = +b.dataset.t; press(bs, b); pinta(); }); });
+    $('#ses').addEventListener('change', pinta); $('#det').addEventListener('input', function () { $('#prev').textContent = texto(); });
+    $('#cp').addEventListener('click', function () { var v = texto(), ok = function () { $('#ok').textContent = 'Copiado. Pégalo en Tutor Kay.'; terminar(true); };
+      try { navigator.clipboard.writeText(v).then(ok, function () { $('#ok').textContent = 'Selecciona el texto del pedido y cópialo con Ctrl + C.'; terminar(true); }); } catch (e) { $('#ok').textContent = 'Selecciona el texto del pedido y cópialo con Ctrl + C.'; terminar(true); } });
+    pinta();
+  };
+
+  /* Mediar · Comunidad (una pregunta por capítulo) */
+  P.comunidad = function (d, root) {
+    var k = 'tt:' + d.curso + ':c' + d.capitulo + ':comunidad';
+    root.innerHTML = head(d, 'Comunidad') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">' +
+      '<div class="tt-col"><h2 class="tt-title">' + rt(d.pregunta) + '</h2><label class="tt-small" for="tx">Tu respuesta (otros docentes del curso la verán)</label><textarea id="tx" class="tt-input" rows="5" maxlength="500" placeholder="' + esc(d.ayuda || 'Cuéntalo como se lo contarías a un colega.') + '"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="pub">' + ico('send') + 'Compartir</button></div>' + pausa() + '</div>' +
+      '<div class="tt-card tt-col" style="padding:18px;gap:10px;overflow:hidden"><p class="tt-eyebrow" style="margin:0">Lo que dicen otros docentes</p><div id="lst" class="tt-col" style="gap:10px"></div></div></div>';
+    function lista() { var l = []; try { l = JSON.parse(localStorage.getItem(k)) || []; } catch (e) {}
+      $('#lst').innerHTML = l.length ? l.slice(-3).reverse().map(function (x) { return '<div class="tt-caso__student" style="padding:12px 14px"><div class="tt-caso__avatar" style="width:36px;height:36px;font-size:14px" aria-hidden="true">Tú</div><p class="tt-small" style="color:var(--ink)">' + esc(x) + '</p></div>'; }).join('') : '<p class="tt-small">' + ico('forum', 'font-size:18px') + ' Todavía no hay respuestas. Sé el primero en compartir.</p>'; return l; }
+    $('#pub').addEventListener('click', function () { var t = $('#tx').value.trim(); if (!t) return; var l = lista(); l.push(t); try { localStorage.setItem(k, JSON.stringify(l)); } catch (e) {} $('#tx').value = ''; lista(); terminar(true); });
+    lista();
+  };
+
+  /* Mediar · Ficha "Para tu clase" (descargable con Imprimir → PDF) */
+  P.ficha = function (d, root) {
+    root.innerHTML = head(d, d.nombre || 'Para tu clase') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px">' +
+      '<div class="tt-col"><div class="tt-errores"><p class="tt-eyebrow" style="margin:0">' + esc((d.cols || [])[0] || 'Si tu estudiante…') + '</p><span></span><p class="tt-eyebrow" style="margin:0">' + esc((d.cols || [])[1] || '…pregúntale') + '</p>' +
+      d.errores.map(function (x) { return '<div class="er">' + rt(x.error) + '</div><div class="fl">' + ico('arrow_forward') + '</div><div class="pr">' + rt(x.pregunta) + '</div>'; }).join('') + '</div></div>' +
+      '<div class="tt-card" style="display:flex;flex-direction:column"><div class="tt-card__top" style="background:var(--marino)"></div><div class="tt-card__body tt-col" style="flex:1"><h2 class="tt-title">' + esc(d.tituloFicha || 'Llévala a tu clase') + '</h2><p class="tt-text">' + rt(d.texto) + '</p><ul class="tt-lista">' +
+      (d.incluye || []).map(function (x) { return '<li>' + ico('check') + '<span>' + rt(x) + '</span></li>'; }).join('') + '</ul>' +
+      '<button type="button" class="tt-btn tt-btn--primary tt-noprint" id="dl" style="margin-top:auto;align-self:flex-start">' + ico('download') + 'Descargar ficha (PDF)</button></div></div></div>';
+    $('#dl').addEventListener('click', function () { terminar(); window.print(); });
+  };
+
+  /* ===== Proyecto STEM · fases del Design Thinking ===== */
+  P.fase = function (d, root) {
+    var k = 'tt:' + d.curso + ':frase';
+    var fases = '<div class="tt-fases" aria-label="Fases del Proyecto STEM">' + FASES.map(function (f) { return '<span class="tt-fase' + (f[0] === d.fase ? ' on' : '') + '"' + (f[0] === d.fase ? ' aria-current="step"' : '') + '><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('') + '</div>';
+    var act = '';
+    if (d.actividad === 'frase') act = '<label class="tt-small" for="fr">Completa la frase</label><textarea id="fr" class="tt-input" rows="3" placeholder="¿Cómo podría yo… para que mis estudiantes…?"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="gd">' + ico('bookmark') + 'Guardar mi frase</button><span class="tt-small" id="ok" hidden>' + ico('check_circle', 'color:var(--success);font-size:18px') + ' Guardada. La retomas en Evaluar.</span></div>';
+    if (d.actividad === 'kit') act = '<table class="tt-kit">' + d.kit.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '<tr class="total"><td>Total aproximado por equipo</td><td>' + esc(d.totalKit) + '</td></tr></table><p class="tt-small">' + rt(d.notaKit || '') + '</p>';
+    if (d.actividad === 'kay') act = d.pedidos.map(function (p) { return '<div class="tt-kay"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><p style="font:600 14px/20px var(--font-body);margin:0">' + esc(p.para) + '</p><p class="tt-small" style="color:var(--ink)">“' + rt(p.pide) + '”</p></div></div>'; }).join('');
+    if (d.actividad === 'volver') act = '<div class="tt-caso__student" style="padding:14px"><span class="tt-icon" aria-hidden="true">format_quote</span><p class="tt-text" id="mf"></p></div><label class="tt-small" for="rf">¿Qué cambiarías ahora de tu frase?</label><textarea id="rf" class="tt-input" rows="3"></textarea>';
+    if (d.actividad === 'lista') act = '<ul class="tt-lista">' + d.lista.map(function (x) { return '<li>' + ico(x.icono || 'check') + '<span>' + rt(x.texto) + '</span></li>'; }).join('') + '</ul>';
+    root.innerHTML = '<header class="tt-head"><span class="tt-momento tt-momento--mediar">' + ico('rocket_launch') + 'Proyecto STEM</span><span class="tt-where">Capítulo ' + d.capitulo + ' · ' + esc(d.capituloNombre) + ' · Recurso ' + d.recurso + ' de ' + d.total + ' <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span></header>' + fases +
+      '<div class="tt-body" style="display:grid;grid-template-columns:' + (d.foto ? 'minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr)' : 'minmax(0,1fr) minmax(0,1.2fr)') + ';gap:24px">' +
+      '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p></div><div class="tt-col">' + act + '</div>' + (d.foto ? '<img class="tt-img" src="' + esc(img(d.foto)) + '" alt="">' : '') + '</div>';
+    var g = $('#gd'); if (g) { try { $('#fr').value = localStorage.getItem(k) || ''; } catch (e) {} g.addEventListener('click', function () { try { localStorage.setItem(k, $('#fr').value); } catch (e) {} $('#ok').hidden = false; terminar(); }); }
+    var mf = $('#mf'); if (mf) { var fr = ''; try { fr = localStorage.getItem(k) || ''; } catch (e) {} mf.textContent = fr || 'Aún no escribiste tu frase en la fase Definir.'; $('#rf').addEventListener('change', function () { terminar(); }); }
+    if (d.actividad === 'kit' || d.actividad === 'kay' || d.actividad === 'lista') terminar();
+  };
+
+  /* ===== Montaje ===== */
+  TT.montar = function () {
+    var datos = $('#tt-datos'); if (!datos) return;
+    var d = JSON.parse(datos.textContent), root = $('#tt');
+    if (!P[d.plantilla]) { root.innerHTML = '<p class="tt-text">Plantilla desconocida: ' + esc(d.plantilla) + '</p>'; return; }
+    var mom = d.momento || (d.fase || d.stem ? 'stem' : (d.kay ? 'kay' : 'general')), html = document.documentElement;
+    html.dataset.momento = mom; root.dataset.momento = mom;
+    root.dataset.num = { entender: '1', fijar: '2', practicar: '3', mediar: '4', stem: '6', kay: '5' }[mom] || '';
+    if (d.plantilla === 'portada' || d.plantilla === 'introduccion') root.classList.add('es-portada');
+    P[d.plantilla](d, root);
+    if (html.dataset.tema === 'guia') guia(d, root);
+    TT.init({ curso: d.curso, capitulo: d.capitulo, recurso: d.recurso });
+  };
+
+  /* ===== Tema Guía: Clara, docente mentora (adulta, colega; no es mascota ni Tutor Kay) ===== */
+  var CLARA = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="var(--m-t,#eef2f8)"/>' +
+    '<path d="M10 64c2-12 11-17 22-17s20 5 22 17z" fill="#0f1e3d"/><path d="M25 47l7 8 7-8" fill="#f5f7fb"/>' +
+    '<rect x="27.5" y="38" width="9" height="10" rx="4" fill="#b97a58"/>' +
+    '<path d="M15 30c-1-13 7-21 17-21s19 7 17 21c-1 6-3 10-5 12 1-6 0-11-2-14-6 2-14 1-19-3-3 4-4 10-3 17-3-3-5-7-5-12z" fill="#3a2a22"/>' +
+    '<ellipse cx="32" cy="30" rx="11" ry="13" fill="#c98d6b"/>' +
+    '<path d="M21 24c4-6 17-8 23 0-3-9-20-10-23 0z" fill="#3a2a22"/>' +
+    '<g fill="none" stroke="#0f1e3d" stroke-width="1.6"><circle cx="27" cy="30" r="3.6"/><circle cx="37" cy="30" r="3.6"/><path d="M30.6 30h2.8"/></g>' +
+    '<circle cx="27" cy="30.3" r="1.1" fill="#16213a"/><circle cx="37" cy="30.3" r="1.1" fill="#16213a"/>' +
+    '<path d="M28 36.5c2.4 2 5.6 2 8 0" fill="none" stroke="#7a3d2a" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<circle cx="21" cy="33" r="1.6" fill="#f5ce3e"/></svg>';
+  var DICE = {
+    introduccion: 'Soy Clara, docente mentora. No soy un chat: te dejo una nota útil en cada pantalla. Para preguntar, usa **Tutor Kay**.',
+    capacidades: 'Al final de cada capítulo vas a poder hacer esto con tus estudiantes.',
+    videointro: 'Un minuto para que sepas qué te espera.',
+    menu: 'Empieza por el capítulo que más te inquiete. No hay un orden obligatorio.',
+    quizintro: 'Sin tiempo y sin trampas: aquí vemos si ya sabes guiar.',
+    fin: '¡Lo lograste! Tu certificado ya está listo.',
+    portada: 'En este capítulo aprendes el tema y cómo guiarlo. Yo te voy diciendo qué mirar.',
+    medio: 'Mira con una pregunta en mente: ¿dónde se equivocaría un estudiante?',
+    infografia: 'Recorre los pasos en orden. El último es el error que más vas a ver en clase.',
+    mapa: 'Toca cada rama: así se conectan las piezas que tus estudiantes usan juntas.',
+    tarjetas: 'Intenta responder antes de girar. Equivocarte aquí no cuenta.',
+    quiz: 'Sin prisa y sin nota: tres preguntas para ver qué quedó claro.',
+    ejemplo: 'Avanza paso a paso y fíjate en la línea marcada.',
+    reto: 'Es el mismo reto de tus estudiantes. Si te bloqueas, pide una pista.',
+    caso: 'Aquí no buscamos la respuesta para Sofía, sino la mejor pregunta.',
+    comunidad: 'Lo que compartas le sirve a otro docente mañana.',
+    ficha: 'Llévate esto a clase: te ahorra explicaciones.',
+    fase: 'Vive el proceso que después vas a guiar en tu aula.',
+    kay: 'A Tutor Kay sí puedes escribirle: copia un pedido y pruébalo en Arukay.',
+    pedido: 'Un buen pedido dice la sesión, lo que necesitas y el nivel. Este armador lo hace por ti.'
+  };
+  function guia(d, root) {
+    var dice = d.clara || DICE[d.plantilla] || '', head = root.querySelector('.tt-head');
+    var etiqueta = head && head.firstElementChild ? head.firstElementChild.textContent.replace(/^(lightbulb|style|code|forum|rocket_launch|smart_toy)/, '') : '';
+    var ico0 = head && head.querySelector('.tt-momento .tt-icon') ? head.querySelector('.tt-momento .tt-icon').textContent : 'school';
+    var html = '<span class="tt-guia__ava">' + CLARA + '</span><div class="tt-guia__globo"><span class="tt-guia__quien">' +
+      ico('sticky_note_2') + 'Nota de Clara' + (etiqueta ? '<span class="tt-guia__mom">' + ico(ico0) + esc(etiqueta) + '</span>' : '') + '</span><p class="tt-guia__dice">' + rt(dice) + '</p></div>';
+    var el = document.createElement('div'); el.innerHTML = html; el.setAttribute('role', 'note'); el.setAttribute('aria-label', 'Nota de Clara, docente mentora');
+    if (head && head.firstElementChild && head.firstElementChild.className.indexOf('tt-momento') >= 0 || head && head.firstElementChild && head.firstElementChild.className.indexOf('tt-eyebrow') >= 0) {
+      el.className = 'tt-guia'; head.replaceChild(el, head.firstElementChild);
+    } else { el.className = 'tt-guia tt-guia--suelta'; root.appendChild(el); }
+    var v = document.documentElement.dataset.clara;
+    if (v) variante(v, d, root, el, dice);
+  }
+
+  /* ===== Clara sin círculo: figura con poses (tres variantes en prueba) ===== */
+  var POSE = { medio: 'senala', infografia: 'senala', mapa: 'senala', ejemplo: 'senala', reto: 'senala', videointro: 'senala', menu: 'senala',
+    tarjetas: 'piensa', quiz: 'piensa', caso: 'piensa', quizintro: 'piensa', fase: 'piensa',
+    ficha: 'cuaderno', comunidad: 'cuaderno', kay: 'cuaderno', pedido: 'cuaderno', capacidades: 'cuaderno',
+    fin: 'celebra', introduccion: 'saluda', portada: 'saluda' };
+  function figura(pose) {
+    var M = '#0f1e3d', P = '#c98d6b', H = '#3a2a22';
+    function brazo(id, d, mano, extra) { return '<g data-brazo="' + id + '"><path d="' + d + '" fill="none" stroke="' + M + '" stroke-width="11" stroke-linecap="round"/><circle cx="' + mano[0] + '" cy="' + mano[1] + '" r="5.5" fill="' + P + '"/>' + (extra || '') + '</g>'; }
+    return '<svg class="tt-clara" data-pose="' + pose + '" viewBox="0 0 120 140" aria-hidden="true">' +
+      '<path d="M30 30c-3-18 10-27 22-27s26 8 24 27c-1 9-3 17-7 22l-34 1c-4-6-5-14-5-23z" fill="' + H + '"/>' +
+      '<rect x="44" y="54" width="12" height="12" rx="5" fill="#b97a58"/>' +
+      '<path d="M20 140c0-40 12-76 30-76s30 36 30 76z" fill="' + M + '"/><path d="M42 66l8 16 8-16z" fill="#f5f7fb"/>' +
+      '<circle cx="50" cy="58" r="2.4" fill="#f5ce3e"/>' +
+      '<ellipse cx="50" cy="38" rx="15" ry="18" fill="' + P + '"/>' +
+      '<path d="M34 32c2-14 30-16 33 2-6-8-24-9-33-2z" fill="' + H + '"/>' +
+      '<g class="tt-clara__ojos"><circle cx="44" cy="38" r="1.7" fill="#16213a"/><circle cx="56" cy="38" r="1.7" fill="#16213a"/></g>' +
+      '<g fill="none" stroke="' + M + '" stroke-width="1.6"><circle cx="44" cy="38" r="5"/><circle cx="56" cy="38" r="5"/><path d="M49 38h2"/></g>' +
+      '<path class="tt-clara__boca" d="M45 47c3 2.6 7 2.6 10 0" fill="none" stroke="#7a3d2a" stroke-width="1.8" stroke-linecap="round"/>' +
+      brazo('base', 'M30 76 Q20 102 24 124', [24, 126]) +
+      brazo('der', 'M70 76 Q80 102 76 124', [76, 126]) +
+      brazo('senala', 'M70 76 Q92 74 106 62', [108, 60], '<path d="M111 58l7-4" stroke="' + P + '" stroke-width="3.5" stroke-linecap="round"/>') +
+      brazo('piensa', 'M70 78 Q86 98 62 60', [60, 58]) +
+      brazo('celebra', 'M70 74 Q90 56 86 30', [86, 27]) +
+      brazo('saluda', 'M70 74 Q94 64 92 40', [92, 37]) +
+      '<g data-brazo="cuaderno"><rect x="34" y="88" width="36" height="28" rx="3" fill="#f5ce3e" transform="rotate(-8 52 102)"/><path d="M40 96h22M40 103h18" stroke="#6b5400" stroke-width="2" transform="rotate(-8 52 102)"/>' +
+      '<path d="M30 76 Q26 100 38 106" fill="none" stroke="' + M + '" stroke-width="11" stroke-linecap="round"/><path d="M70 76 Q76 100 64 104" fill="none" stroke="' + M + '" stroke-width="11" stroke-linecap="round"/><circle cx="39" cy="106" r="5.5" fill="' + P + '"/><circle cx="63" cy="103" r="5.5" fill="' + P + '"/></g>' +
+      '</svg>';
+  }
+  function variante(v, d, root, el, dice) {
+    var pose = POSE[d.plantilla] || 'senala';
+    if (v.indexOf('mascota') === 0) return mascota(v, d, root, el, dice);
+    root.classList.add('clara--' + v);
+    if (v === 'flota') {
+      el.remove();
+      var head = root.querySelector('.tt-head'), mom = head && head.firstElementChild;
+      var f = document.createElement('div'); f.className = 'tt-clara-flota'; f.setAttribute('role', 'note'); f.setAttribute('aria-label', 'Nota de Clara, docente mentora');
+      f.innerHTML = '<div class="tt-clara-flota__toast"><span class="tt-guia__quien">' + ico('sticky_note_2') + 'Nota de Clara</span><p class="tt-guia__dice">' + rt(dice) + '</p></div><div class="tt-clara-flota__fig">' + figura(pose) + '</div>';
+      if (head && !mom) head.insertAdjacentHTML('afterbegin', '<span></span>');
+      root.appendChild(f);
+      var t = setTimeout(function () { f.classList.add('min'); }, 7000);
+      f.querySelector('.tt-clara-flota__fig').addEventListener('mouseenter', function () { clearTimeout(t); f.classList.remove('min'); });
+      f.addEventListener('mouseleave', function () { t = setTimeout(function () { f.classList.add('min'); }, 2500); });
+      escuchaFin(f, function () { var tt = f.querySelector('.tt-guia__dice'); tt.textContent = '¡Listo! Tu avance quedó guardado.'; f.classList.remove('min'); clearTimeout(t); t = setTimeout(function () { f.classList.add('min'); }, 4000); });
+      return;
+    }
+    var ava = el.querySelector('.tt-guia__ava');
+    if (ava) { ava.className = 'tt-clara-fig tt-clara-fig--' + v; ava.innerHTML = figura(pose); }
+    escuchaFin(el, function () {});
+  }
+  /* Compañero de la línea (pixel art): en el encabezado o flotante tipo Codex */
+  function mascota(v, d, root, el, dice) {
+    var MS = window.TT_MASCOTAS || {}, m = MS[d.linea] || MS.script, L = LINEAS[d.linea] || LINEAS.script;
+    if (!m) return;
+    if (d.plantilla === 'introduccion') dice = 'Soy **' + m.nombre + '**, tu compañero de navegación. Te dejaré notas útiles para avanzar. Si tienes preguntas, usa **Tutor Kay**.';
+    var quien = ico('sticky_note_2') + 'Nota de ' + esc(m.nombre);
+    root.classList.add('clara--' + v);
+    var estado = { tarjetas: 'piensa', quiz: 'piensa', caso: 'piensa', quizintro: 'piensa', fase: 'piensa', medio: 'senala', infografia: 'senala', mapa: 'senala', ejemplo: 'senala', reto: 'senala', menu: 'senala', introduccion: 'saluda', portada: 'saluda', videointro: 'saluda', fin: 'celebra' }[d.plantilla] || '';
+    if (v === 'mascota-flota') {
+      el.remove();
+      var f = document.createElement('div'); f.className = 'tt-pet-flota'; f.setAttribute('role', 'note'); f.setAttribute('aria-label', 'Nota de ' + m.nombre);
+      f.innerHTML = '<div class="tt-clara-flota__toast"><span class="tt-guia__quien">' + quien + '</span><p class="tt-guia__dice">' + rt(dice) + '</p></div><div class="tt-pet" data-estado="' + estado + '">' + m.svg + '<i class="tt-pet__sombra"></i></div>';
+      root.appendChild(f);
+      var t = setTimeout(function () { f.classList.add('min'); }, 7000);
+      f.querySelector('.tt-pet').addEventListener('mouseenter', function () { clearTimeout(t); f.classList.remove('min'); });
+      f.addEventListener('mouseleave', function () { t = setTimeout(function () { f.classList.add('min'); }, 2500); });
+      finPet(f, function () { f.querySelector('.tt-guia__dice').textContent = '¡Listo! Tu avance quedó guardado.'; f.classList.remove('min'); clearTimeout(t); t = setTimeout(function () { f.classList.add('min'); }, 4000); });
+      return;
+    }
+    var ava = el.querySelector('.tt-guia__ava'), q = el.querySelector('.tt-guia__quien'), p = el.querySelector('.tt-guia__dice');
+    if (q) q.innerHTML = quien + (q.querySelector('.tt-guia__mom') ? q.querySelector('.tt-guia__mom').outerHTML : '');
+    if (p) p.innerHTML = rt(dice);
+    if (ava) { ava.className = 'tt-pet tt-pet--head'; ava.dataset.estado = estado; ava.innerHTML = m.svg + '<i class="tt-pet__sombra"></i>'; }
+    finPet(el, function () {});
+  }
+  function finPet(cont, extra) {
+    var orig = TT.complete, hecho = false;
+    TT.complete = function () { var r = orig.apply(this, arguments); if (!hecho) { hecho = true; var pet = cont.querySelector('.tt-pet'); if (pet) { pet.dataset.prev = pet.dataset.estado; pet.dataset.estado = 'celebra'; var antes = pet.dataset.prev || ''; setTimeout(function () { pet.dataset.estado = antes; }, 2600); } extra(); } return r; };
+  }
+  function escuchaFin(cont, extra) {
+    var orig = TT.complete, hecho = false;
+    TT.complete = function () { var r = orig.apply(this, arguments); if (!hecho) { hecho = true; var svg = cont.querySelector('.tt-clara'); if (svg) { var antes = svg.dataset.pose; svg.dataset.pose = 'celebra'; setTimeout(function () { svg.dataset.pose = antes; }, 2600); } extra(); } return r; };
+  }
+  TT.plantillas = Object.keys(P); TT.motores = Object.keys(MOTORES);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TT.montar); else TT.montar();
+})();

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Búho de Arukay · compañero</title>
+<meta name="claude:search" content="Propuesta del búho de Arukay como compañero animado de los cursos Teacher Training: un búho vectorial con estados (reposo, señala, piensa, saluda, celebra) y un accesorio por línea de cursos, probado sobre las pantallas reales de Python 1 y de las otras líneas, en una posición fija en el encabezado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: presentación de diseño al equipo: directa, para decidir.
+   IDEA: una mesa de revisión: dos pruebas de impresión de la misma pantalla, una sobre otra.
+   PICTURE: las dos pantallas vivas, grandes, comparables línea por línea.
+   COLOUR and TYPE: marino Arukay, franja Design Thinking; Space Grotesk + Inter.
+   LAYOUT: barra de pantallas arriba, dos marcos a todo el ancho, notas de cada dirección al lado en escritorio. */
+:root{color-scheme:light;--bg:#f5f7fb;--ink:#16213a;--mut:#556079;--line:#dce3ee;--marino:#0f1e3d;--ent:#3557a8;--pra:#f0532d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.w{max-width:1240px;margin:0 auto}
+.franja{display:flex;gap:6px}.franja i{width:36px;height:6px;border-radius:9px}
+.franja i:nth-child(1){background:#ee3b3b}.franja i:nth-child(2){background:#f7a35c}.franja i:nth-child(3){background:#f5ce3e}.franja i:nth-child(4){background:#8cc084}.franja i:nth-child(5){background:#7cc8f0}
+:focus-visible{outline:3px solid #1aa3db;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="assets/teacher-training.css">
+<script src="assets/buho.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--marino);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px) 28px}
+.top h1{font-size:clamp(32px,4.4vw,48px);margin-top:16px}
+.top p{color:#c9d6ee;max-width:70ch;margin-top:10px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.card h2 span{font:700 13px/1 Inter,sans-serif;background:#fff;color:var(--marino);border-radius:999px;padding:6px 10px}
+.card p{font-size:15px;margin-top:8px}
+.card ul{margin:10px 0 0;padding-left:18px;color:#dbe3f1;font-size:14px;display:flex;flex-direction:column;gap:4px}
+@media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="w">
+ <div class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <h1>Aru, el búho de Arukay</h1>
+ <p>Un mismo personaje para los 53 cursos, con un accesorio por línea, siempre fijo en el encabezado junto a su nota. Funciona como una máquina de estados, igual que el robot de Gentle Dot: reposa, señala el contenido, piensa en los casos, saluda en las portadas y celebra cuando el docente completa un recurso. Toca un estado para verlo.</p>
+ <div id="galeria"></div>
+ <div class="estados" role="group" aria-label="Estado del búho" id="estados"></div>
+</div></header>
+
+<style>
+.gal-t{font:700 18px/1.2 "Space Grotesk",sans-serif;margin:22px 0 0;color:#fff}
+.galeria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.galeria figure{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 10px 14px;text-align:center}
+.galeria .tt-pet{width:100%;height:auto;aspect-ratio:200/222;margin:0 auto}
+.galeria b{display:block;font:700 16px/1.2 "Space Grotesk",sans-serif;margin-top:6px}
+.galeria small{color:#c9d6ee;font-size:13px}
+.estados{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.estados button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.estados button[aria-pressed=true]{background:#fff;color:#0f1e3d}
+@media(max-width:760px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:4;background:rgba(245,247,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+.bar button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--marino);border-color:var(--marino);color:#fff}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<nav class="bar" aria-label="Pantallas"><div class="w" id="pantallas"></div></nav>
+
+<style>
+main{padding:24px max(5vw,16px) 56px}
+.par{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:1102px;margin:0 auto}
+.marco{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.marco header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.marco header b{font:700 16px/1.3 "Space Grotesk",sans-serif}
+.marco header small{color:var(--mut);font-size:13px}
+.vista{position:relative;overflow:hidden}
+.vista iframe{position:absolute;left:0;top:0;width:1100px;height:540px;border:0;transform-origin:0 0}
+.nota{max-width:1102px;margin:14px auto 0;color:var(--mut);font-size:14px}
+.base{margin-top:28px}
+.base summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<main><div class="w">
+ <div class="par" id="par"></div>
+ <p class="nota">Cada marco es el HTML real que va en el iframe de Arukay (1100 × 540). El progreso de prueba se guarda solo en este navegador.</p>
+</div></main>
+
+<script>
+{
+const P = [
+ ['Reto · Bloques','@scratch/capitulo-2/08-reto'],['Reto · Iconográfico','@prelector/capitulo-1/08-reto'],['Reto · Diseño','@figma/capitulo-2/08-reto'],['Reto · Ofimática','@finanzas/capitulo-3/08-reto'],
+ ['Portada del curso','introduccion/01-portada'],['Portada del capítulo','capitulo-4/01-portada'],['Capacidades','introduccion/02-capacidades'],['Menú','capitulos/00-menu'],['Video','capitulo-4/02-video'],
+ ['Infografía','capitulo-4/03-infografia'],['Mapa mental','capitulo-4/04-mapa-mental'],['Tarjetas','capitulo-4/05-tarjetas'],['Quiz rápido','capitulo-4/06-quiz-rapido'],
+ ['Ejemplo resuelto','capitulo-4/07-ejemplo-resuelto'],['Reto','capitulo-4/08-reto'],['Caso de aula','capitulo-4/09-caso-de-aula'],['Para tu clase','capitulo-4/11-para-tu-clase'],['Tutor Kay','capitulo-5/04-ejemplos'],['Arma tu pedido','capitulo-5/05-arma-tu-pedido'],
+ ['STEM · Definir','capitulo-6/03-definir'],['STEM · Kit','capitulo-6/06-kit'],['Fin de sesión','fin/01-cierre']
+];
+const D = [['mascota','Aru en el encabezado','Posición fija junto a su nota: nunca tapa el contenido']];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nav = document.getElementById('pantallas'), par = document.getElementById('par');
+let sel = 4;
+try { const h = location.hash.slice(1); const i = P.findIndex(p => p[1].replace(/\W/g,'-') === h); if (i >= 0) sel = i; } catch (e) {}
+const ro = new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector('iframe'); if (!f) return; const k = Math.min(1, e.contentRect.width / 1100); f.style.transform = `scale(${k})`; e.target.style.height = Math.round(540 * k) + 'px'; }));
+const vista = (el, src, t) => { el.innerHTML = `<iframe src="${esc(src)}" title="${esc(t)}"></iframe>`; ro.observe(el); el.style.height = Math.round(540 * Math.min(1, el.clientWidth / 1100)) + 'px'; };
+const pintar = () => {
+  nav.innerHTML = P.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sel}">${esc(p[0])}</button>`).join('');
+  par.innerHTML = D.map(d => `<section class="marco"><header><b>${esc(d[1])}</b><small>${esc(d[2])} · ${esc(P[sel][0])}</small></header><div class="vista" data-d="${d[0]}"></div></section>`).join('');
+  par.querySelectorAll('.vista').forEach(v => vista(v, (P[sel][1][0] === '@' ? P[sel][1].slice(1).replace('/', '-' + v.dataset.d + '/') : 'python1-' + v.dataset.d + '/' + P[sel][1]) + '.html', P[sel][0]));
+};
+nav.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = +b.dataset.i; location.hash = P[sel][1].replace(/\W/g,'-'); pintar(); });
+pintar();
+const LIN = [['script','Script','Python, HTML, JavaScript'],['bloques','Bloques + Robótica','Coding, Scratch, Microbit'],['iconografico','Iconográfico','Pre Lector, Scratch Jr'],['diseno','Diseño','Figma, Tinkercad'],['ofimatica','Ofimática','Finanzas, Emprendimiento']];
+const EST = [['','Reposo'],['senala','Señala'],['piensa','Piensa'],['saluda','Saluda'],['celebra','Celebra']];
+const gal = (est) => LIN.map(l => `<figure><div class="tt-pet" data-estado="">${window.TT_BUHO(l[0], 'g' + est + l[0], est)}</div><b>${esc(l[1])}</b><small>${esc(l[2])}</small></figure>`).join('');
+document.getElementById('galeria').innerHTML = `<div class="galeria">${gal('')}</div>`;
+const est = document.getElementById('estados');
+est.innerHTML = EST.map((e, i) => `<button type="button" data-e="${e[0]}" aria-pressed="${i === 0}">${e[1]}</button>`).join('');
+est.addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (!b) return; est.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll('#galeria .tt-pet').forEach(p => { p.dataset.estado = ''; void p.offsetWidth; p.dataset.estado = b.dataset.e; }); });
+}
+</script>
+</body>
+</html>

@@ -135,3 +135,390 @@ html,body{margin:0;background:var(--surface)}
 @media (max-width:1023px){.tt-bleed{margin:-20px -22px}}
 /* Si la fuente de íconos no carga, el nombre del ícono no se desborda */
 .tt-icon{width:1em;overflow:hidden;flex:none}
+
+/* ===== Plantillas (OVA) del esqueleto generalizable · 53 cursos ===== */
+.tt-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tt-col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.tt-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tt-dots{display:flex;gap:6px}.tt-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.tt-dots i.on{background:var(--marino)}.tt-dots i.ok{background:var(--success)}
+code.tt-c{font:600 .92em/1 var(--font-mono);background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.tt-linea{display:inline-flex;align-items:center;gap:6px;font:600 13px/18px var(--font-body);color:var(--ink-muted)}
+.tt-btn{min-height:44px}
+.tt-btn[disabled]{opacity:.45;cursor:default}
+
+/* Medio: video y podcast */
+.tt-medio{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;height:100%}
+.tt-medio__pantalla{border-radius:var(--radius-lg);display:grid;place-items:center;height:100%}
+.tt-medio__pantalla img{opacity:.42}
+.tt-medio__pantalla video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.tt-medio__dur{position:absolute;right:14px;bottom:14px;background:rgba(15,30,61,.85);color:#fff;font:600 13px/18px var(--font-body);padding:4px 10px;border-radius:999px}
+.tt-onda{position:absolute;left:24px;right:24px;bottom:56px;height:56px;display:flex;align-items:center;gap:3px}
+.tt-onda span{flex:1;background:rgba(255,255,255,.55);border-radius:2px}
+.tt-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tt-lista li{display:flex;gap:10px;font:400 15px/22px var(--font-body)}
+.tt-lista li .tt-icon{color:var(--entender);font-size:20px;margin-top:1px}
+
+/* Visuales compartidos (pasos, ejemplo, caso) */
+.tt-vis{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font:400 15px/24px var(--font-mono);white-space:pre;overflow:hidden;margin:0}
+.tt-vis .ln{display:block;border-radius:4px;padding:0 6px;margin:0 -6px}
+.tt-vis .ln.on{background:var(--practicar-tint);box-shadow:inset 3px 0 0 var(--practicar)}
+.tt-destacado{border-radius:var(--radius-lg);background:var(--entender-tint);color:var(--entender-ink);padding:24px;font:600 22px/30px var(--font-display);display:flex;align-items:center;gap:14px}
+.tt-destacado .tt-icon{font-size:36px;width:36px}
+.tt-fichas{display:flex;flex-wrap:wrap;gap:8px}
+.tt-fichas span{background:var(--surface-raised);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:600 14px/20px var(--font-body)}
+.tt-img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg)}
+
+/* Bloques (línea Bloques + Robótica) */
+.tt-bloques{display:flex;flex-direction:column;gap:3px}
+.tt-bloque{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:8px 8px 8px 8px;font:600 14px/20px var(--font-body);border:0;text-align:left;cursor:pointer;width:max-content;max-width:100%;position:relative}
+.tt-bloque[data-cat="evento"]{background:#f5ce3e;color:#3d2e00;border-radius:16px 16px 8px 8px}
+.tt-bloque[data-cat="movimiento"]{background:var(--entender);color:#fff}
+.tt-bloque[data-cat="control"]{background:var(--practicar);color:var(--marino)}
+.tt-bloque[data-cat="apariencia"]{background:#8a63d2;color:#fff}
+.tt-bloque[data-cat="sensor"]{background:var(--fijar);color:var(--marino)}
+.tt-bloque[data-cat="sonido"]{background:#c94fb4;color:#fff}
+.tt-bloque.dentro{margin-left:22px}
+.tt-zona{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:100%;background:var(--surface-raised)}
+
+/* Flechas (línea Iconográfico) */
+.tt-cuadricula{display:grid;gap:4px;aspect-ratio:1;height:100%;max-height:300px}
+.tt-celda{border-radius:8px;background:var(--surface-raised);border:1px solid var(--line);display:grid;place-items:center;font:700 13px/1 var(--font-display);color:var(--ink-muted)}
+.tt-celda.muro{background:#c9d2e1;border-color:#c9d2e1}
+.tt-celda.meta{background:var(--success-tint);border:2px solid var(--success);color:var(--success)}
+.tt-celda.inicio{background:var(--entender-tint)}
+.tt-ficha-pj{width:70%;height:70%;border-radius:50%;background:var(--practicar);color:var(--marino);display:grid;place-items:center;font:700 15px/1 var(--font-display);transition:transform .25s}
+.tt-flecha{width:48px;height:48px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:700 22px/1 var(--font-body);color:var(--marino)}
+.tt-secuencia{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:6px;border:2px dashed var(--line);border-radius:12px;background:#fff}
+.tt-secuencia span{width:36px;height:36px;border-radius:8px;background:var(--entender);color:#fff;display:grid;place-items:center;font:700 18px/1 var(--font-body)}
+
+/* Hotspots (línea Diseño) */
+.tt-captura{position:relative;height:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e9edf4}
+.tt-captura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tt-zona-mock{position:absolute;box-sizing:border-box;border-radius:6px;background:#fff;border:1px solid #d3dae6;display:flex;align-items:flex-start;padding:5px 7px;font:600 12px/14px var(--font-body);color:#7a859b;overflow:hidden}
+.tt-hot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:8px}
+.tt-hot:hover,.tt-hot:focus-visible{background:rgba(26,163,219,.16);outline:2px solid var(--fijar)}
+.tt-hot.is-right{background:rgba(47,122,42,.18);outline:3px solid var(--success)}
+.tt-hot.is-wrong{background:rgba(180,35,35,.12);outline:3px solid var(--danger)}
+
+/* Hoja (línea Ofimática) */
+.tt-hoja{border-collapse:collapse;font:500 14px/20px var(--font-body);background:#fff;width:100%}
+.tt-hoja th{background:var(--surface-sunken);color:var(--ink-muted);font:600 12px/16px var(--font-mono);padding:4px 8px;border:1px solid var(--line)}
+.tt-hoja td{border:1px solid var(--line);padding:0;height:36px}
+.tt-hoja td span{display:block;padding:7px 10px}
+.tt-hoja td.num span{text-align:right;font-family:var(--font-mono)}
+.tt-hoja input{width:100%;height:36px;border:0;padding:0 10px;font:600 14px/20px var(--font-mono);background:var(--practicar-tint);color:var(--ink)}
+.tt-hoja th.fila{width:36px}
+
+/* Mapa mental */
+.tt-mapa{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:14px 28px;align-items:center;height:100%}
+.tt-mapa__centro{grid-column:2;grid-row:1 / span 3;align-self:center;border-radius:50%;aspect-ratio:1;background:var(--marino);color:#fff;display:grid;place-items:center;text-align:center;padding:18px;font:700 22px/28px var(--font-display)}
+.tt-rama{border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;text-align:left;cursor:pointer;font:600 15px/21px var(--font-body);color:var(--ink);min-height:52px;position:relative}
+.tt-rama[aria-pressed="true"]{border-color:var(--entender);background:var(--entender-tint);color:var(--entender-ink)}
+.tt-rama.izq::after,.tt-rama.der::before{content:'';position:absolute;top:50%;width:28px;border-top:2px solid var(--line)}
+.tt-rama.izq::after{right:-30px}.tt-rama.der::before{left:-30px}
+
+/* Fases del Proyecto STEM */
+.tt-fases{display:flex;gap:4px}
+.tt-fase{flex:1;border-radius:8px;padding:6px 10px;font:600 13px/18px var(--font-body);color:var(--marino);background:var(--surface-sunken);display:flex;align-items:center;gap:6px}
+.tt-fase i{width:10px;height:10px;border-radius:50%;flex:none}
+.tt-fase.on{color:var(--marino);box-shadow:inset 0 0 0 2px var(--marino);background:#fff}
+.tt-input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:400 16px/24px var(--font-body);color:var(--ink);background:#fff;resize:none}
+.tt-input:focus{border-color:var(--entender)}
+.tt-kit{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-body)}
+.tt-kit td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.tt-kit td:last-child{text-align:right;font-family:var(--font-mono);white-space:nowrap}
+.tt-kit tr.total td{font-weight:700;border-bottom:0}
+.tt-kay{display:flex;gap:12px;align-items:flex-start;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tt-kay__ico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--marino);color:#fff;display:grid;place-items:center}
+
+/* Menú de capítulos */
+.tt-caps{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px;height:100%}
+.tt-cap{display:flex;flex-direction:column;border-radius:var(--radius-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-card);overflow:hidden}
+.tt-cap__foto{height:92px;position:relative;background:var(--entender-tint);display:grid;place-items:center;color:var(--entender)}
+.tt-cap__foto .tt-icon{font-size:40px;width:40px}
+.tt-cap__body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tt-cap__n{font:700 12px/16px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--fijar-ink)}
+.tt-cap__t{font:600 17px/22px var(--font-display);margin:0}
+.tt-cap__meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:500 13px/18px var(--font-body);color:var(--ink-muted)}
+.tt-cap--stem .tt-cap__foto{background:var(--marino);color:#fff}
+
+/* Certificado (Fin de sesión) */
+.tt-cert{border-radius:var(--radius-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lift);padding:26px 30px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;height:100%}
+.tt-cert::before{content:'';position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--dt-empatizar) 0 20%,var(--dt-definir) 20% 40%,var(--dt-idear) 40% 60%,var(--dt-prototipar) 60% 80%,var(--dt-evaluar) 80%)}
+
+/* Ficha Para tu clase */
+.tt-errores{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px 6px;align-items:stretch}
+.tt-errores .er{background:var(--danger-tint);color:#7a1717;border-radius:10px;padding:10px 12px;font:500 14px/20px var(--font-body)}
+.tt-errores .pr{background:var(--mediar-tint);color:var(--marino);border-radius:10px;padding:10px 12px;font:600 14px/20px var(--font-body)}
+.tt-errores .fl{display:grid;place-items:center;color:var(--ink-muted)}
+@media print{.tt-frame{height:auto;overflow:visible}.tt-noprint{display:none!important}}
+
+/* Banners (imágenes para Arukay; se exportan a PNG) */
+.tt-banner{position:relative;overflow:hidden;background:var(--marino);color:#fff;font-family:var(--font-body)}
+.tt-banner__foto{position:absolute;top:0;right:0;bottom:0;width:46%}
+.tt-banner__foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tt-banner__foto::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--marino) 0,rgba(15,30,61,0) 38%)}
+.tt-banner__txt{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tt-banner .tt-eyebrow{color:var(--dt-evaluar);margin:0}
+.tt-banner h1{font:700 64px/68px var(--font-display);margin:0;letter-spacing:-.01em}
+.tt-banner__meta{display:flex;gap:22px;font:500 20px/26px var(--font-body);color:#d8e0ef}
+.tt-banner__meta span{display:inline-flex;align-items:center;gap:8px}
+.tt-banner__linea{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font:600 18px/24px var(--font-body)}
+.tt-banner .tt-franja span{height:7px;width:52px}
+
+/* Infografía en una sola vista */
+.tt-ig{display:flex;align-items:stretch;gap:0}
+.tt-ig__p{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow-card);transition:opacity .25s,transform .25s,box-shadow .25s,border-color .25s;animation:tt-ig-in .5s var(--d) cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.tt-ig__p:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.tt-ig.hay-sel .tt-ig__p{opacity:.5}
+.tt-ig.hay-sel .tt-ig__p[aria-expanded="true"]{opacity:1;border-color:var(--entender);box-shadow:0 0 0 3px var(--entender-tint),var(--shadow-lift);transform:translateY(-3px)}
+.tt-ig__top{display:flex;align-items:center;gap:8px;color:var(--entender-ink)}
+.tt-ig__n{width:28px;height:28px;border-radius:50%;background:var(--entender);color:#fff;display:grid;place-items:center;font:700 14px/1 var(--font-display);flex:none}
+.tt-ig__k{font:700 12px/16px var(--font-body);letter-spacing:.06em;text-transform:uppercase}
+.tt-ig__h{font:600 18px/24px var(--font-display);display:block}
+.tt-ig__v{display:block;flex:1;min-height:0}
+.tt-ig__v .tt-vis{font-size:13px;line-height:20px;padding:10px 12px}
+.tt-ig__v .tt-destacado{font-size:16px;line-height:22px;padding:14px;gap:10px}
+.tt-ig__v .tt-destacado .tt-icon{font-size:26px;width:26px}
+.tt-ig__v .tt-fichas span{font-size:13px;padding:6px 10px}
+.tt-ig__t{display:block;font:400 14px/21px var(--font-body);color:var(--ink-muted)}
+.tt-ig__flecha{flex:none;width:30px;display:grid;place-items:center;color:var(--entender)}
+.tt-ig__det{display:flex;gap:10px;align-items:flex-start;background:var(--entender-tint);color:var(--entender-ink);border-radius:12px;padding:10px 14px;font:400 15px/22px var(--font-body);min-height:44px}
+.tt-ig__det .tt-icon{font-size:20px;margin-top:1px}
+@keyframes tt-ig-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Mapa mental radial */
+.tt-mm{position:relative;height:100%;border-radius:16px;background:radial-gradient(circle at 50% 50%,#fff 0,#fff 30%,var(--surface-sunken) 100%);overflow:hidden}
+.tt-mm__svg{position:absolute;inset:0;width:100%;height:100%}
+.tt-mm__svg path{fill:none;stroke:#b9c6dd;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:tt-traza .9s var(--d) ease-out forwards;transition:stroke .25s,stroke-width .25s,opacity .25s}
+.tt-mm.hay-sel .tt-mm__svg path{opacity:.35}
+.tt-mm__svg path.on{stroke:var(--entender);stroke-width:4;opacity:1!important}
+.tt-mm__c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:var(--marino);color:#fff;display:grid;place-items:center;text-align:center;padding:16px;font:700 19px/24px var(--font-display);box-shadow:0 0 0 10px rgba(53,87,168,.12),0 0 0 22px rgba(53,87,168,.06);animation:tt-late 3s ease-in-out infinite;z-index:2}
+.tt-mm__r{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;z-index:3}
+.tt-mm__b{display:flex;align-items:center;gap:6px;max-width:170px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font:600 14px/18px var(--font-body);color:var(--ink);box-shadow:var(--shadow-card);animation:tt-pop .45s var(--d) cubic-bezier(.3,1.5,.5,1) both,tt-flota 4s calc(var(--f) + 1s) ease-in-out infinite;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.tt-mm__b small{font:700 11px/1 var(--font-body);background:var(--entender-tint);color:var(--entender-ink);border-radius:999px;padding:3px 6px}
+.tt-mm__r:hover .tt-mm__b{border-color:var(--entender)}
+.tt-mm.hay-sel .tt-mm__r[aria-pressed="false"] .tt-mm__b{opacity:.6}
+.tt-mm__r[aria-pressed="true"] .tt-mm__b{background:var(--entender);border-color:var(--entender);color:#fff}
+.tt-mm__r[aria-pressed="true"] .tt-mm__b small{background:#fff}
+.tt-mm__hojas{display:flex;flex-wrap:wrap;gap:6px}
+.tt-mm__hojas span{background:var(--entender-tint);color:var(--entender-ink);border-radius:8px;padding:5px 10px;font:600 13px/18px var(--font-body);animation:tt-pop .35s var(--d) cubic-bezier(.3,1.5,.5,1) both}
+.tt-mm__hojas code.tt-c{background:#fff}
+@keyframes tt-traza{to{stroke-dashoffset:0}}
+@keyframes tt-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes tt-flota{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes tt-late{0%,100%{box-shadow:0 0 0 10px rgba(53,87,168,.12),0 0 0 22px rgba(53,87,168,.06)}50%{box-shadow:0 0 0 14px rgba(53,87,168,.14),0 0 0 30px rgba(53,87,168,.05)}}
+
+/* Tutor Kay */
+.tt-kayop{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.tt-kayop .tt-icon{color:var(--marino)}
+.tt-kayop b{display:block;font:600 15px/20px var(--font-body)}
+.tt-kayop small{display:block;font:400 13px/18px var(--font-body);color:var(--ink-muted)}
+.tt-kayop[aria-pressed="true"]{border-color:var(--marino);background:var(--mediar-tint);box-shadow:inset 4px 0 0 var(--marino)}
+.tt-kaychat{display:flex;flex-direction:column;min-height:0;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-lift);overflow:hidden}
+.tt-kaychat__h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--marino);color:#fff}
+.tt-kaychat__h b{display:block;font:600 16px/20px var(--font-display)}.tt-kaychat__h small{display:block;font:400 12px/16px var(--font-body);color:#c9d6ee}
+.tt-kaychat__h .tt-kay__ico{background:#fff;color:var(--marino)}
+.tt-kaychat__ej{margin-left:auto;font:700 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;background:var(--dt-idear);color:var(--marino);border-radius:999px;padding:5px 9px}
+.tt-kaychat__b{flex:1;min-height:0;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--surface);overflow:hidden}
+.tt-kmsg{max-width:88%;border-radius:14px;padding:10px 14px;font:400 14px/21px var(--font-body);animation:tt-ig-in .4s both}
+.tt-kmsg p{margin:0}
+.tt-kmsg--yo{align-self:flex-end;background:var(--marino);color:#fff;border-bottom-right-radius:4px}
+.tt-kmsg--yo code.tt-c{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+.tt-kmsg--yo .tt-vis{margin-top:8px;font-size:12px;line-height:18px;padding:8px 10px;background:#fff;color:var(--ink)}
+.tt-kmsg--kay{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;animation-delay:.25s}
+.tt-kaychat__f{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+.tt-momento--kay{background:var(--mediar-tint);color:var(--marino)}
+[data-momento="kay"]{--m:var(--marino);--m-t:#e6ecf7;--m-i:var(--marino);--m-on:#fff}
+.tt-kmsg{font-size:13.5px;line-height:20px;padding:9px 13px}
+.tt-kaychat__b{gap:8px;padding:12px 14px}
+select.tt-input{appearance:auto;min-height:44px}
+.tt-ig__v{overflow:hidden}
+.tt-ig__v .tt-vis{font-size:12px;line-height:18px;white-space:pre-wrap;word-break:break-word;padding:8px 10px}
+.tt-ig__v .tt-fichas{gap:5px}.tt-ig__v .tt-fichas span{font-size:12px;line-height:16px;padding:4px 8px}
+.tt-ig__t{flex:none}
+@media (max-width:1000px){.tt-ig__t{display:none}.tt-ig__h{font-size:16px;line-height:21px}}
+
+/* ===== Direcciones visuales (tema en <html data-tema="...">) =====
+   Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
+.tt-frame{position:relative}
+[data-momento="entender"]{--m:var(--entender);--m-t:var(--entender-tint);--m-i:var(--entender-ink);--m-on:#fff}
+[data-momento="fijar"]{--m:var(--fijar);--m-t:var(--fijar-tint);--m-i:var(--fijar-ink);--m-on:var(--marino)}
+[data-momento="practicar"]{--m:var(--practicar);--m-t:var(--practicar-tint);--m-i:var(--practicar-ink);--m-on:var(--marino)}
+[data-momento="mediar"]{--m:var(--marino);--m-t:var(--mediar-tint);--m-i:var(--marino);--m-on:#fff}
+[data-momento="stem"]{--m:var(--marino);--m-t:#fff4d6;--m-i:var(--marino);--m-on:#fff}
+[data-momento="general"]{--m:var(--marino);--m-t:#eef2f8;--m-i:var(--marino);--m-on:#fff}
+
+/* ---------- A · PULSO: el color del momento inunda el marco y todo entra en movimiento ---------- */
+html[data-tema="pulso"],html[data-tema="pulso"] body{background:var(--m-t,#f5f7fb)}
+[data-tema="pulso"] .tt-frame{background:var(--m-t);isolation:isolate}
+[data-tema="pulso"] .tt-frame::after{content:attr(data-num);position:absolute;right:-18px;bottom:-92px;font:700 300px/1 var(--font-display);color:var(--m);opacity:.09;z-index:-1;pointer-events:none;letter-spacing:-.04em}
+[data-tema="pulso"] .tt-momento{background:var(--m);color:var(--m-on);font-size:15px;padding:7px 16px 7px 12px;box-shadow:3px 3px 0 var(--marino)}
+[data-tema="pulso"] .tt-where{color:var(--m-i);font-weight:600}
+[data-tema="pulso"] .tt-title{font-size:25px;line-height:31px;letter-spacing:-.01em}
+[data-tema="pulso"] .tt-card,[data-tema="pulso"] .tt-code,[data-tema="pulso"] .tt-cap,[data-tema="pulso"] .tt-cert{border:2px solid var(--marino);box-shadow:6px 6px 0 var(--m);border-radius:18px}
+[data-tema="pulso"] .tt-card__top{display:none}
+[data-tema="pulso"] .tt-btn--primary{background:var(--m);color:var(--m-on);box-shadow:3px 3px 0 var(--marino);transition:transform .15s,box-shadow .15s}
+[data-tema="pulso"] .tt-btn--primary:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--marino)}
+[data-tema="pulso"] .tt-btn--secondary{border:2px solid var(--marino)}
+[data-tema="pulso"] .tt-pill{border:2px solid var(--marino);background:#fff}
+[data-tema="pulso"] .tt-pill[aria-pressed="true"]{background:var(--m);border-color:var(--marino);color:var(--m-on);box-shadow:3px 3px 0 var(--marino)}
+[data-tema="pulso"] .tt-opt{border:2px solid var(--marino);border-radius:12px;transition:transform .15s,box-shadow .15s}
+[data-tema="pulso"] .tt-opt:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--m)}
+[data-tema="pulso"] .tt-opt b{color:var(--m-i)}
+[data-tema="pulso"] .tt-flash__front{border:2px solid var(--marino);border-top:2px solid var(--marino);box-shadow:8px 8px 0 var(--m)}
+[data-tema="pulso"] .tt-flash__back{border:2px solid var(--marino);background:var(--m);color:var(--m-on)}
+[data-tema="pulso"] .tt-flash__back .tt-text,[data-tema="pulso"] .tt-flash__back .tt-flash__hint{color:var(--m-on)}
+[data-tema="pulso"] .tt-rama{border:2px solid var(--marino)}
+[data-tema="pulso"] .tt-rama[aria-pressed="true"]{background:var(--m);color:var(--m-on);border-color:var(--marino)}
+[data-tema="pulso"] .tt-mapa__centro{background:var(--m);color:var(--m-on);box-shadow:6px 6px 0 var(--marino)}
+[data-tema="pulso"] .tt-vis{border:2px solid var(--marino);background:#fff}
+[data-tema="pulso"] .tt-destacado{background:var(--m);color:var(--m-on);border:2px solid var(--marino)}
+[data-tema="pulso"] .tt-dots i.on{background:var(--m);transform:scale(1.25)}
+[data-tema="pulso"] .tt-caso__student{border:2px solid var(--marino);background:#fff}
+[data-tema="pulso"] .tt-feedback{border:2px solid var(--marino)}
+/* portadas a pleno color */
+[data-tema="pulso"] .tt-frame.es-portada{background:var(--marino);color:#fff}
+[data-tema="pulso"] .es-portada .tt-cover-h1{color:#fff;font-size:58px;line-height:60px}
+[data-tema="pulso"] .es-portada .tt-text,[data-tema="pulso"] .es-portada .tt-small,[data-tema="pulso"] .es-portada #cuenta{color:#c9d6ee!important}
+[data-tema="pulso"] .es-portada .tt-eyebrow{color:var(--dt-evaluar)}
+[data-tema="pulso"] .es-portada .tt-franja span{height:10px;width:56px;animation:tt-crece .8s cubic-bezier(.2,.8,.2,1) both}
+[data-tema="pulso"] .es-portada .tt-franja span:nth-child(2){animation-delay:.08s}[data-tema="pulso"] .es-portada .tt-franja span:nth-child(3){animation-delay:.16s}[data-tema="pulso"] .es-portada .tt-franja span:nth-child(4){animation-delay:.24s}[data-tema="pulso"] .es-portada .tt-franja span:nth-child(5){animation-delay:.32s}
+[data-tema="pulso"] .es-portada .tt-momento{box-shadow:none;border:2px solid rgba(255,255,255,.25)}
+[data-tema="pulso"] .es-portada .tt-progreso{background:rgba(255,255,255,.15)}
+[data-tema="pulso"] .es-portada .tt-progreso div{background:var(--dt-idear)}
+[data-tema="pulso"] .es-portada .tt-photo{clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+@keyframes tt-crece{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+@keyframes tt-sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+[data-tema="pulso"] .tt-body>*{animation:tt-sube .45s cubic-bezier(.2,.8,.2,1) both}
+[data-tema="pulso"] .tt-body>*:nth-child(2){animation-delay:.08s}[data-tema="pulso"] .tt-body>*:nth-child(3){animation-delay:.16s}
+
+/* ---------- B · GUÍA: Clara, docente mentora, acompaña cada componente ---------- */
+.tt-guia{display:flex;align-items:center;gap:12px;min-width:0}
+.tt-guia__ava{flex:none;width:54px;height:54px;border-radius:50%;background:var(--m-t,#eef2f8);box-shadow:0 0 0 3px var(--m,#0f1e3d);overflow:hidden;animation:tt-asoma .6s cubic-bezier(.2,.8,.2,1) both}
+.tt-guia__ava svg{display:block;width:100%;height:100%}
+.tt-guia__globo{position:relative;background:#fffbea;border:1px solid #f1e3a6;border-left:4px solid var(--dt-idear);border-radius:4px 12px 12px 4px;padding:6px 14px 7px;max-width:760px;cursor:default;user-select:text;animation:tt-globo .5s .15s cubic-bezier(.2,.8,.2,1) both}
+.tt-guia__mom{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding-left:8px;border-left:1px solid #e4d28a;color:var(--ink-muted);font-weight:600}
+.tt-guia__quien{display:flex;align-items:center;gap:6px;font:700 12px/16px var(--font-body);color:#6b5400;letter-spacing:.02em}
+.tt-guia__quien .tt-icon{font-size:15px;width:15px}
+.tt-guia__dice{font:500 15px/21px var(--font-body);color:var(--ink);margin:0}
+.tt-guia--suelta{position:absolute;right:24px;bottom:20px;z-index:3;flex-direction:row-reverse}
+
+.tt-guia--suelta .tt-guia__globo{max-width:340px}
+@keyframes tt-asoma{from{transform:translateY(18px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes tt-globo{from{transform:translateX(-8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.tt-frame *,.tt-frame *::before,.tt-frame *::after{animation:none!important;transition:none!important}}
+[data-tema="pulso"] .tt-ig__p{border:2px solid var(--marino);box-shadow:5px 5px 0 var(--m)}
+[data-tema="pulso"] .tt-ig.hay-sel .tt-ig__p[aria-expanded="true"]{box-shadow:7px 7px 0 var(--m);border-color:var(--marino)}
+[data-tema="pulso"] .tt-ig__det{background:#fff;border:2px solid var(--marino)}
+[data-tema="pulso"] .tt-mm{background:#fff;border:2px solid var(--marino)}
+[data-tema="pulso"] .tt-mm__b{border:2px solid var(--marino)}
+[data-tema="pulso"] .tt-mm__c{background:var(--m);color:var(--m-on)}
+
+[data-tema="pulso"] .tt-kaychat{border:2px solid var(--marino);box-shadow:6px 6px 0 var(--m)}
+[data-tema="pulso"] .tt-kayop{border:2px solid var(--marino)}
+[data-tema="pulso"] .es-portada div[style*="background:#fff"]{color:var(--ink)}
+
+/* ---------- Clara sin círculo: tres variantes en prueba (html data-clara) ---------- */
+.tt-clara{display:block;overflow:visible}
+.tt-clara [data-brazo]{display:none}
+.tt-clara [data-brazo="base"]{display:inline}
+.tt-clara[data-pose="senala"] [data-brazo="senala"],.tt-clara[data-pose="piensa"] [data-brazo="piensa"],.tt-clara[data-pose="celebra"] [data-brazo="celebra"],.tt-clara[data-pose="saluda"] [data-brazo="saluda"],.tt-clara[data-pose="cuaderno"] [data-brazo="cuaderno"]{display:inline}
+.tt-clara[data-pose="cuaderno"] [data-brazo="base"]{display:none}
+.tt-clara[data-pose="neutra"] [data-brazo="der"]{display:inline}
+.tt-clara__ojos{transform-box:fill-box;transform-origin:center;animation:clara-parpadeo 4.5s infinite}
+.tt-clara [data-brazo="senala"],.tt-clara [data-brazo="saluda"]{transform-box:view-box;transform-origin:70px 76px;animation:clara-brazo 2.4s ease-in-out infinite}
+.tt-clara [data-brazo="celebra"]{transform-box:view-box;transform-origin:70px 76px;animation:clara-celebra .5s ease-in-out 3 alternate}
+@keyframes clara-parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes clara-brazo{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes clara-celebra{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
+
+/* Variante 1 · Se asoma: entra desde el borde izquierdo del marco y señala su nota */
+.clara--asoma .tt-head{position:relative;padding-left:66px;min-height:58px}
+.tt-clara-fig--asoma{position:absolute;left:-22px;top:-20px;width:84px;height:80px;overflow:hidden;z-index:4}
+.tt-clara-fig--asoma .tt-clara{width:84px;height:98px;transform-origin:30% 100%;animation:clara-asoma .8s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 4px 6px rgba(15,30,61,.18))}
+.clara--asoma .tt-guia--suelta .tt-clara-fig--asoma{position:relative;left:0;top:0;width:90px;height:105px;overflow:visible}
+.clara--asoma .tt-guia--suelta .tt-clara-fig--asoma .tt-clara{width:90px;height:105px}
+@keyframes clara-asoma{from{transform:translate(-40px,30px) rotate(-14deg);opacity:0}to{transform:rotate(8deg);opacity:1}}
+
+/* Variante 2 · Medio cuerpo: de pie junto a la nota, cambia de pose según el recurso */
+.clara--medio .tt-head{min-height:60px}
+.tt-clara-fig--medio{flex:none;width:72px;height:84px;margin:-22px 0 -6px -4px;animation:clara-sube .7s cubic-bezier(.2,.8,.2,1) both}
+.tt-clara-fig--medio .tt-clara{width:72px;height:84px}
+.clara--medio .tt-guia--suelta .tt-clara-fig--medio{width:96px;height:112px;margin:0}
+.clara--medio .tt-guia--suelta .tt-clara-fig--medio .tt-clara{width:96px;height:112px}
+@keyframes clara-sube{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+
+/* Variante 3 · Flotante tipo Codex: en la esquina, con avisos que aparecen y se recogen */
+.tt-clara-flota{position:absolute;right:10px;bottom:6px;z-index:6;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.tt-clara-flota__fig{pointer-events:auto;width:70px;height:82px;animation:clara-flota 3.6s ease-in-out infinite,clara-aparece .7s cubic-bezier(.3,1.4,.5,1) both;filter:drop-shadow(0 8px 10px rgba(15,30,61,.22))}
+.tt-clara-flota__fig .tt-clara{width:70px;height:82px;transform:scaleX(-1)}
+.tt-clara-flota__toast{max-width:300px;background:#fffbea;border:1px solid #f1e3a6;border-left:4px solid var(--dt-idear);border-radius:4px 12px 12px 4px;padding:7px 12px 8px;box-shadow:var(--shadow-lift);margin-bottom:40px;transition:opacity .4s,transform .4s;pointer-events:auto}
+.tt-clara-flota.min .tt-clara-flota__toast{opacity:0;transform:translateX(16px) scale(.96)}
+@keyframes clara-flota{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes clara-aparece{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Compañeros por línea (pixel art, tipo Codex) ---------- */
+.tt-pet{position:relative;flex:none;width:72px;height:72px;image-rendering:pixelated}
+.tt-pet .tt-mascota{position:relative;z-index:1;width:100%;height:100%;display:block;animation:pet-bob 1.2s steps(2,jump-none) infinite,pet-aparece .5s steps(4) both}
+.tt-pet .ojos{transform-box:fill-box;transform-origin:center;animation:clara-parpadeo 4s infinite}
+.tt-pet__sombra{position:absolute;left:18%;right:18%;bottom:-2px;height:6px;border-radius:50%;background:rgba(15,30,61,.18)}
+.tt-pet[data-estado="piensa"] .tt-mascota{animation:pet-ladea 2.4s steps(3) infinite alternate,pet-aparece .5s steps(4) both}
+.tt-pet[data-estado="celebra"] .tt-mascota{animation:pet-salta .45s steps(3) 5}
+@keyframes pet-bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes pet-ladea{from{rotate:-6deg}to{rotate:6deg}}
+@keyframes pet-salta{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes pet-aparece{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+/* en el encabezado, junto a su nota */
+.clara--mascota .tt-head{min-height:62px}
+.tt-pet--head{width:64px;height:64px;margin:-12px 2px -6px -6px}
+.clara--mascota .tt-guia--suelta .tt-pet--head{width:84px;height:84px;margin:0}
+/* flotante en la esquina, con avisos */
+.tt-pet-flota{position:absolute;right:12px;bottom:8px;z-index:6;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.tt-pet-flota .tt-pet{pointer-events:auto;width:76px;height:76px}
+.tt-pet-flota.min .tt-clara-flota__toast{opacity:0;transform:translateX(16px) scale(.96)}
+
+/* ---------- El búho de Arukay (vectorial, máquina de estados) ---------- */
+.tt-pet:has(.tt-buho){image-rendering:auto}
+.tt-buho{width:100%;height:100%;display:block;overflow:visible}
+.tt-buho .b-todo{transform-box:view-box;transform-origin:100px 205px;animation:b-respira 3.2s ease-in-out infinite,b-aparece .6s cubic-bezier(.3,1.5,.5,1) both}
+.tt-buho .b-ojos{transform-box:fill-box;transform-origin:center;animation:b-parpadea 4.2s infinite}
+.tt-buho .b-pupilas{animation:b-mira 6s ease-in-out infinite}
+.tt-buho .b-ala{transform-box:view-box;transition:transform .3s}
+.tt-buho .b-ala--i{transform-origin:44px 116px}.tt-buho .b-ala--d{transform-origin:156px 116px}
+.tt-buho .b-acc--flota{animation:b-flota 2.6s ease-in-out infinite}
+.tt-buho .b-acc--mano{transform-box:view-box}
+.tt-buho .b-extra{opacity:0;transition:opacity .3s}
+@keyframes b-respira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes b-aparece{from{transform:translateY(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes b-parpadea{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes b-mira{0%,40%,100%{transform:translate(0,0)}50%,70%{transform:translate(3px,-1px)}80%{transform:translate(-2px,1px)}}
+@keyframes b-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* señala: el ala derecha apunta hacia la nota y el contenido */
+.tt-pet[data-estado="senala"] .b-ala--d{animation:b-apunta 2.2s ease-in-out infinite}
+@keyframes b-apunta{0%,100%{transform:rotate(-58deg)}50%{transform:rotate(-66deg)}}
+/* saluda: agita el ala */
+.tt-pet[data-estado="saluda"] .b-ala--d{animation:b-saluda .9s ease-in-out 4 alternate}
+@keyframes b-saluda{from{transform:rotate(-40deg)}to{transform:rotate(-95deg)}}
+/* piensa: ladea la cabeza, mira arriba y aparecen las burbujas */
+.tt-pet[data-estado="piensa"] .b-todo{animation:b-ladea 3s ease-in-out infinite}
+.tt-pet[data-estado="piensa"] .b-pupilas{animation:none;transform:translate(4px,-5px)}
+.tt-pet[data-estado="piensa"] .b-extra--piensa{opacity:1;animation:b-burbuja 2s ease-in-out infinite}
+@keyframes b-ladea{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-7deg)}}
+@keyframes b-burbuja{0%,100%{opacity:.4}50%{opacity:1}}
+/* celebra: salta, alas arriba, chispas */
+.tt-pet[data-estado="celebra"] .b-todo{animation:b-salta .5s cubic-bezier(.3,0,.5,1) 4 alternate}
+.tt-pet[data-estado="celebra"] .b-ala--i{transform:rotate(70deg)}.tt-pet[data-estado="celebra"] .b-ala--d{transform:rotate(-70deg)}
+.tt-pet[data-estado="celebra"] .b-extra--celebra{opacity:1}
+@keyframes b-salta{from{transform:translateY(0) scale(1.04,.96)}to{transform:translateY(-16px) scale(.97,1.03)}}
+.tt-pet .tt-buho ~ .tt-pet__sombra{display:none}
+/* tamaños del búho */
+.clara--mascota .tt-head{min-height:66px}
+.tt-pet--head:has(.tt-buho){width:66px;height:74px;margin:-16px 4px -8px -6px}
+.clara--mascota .tt-guia--suelta .tt-pet--head:has(.tt-buho){width:96px;height:106px;margin:0}
+.tt-pet-flota .tt-pet:has(.tt-buho){width:92px;height:102px}
+@media (prefers-reduced-motion:reduce){.tt-buho *{animation:none!important}}
+
+/* Búho sobrio: gestos más contenidos */
+.tt-pet[data-estado="celebra"] .tt-buho--sobrio .b-todo{animation:b-salta .5s cubic-bezier(.3,0,.5,1) 2 alternate}
+.tt-pet[data-estado="celebra"] .tt-buho--sobrio .b-ala--i{transform:rotate(38deg)}.tt-pet[data-estado="celebra"] .tt-buho--sobrio .b-ala--d{transform:rotate(-38deg)}
