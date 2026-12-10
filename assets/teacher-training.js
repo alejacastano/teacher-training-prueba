@@ -555,7 +555,7 @@
 
   /* Mediar · Error típico ↔ pregunta para guiar (listas desplegables y Entregar) */
   P.emparejar = function (d, root) {
-    var f = d.pares, ops = mezcla(f.map(function (p) { return p.respuesta; }));
+    var f = d.pares, ops = mezcla(f.map(function (p) { return p.respuesta; }).concat(d.distractores || []));
     root.innerHTML = head(d, d.nombre || 'Emparejar') + '<div class="tt-body tt-emp"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div>' +
       '<div class="tt-emp__lista">' + f.map(function (p, k) {
         return '<div class="tt-emp__f" id="f' + k + '"><label for="s' + k + '"><span class="tt-emp__et">' + esc(d.etiqueta || 'Error típico') + '</span>' + rt(p.situacion) + '</label>' +
