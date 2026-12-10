@@ -389,6 +389,23 @@ select.tt-input{appearance:auto;min-height:44px}
 [data-tema="pulso"] .es-intro .tt-introx__meta .tt-icon{color:var(--dt-evaluar)}
 @media (max-width:1023px){.tt-introx__h1{font-size:38px;line-height:42px}.tt-introx__eje{font-size:13px;padding:8px 10px}}
 
+/* Capacidades v3: separador arriba, menos elementos, más aire */
+.es-capacidades .tt-capx{padding-top:22px}
+.es-capacidades .tt-capx__izq{justify-content:flex-start;gap:16px}
+.tt-sep{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
+.tt-sep::before,.tt-sep::after{content:"";height:1px;background:var(--line);flex:1}
+.tt-sep::before{flex:0 0 28px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--dt-empatizar) 0 20%,var(--dt-definir) 20% 40%,var(--dt-idear) 40% 60%,var(--dt-prototipar) 60% 80%,var(--dt-evaluar) 80%)}
+.tt-sep span{font:700 13px/18px var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--fijar-ink)}
+.es-capacidades .tt-capx__res{font-size:17px;line-height:26px;color:var(--ink-muted)}
+.es-capacidades .tt-capx__aprende{padding:14px 18px}
+.es-capacidades .tt-capx__aprende p{font-size:15px;line-height:23px}
+.tt-capx__cap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;font:400 14px/20px var(--font-body);color:var(--ink-muted)}
+.tt-capx__cap .tt-icon{color:var(--entender);font-size:20px;width:20px}
+.tt-capx__cap b{color:var(--ink);font-weight:600}
+.tt-capx__cap .tt-capx__puntos{margin:0 0 0 4px}
+[data-tema="pulso"] .es-capacidades .tt-sep span{color:var(--dt-evaluar)}
+@media (max-width:1023px){.es-capacidades .tt-capx__res{font-size:15px;line-height:23px}.es-capacidades .tt-capx__aprende p{font-size:14px;line-height:20px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

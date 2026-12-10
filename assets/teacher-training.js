@@ -315,13 +315,10 @@
     root.classList.add('es-capacidades');
     root.innerHTML = '<div class="tt-body tt-bleed tt-capx">' +
       '<div class="tt-capx__izq">' +
-      '<p class="tt-eyebrow" style="margin:0">Teacher Training · Línea ' + esc(LINEAS[d.linea].nombre) + '</p>' +
-      '<h1 class="tt-capx__h1">' + esc(d.cursoNombre) + ' para docentes</h1>' +
+      '<div class="tt-sep" role="presentation"><span>Descripción del curso</span></div>' +
       '<p class="tt-capx__res">' + rt(d.resumen) + '</p>' +
-      '<div class="tt-capx__datos">' +
-      '<div class="tt-capx__dato"><span class="tt-capx__ico">' + ico('schedule') + '</span><div><b>5 horas</b><small>' + esc(d.detalleHoras || 'Práctica guiada · Tutor Kay · Certificado') + '</small></div></div>' +
-      '<div class="tt-capx__dato"><span class="tt-capx__ico">' + ico('menu_book') + '</span><div><b>' + n + ' capítulos <span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></b><small>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '</small></div></div></div>' +
-      '<div class="tt-capx__aprende"><p class="tt-capx__h2">¿Qué aprenderás en este curso?</p><p>' + rt(d.aprenderas) + '</p></div>' +
+      '<div class="tt-capx__aprende"><p class="tt-capx__h2">¿Qué aprenderás?</p><p>' + rt(d.aprenderas) + '</p></div>' +
+      '<p class="tt-capx__cap">' + ico('menu_book') + '<b>' + n + ' capítulos</b>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '<span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></p>' +
       '<div class="tt-nota-slot"></div></div>' +
       '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt=""></div>' +
       '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
