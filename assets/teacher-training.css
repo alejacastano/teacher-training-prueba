@@ -471,6 +471,22 @@ select.tt-input{appearance:auto;min-height:44px}
 @media (max-width:1023px){.tt-menu2{gap:9px}.tt-menu2__top{height:86px;padding:8px 10px}.tt-menu2__num{font-size:42px;line-height:38px}.tt-menu2__num small{font-size:9.5px}.tt-menu2__ico{width:32px;height:32px}.tt-menu2__ico .tt-icon{font-size:19px}.tt-menu2__body{padding:10px}.tt-menu2__body h3{font-size:15px;line-height:19px}.tt-menu2__ses{font-size:11.5px;line-height:15px}.tt-menu2__q{font-size:12px;line-height:16px;padding:6px 8px}.tt-menu2__meta{font-size:11.5px}.tt-menu2__h{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.tt-menu2__c{animation:none}}
 @media (max-width:1023px){.tt-menu2__meta{white-space:nowrap;gap:4px}.tt-menu2__meta .tt-icon{display:none}}
+/* Podcast con transcripción */
+.tt-transcr{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.tt-transcr p{margin:0;font:400 14.5px/21px var(--font-body);color:var(--ink)}
+.tt-transcr b{color:var(--entender-ink)}
+/* Fases del Design Thinking como momentos (chip y nota de Aru) */
+.tt-momento--empatizar{background:#fde3e1;color:#a4231a}.tt-momento--definir{background:#fdeedd;color:#8a4a12}.tt-momento--idear{background:#fdf6d4;color:#7a5f00}
+.tt-momento--prototipar{background:#e6f1e0;color:#3d6b2c}.tt-momento--evaluar{background:#e4f4fc;color:#1d6188}
+.tt-menu2__fases{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.tt-menu2__fases li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 12.5px/16px var(--font-body);color:var(--ink-muted);opacity:.55}
+.tt-menu2__fases li b{width:20px;height:20px;border-radius:50%;background:var(--f);color:var(--marino);display:grid;place-items:center;font-size:11px}
+.tt-menu2__fases li.on{opacity:1;color:var(--ink);border-color:var(--f);box-shadow:0 0 0 2px color-mix(in srgb,var(--f) 35%,transparent)}
+.tt-menu2__c--s{--c:var(--dt-prototipar)}
+.tt-menu2__c--s .tt-menu2__top{color:var(--marino)}
+.tt-menu2__c--s .tt-menu2__top img{opacity:.35}
+@media (max-width:1180px){.tt-menu2__fases li{font-size:11px;padding:3px 8px 3px 3px}.tt-menu2__fases li b{width:17px;height:17px}}
+@media (max-width:1023px){.tt-menu2__fases li:not(.on){display:none}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
@@ -687,3 +703,8 @@ html[data-momento="kay"] .tt-guia__quien{color:var(--fijar-ink)}
 .tt-aruf:hover .tt-pet,.tt-aruf:focus .tt-pet{animation-play-state:paused}
 .tt-aruf:focus-visible .tt-pet{outline:2px solid var(--entender);outline-offset:2px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.tt-aruf .tt-pet,.tt-aruf__aviso{animation:none}}
+html[data-momento="empatizar"] .tt-guia__globo{background:#fde3e1;border-color:#f6c3be;border-left-color:var(--dt-empatizar)}html[data-momento="empatizar"] .tt-guia__quien{color:#a4231a}
+html[data-momento="definir"] .tt-guia__globo{background:#fdeedd;border-color:#f6d6b4;border-left-color:var(--dt-definir)}html[data-momento="definir"] .tt-guia__quien{color:#8a4a12}
+html[data-momento="idear"] .tt-guia__globo{background:#fdf6d4;border-color:#f0e19a;border-left-color:var(--dt-idear)}html[data-momento="idear"] .tt-guia__quien{color:#7a5f00}
+html[data-momento="prototipar"] .tt-guia__globo{background:#e6f1e0;border-color:#c5ddb9;border-left-color:var(--dt-prototipar)}html[data-momento="prototipar"] .tt-guia__quien{color:#3d6b2c}
+html[data-momento="evaluar"] .tt-guia__globo{background:#e4f4fc;border-color:#bfe3f5;border-left-color:var(--dt-evaluar)}html[data-momento="evaluar"] .tt-guia__quien{color:#1d6188}

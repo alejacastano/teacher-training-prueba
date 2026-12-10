@@ -217,7 +217,8 @@
   };
   var MOMENTOS = {
     entender: ['Entender', 'lightbulb'], fijar: ['Fijar', 'style'],
-    practicar: ['Practicar', 'code'], mediar: ['Mediar', 'forum'], kay: ['Tutor Kay', 'smart_toy']
+    practicar: ['Practicar', 'code'], mediar: ['Mediar', 'forum'], kay: ['Tutor Kay', 'smart_toy'],
+    empatizar: ['Empatizar', 'hearing'], definir: ['Definir', 'edit_note'], idear: ['Idear', 'lightbulb'], prototipar: ['Prototipar', 'construction'], evaluar: ['Evaluar', 'task_alt']
   };
   var FASES = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
   TT.LINEAS = LINEAS; TT.MOMENTOS = MOMENTOS; TT.FASES = FASES;
@@ -280,7 +281,7 @@
   function head(d, nombre) {
     var m = MOMENTOS[d.momento], izq;
     if (m) izq = '<span class="tt-momento tt-momento--' + d.momento + '">' + ico(m[1]) + m[0] + ' · ' + esc(nombre) + '</span>';
-    else if (d.fase) { var f = FASES.filter(function (x) { return x[0] === d.fase; })[0]; izq = '<span class="tt-momento tt-momento--mediar">' + ico('rocket_launch') + 'Proyecto STEM · ' + f[1] + '</span>'; }
+    else if (d.fase) { var f = FASES.filter(function (x) { return x[0] === d.fase; })[0], paso = (d.nombre || '').split(' · ')[0]; izq = '<span class="tt-momento tt-momento--' + d.fase + '">' + ico('rocket_launch') + 'Proyecto STEAM · ' + (/^Paso/.test(paso) ? paso + ' · ' : '') + f[1] + '</span>'; }
     else izq = '<span class="tt-eyebrow" style="margin:0">' + esc(nombre) + '</span>';
     var der = d.capitulo ? 'Capítulo ' + d.capitulo + ' · ' + esc(d.capituloNombre) + (d.recurso ? ' · Recurso ' + d.recurso + ' de ' + d.total : '') : esc(d.cursoNombre || '');
     return '<header class="tt-head">' + izq + '<span class="tt-where">' + der + (d.recurso ? ' <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span>' : '') + '</span></header>';
@@ -318,7 +319,7 @@
       '<div class="tt-sep" role="presentation"><span>Descripción del curso</span></div>' +
       '<p class="tt-capx__res">' + rt(d.resumen) + '</p>' +
       '<div class="tt-capx__aprende"><p class="tt-capx__h2">¿Qué aprenderás?</p><p>' + rt(d.aprenderas) + '</p></div>' +
-      '<p class="tt-capx__cap">' + ico('menu_book') + '<b>' + n + ' capítulos</b>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '<span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></p>' +
+      '<p class="tt-capx__cap">' + ico('menu_book') + '<b>' + n + ' capítulos</b>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEAM')) + '<span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></p>' +
       '<div class="tt-nota-slot"></div></div>' +
       '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt=""></div>' +
       '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
@@ -334,15 +335,17 @@
     var b = $('.tt-play', root); if (b) b.addEventListener('click', function () { terminar(); });
   };
   P.menu = function (d, root) {
-    var caps = d.capitulos, TONOS = ['v', 'd', 'p', 'i', 'k', 's'];
+    var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' };
+    var FN = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
+    var tira = '<ol class="tt-menu2__fases" aria-label="Fases del curso">' + FN.map(function (f, k) { var on = f[0] === 'idear' || f[0] === 'prototipar'; return '<li class="' + (on ? 'on' : '') + '" style="--f:var(--dt-' + f[0] + ')"><b>' + (k + 1) + '</b>' + f[1] + '</li>'; }).join('') + '</ol>';
     root.classList.add('es-menu');
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Capítulos') +
-      '<div class="tt-row" style="justify-content:space-between"><h2 class="tt-menu2__h">Elige por dónde empezar</h2><p class="tt-small">' + ico('touch_app', 'font-size:18px') + ' Toca el número de página arriba para abrir el capítulo.</p></div>' +
+      '<div class="tt-row" style="justify-content:space-between;align-items:center"><h2 class="tt-menu2__h">Elige por dónde empezar</h2>' + tira + '</div>' +
       '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + caps.map(function (c, i) {
         var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
-        return '<article class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TONOS[i] || 'v') + '" style="--i:' + i + '">' +
+        return '<article class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
           '<div class="tt-menu2__top">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="">' : '') +
-          '<span class="tt-menu2__num"><small>' + (stem ? 'Parte 2 · ' : '') + 'Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
+          '<span class="tt-menu2__num"><small>' + (c.fase === 'prototipar' ? 'Prototipar · ' : (c.fase === 'idear' ? 'Idear · ' : '')) + 'Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
           '<div class="tt-menu2__body"><h3>' + esc(c.titulo) + '</h3><p class="tt-menu2__ses">' + esc(c.sesiones) + '</p>' +
           (c.pregunta ? '<p class="tt-menu2__q">' + esc(c.pregunta) + '</p>' : '') +
           '<div class="tt-progreso" title="' + pc + ' %"><div style="width:' + pc + '%"></div></div>' +
@@ -375,12 +378,13 @@
       { t: 'Míralo en acción', i: 'play_circle', c: 'entender', r: [3], min: 4 },
       { t: 'Pídele tú', i: 'edit_note', c: 'practicar', r: [4, 5], min: 6 }];
     if (d.stem) return [
-      { t: 'Empatizar', f: 'empatizar', r: [1], min: 10 }, { t: 'Definir', f: 'definir', r: [2], min: 10 },
-      { t: 'Idear', f: 'idear', r: [3], min: 20 }, { t: 'Prototipar', f: 'prototipar', r: [4, 5], min: 15 },
-      { t: 'Evaluar', f: 'evaluar', r: [6], min: 10 }];
+      { t: 'Observa a tus estudiantes', f: 'empatizar', r: [1], min: 10 }, { t: 'Elige el reto', f: 'definir', r: [2], min: 10 },
+      { t: 'Agrega algo nuevo', f: 'idear', r: [3], min: 15 }, { t: 'Planéalo y constrúyelo', f: 'prototipar', r: [4], min: 20 },
+      { t: 'Preséntenlo y mejórenlo', f: 'evaluar', r: [5], min: 10 }];
     return [
       { m: 'entender', r: [1, 2, 3], min: 15 }, { m: 'fijar', r: [4, 5], min: 10 },
-      { m: 'practicar', r: [6, 7], min: 15 }, { m: 'mediar', r: [8, 9, 10], min: 10 }];
+      { m: 'practicar', r: [6, 7], min: 15 }, { m: 'mediar', r: [8, 9, 10], min: 10 },
+      { t: 'Reto integrador', i: 'emoji_events', c: 'practicar', r: [11], min: 10 }];
   }
   P.portada = function (d, root) {
     var hechos = (function () { try { return (JSON.parse(localStorage.getItem('tt:' + d.curso + ':c' + d.capitulo)) || {}).done || []; } catch (e) { return []; } })();
@@ -399,13 +403,13 @@
     root.classList.add('es-intro');
     root.innerHTML = '<div class="tt-body tt-bleed tt-capx tt-introx' + (d.stem ? ' es-stem' : '') + '">' +
       '<div class="tt-capx__izq"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
-      '<p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + (d.stem ? 'Parte 2 · ' : '') + 'Capítulo ' + d.capitulo + (d.sesiones ? ' · ' + esc(d.sesiones) : '') + '</p>' +
+      '<p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + 'Capítulo ' + d.capitulo + (d.sesiones ? ' · ' + esc(d.sesiones) : '') + '</p>' +
       '<h1 class="tt-introx__h1">' + esc(d.capituloNombre) + '</h1><p class="tt-capx__res">' + rt(d.promesa) + '</p>' +
       '<div style="display:flex;align-items:center;gap:12px;max-width:460px"><div class="tt-progreso" style="flex:1"><div id="barra" style="width:0%"></div></div><span id="cuenta" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)"></span></div>' +
       '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('arrow_downward', 'font-size:18px') + 'Baja por la página: los recursos están en este orden.</p>' +
       '<div class="tt-nota-slot"></div></div>' +
       '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto)) + '" alt=""></div>' +
-      '<div class="tt-capx__panel tt-ruta2"><p class="tt-capx__ptit">' + (d.stem ? 'Las 5 fases del proyecto' : 'Ruta del capítulo') + '</p><ul>' + filas + '</ul></div></div></div>';
+      '<div class="tt-capx__panel tt-ruta2"><p class="tt-capx__ptit">' + (d.stem ? 'Los 5 pasos del proyecto' : 'Ruta del capítulo') + '</p><ul>' + filas + '</ul></div></div></div>';
     root.querySelectorAll('.tt-ruta2__btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var abrir = b.getAttribute('aria-expanded') !== 'true';
@@ -430,9 +434,11 @@
     root.innerHTML = head(d, audio ? 'Podcast' : 'Video') + '<div class="tt-body tt-medio">' +
       '<div class="tt-photo tt-medio__pantalla">' + (d.src ? (audio ? '' : '<video controls preload="none" src="' + esc(d.src) + '"></video>') : '') +
       '<img src="' + esc(img(d.foto)) + '" alt="">' + onda + '<button class="tt-play" type="button" aria-label="Reproducir">' + ico(audio ? 'headphones' : 'play_arrow', 'font-size:38px') + '</button><span class="tt-medio__dur">' + esc(d.duracion) + '</span></div>' +
+      (d.transcripcion ? '<div class="tt-col" style="min-height:0"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('description', 'font-size:18px') + 'Transcripción</p><div class="tt-transcr" tabindex="0">' +
+        d.transcripcion.map(function (t) { return '<p><b>' + esc(t[0]) + ':</b> ' + rt(t[1]) + '</p>'; }).join('') + '</div>' + pausa() + '</div></div>' :
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small">' + (audio ? 'En este episodio:' : 'En este video:') + '</p><ul class="tt-lista">' +
       d.puntos.map(function (p) { return '<li>' + ico('check') + '<span>' + rt(p) + '</span></li>'; }).join('') + '</ul>' +
-      '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico(audio ? 'description' : 'closed_caption', 'font-size:18px') + (audio ? 'Incluye transcripción.' : 'Con subtítulos en español.') + '</p>' + pausa() + '</div></div>';
+      '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico(audio ? 'description' : 'closed_caption', 'font-size:18px') + (audio ? 'Incluye transcripción.' : 'Con subtítulos en español.') + '</p>' + pausa() + '</div></div>');
     $('.tt-play', root).addEventListener('click', function () { terminar(d.cierraMomento); });
   };
 
@@ -552,11 +558,11 @@
   /* Practicar · Reto del curso del estudiante. El motor depende de la línea. */
   P.reto = function (d, root) {
     var motor = d.motor || LINEAS[d.linea].motor;
-    root.innerHTML = head(d, 'Reto de la sesión ' + d.sesion) + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:24px">' +
+    root.innerHTML = head(d, d.sesion ? 'Reto de la sesión ' + d.sesion : (d.nombre || 'Reto')) + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:24px">' +
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.enunciado) + '</p>' +
       '<div id="pista" class="tt-caso__student" hidden style="padding:12px 14px"><span class="tt-icon" aria-hidden="true" style="color:var(--entender)">tips_and_updates</span><p class="tt-small" style="color:var(--ink)">' + rt(d.pista) + '</p></div>' +
       '<div id="rf" class="tt-feedback" hidden aria-live="polite"></div>' + pausa() +
-      '<div class="tt-row" style="margin-top:auto"><button type="button" class="tt-btn tt-btn--ghost" id="vp">' + ico('tips_and_updates') + 'Ver una pista</button>' + (d.guia ? '<a class="tt-btn tt-btn--ghost" href="' + esc(d.guia) + '" target="_blank" rel="noopener">' + ico('description') + 'Abrir guía docente</a>' : '') + '</div></div>' +
+      '<div class="tt-row" style="margin-top:auto"><button type="button" class="tt-btn tt-btn--ghost" id="vp">' + ico('tips_and_updates') + 'Ver una pista</button>' + (d.guia ? '<a class="tt-btn tt-btn--ghost" href="' + esc(d.guia) + '" target="_blank" rel="noopener">' + ico('menu_book') + esc(d.guiaTexto || 'Abrir guía docente') + '</a>' : '') + '</div></div>' +
       '<div id="motor" style="min-height:0;display:flex;flex-direction:column;gap:10px"></div></div>';
     $('#vp').addEventListener('click', function () { $('#pista').hidden = false; });
     function exito(ok, txt) { fb($('#rf'), ok, txt); if (ok) terminar(d.cierraMomento); }
@@ -736,17 +742,17 @@
     $('#dl').addEventListener('click', function () { terminar(); window.print(); });
   };
 
-  /* ===== Proyecto STEM · fases del Design Thinking ===== */
+  /* ===== Fases del Design Thinking (Introducción, Proyecto STEAM y Evaluar) ===== */
   P.fase = function (d, root) {
     var k = 'tt:' + d.curso + ':frase';
-    var fases = '<div class="tt-fases" aria-label="Fases del Proyecto STEM">' + FASES.map(function (f) { return '<span class="tt-fase' + (f[0] === d.fase ? ' on' : '') + '"' + (f[0] === d.fase ? ' aria-current="step"' : '') + '><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('') + '</div>';
+    var fases = '<div class="tt-fases" aria-label="Fases del Design Thinking">' + FASES.map(function (f) { return '<span class="tt-fase' + (f[0] === d.fase ? ' on' : '') + '"' + (f[0] === d.fase ? ' aria-current="step"' : '') + '><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('') + '</div>';
     var act = '';
     if (d.actividad === 'frase') act = '<label class="tt-small" for="fr">Completa la frase</label><textarea id="fr" class="tt-input" rows="3" placeholder="¿Cómo podría yo… para que mis estudiantes…?"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="gd">' + ico('bookmark') + 'Guardar mi frase</button><span class="tt-small" id="ok" hidden>' + ico('check_circle', 'color:var(--success);font-size:18px') + ' Guardada. La retomas en Evaluar.</span></div>';
     if (d.actividad === 'kit') act = '<table class="tt-kit">' + d.kit.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '<tr class="total"><td>Total aproximado por equipo</td><td>' + esc(d.totalKit) + '</td></tr></table><p class="tt-small">' + rt(d.notaKit || '') + '</p>';
     if (d.actividad === 'kay') act = d.pedidos.map(function (p) { return '<div class="tt-kay"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><p style="font:600 14px/20px var(--font-body);margin:0">' + esc(p.para) + '</p><p class="tt-small" style="color:var(--ink)">“' + rt(p.pide) + '”</p></div></div>'; }).join('');
     if (d.actividad === 'volver') act = '<div class="tt-caso__student" style="padding:14px"><span class="tt-icon" aria-hidden="true">format_quote</span><p class="tt-text" id="mf"></p></div><label class="tt-small" for="rf">¿Qué cambiarías ahora de tu frase?</label><textarea id="rf" class="tt-input" rows="3"></textarea>';
     if (d.actividad === 'lista') act = '<ul class="tt-lista">' + d.lista.map(function (x) { return '<li>' + ico(x.icono || 'check') + '<span>' + rt(x.texto) + '</span></li>'; }).join('') + '</ul>';
-    root.innerHTML = '<header class="tt-head"><span class="tt-momento tt-momento--mediar">' + ico('rocket_launch') + 'Proyecto STEM</span><span class="tt-where">Capítulo ' + d.capitulo + ' · ' + esc(d.capituloNombre) + ' · Recurso ' + d.recurso + ' de ' + d.total + ' <span class="tt-icon tt-done" aria-hidden="true">radio_button_unchecked</span></span></header>' + fases +
+    root.innerHTML = head(d, d.nombre || '') + fases +
       '<div class="tt-body" style="display:grid;grid-template-columns:' + (d.foto ? 'minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr)' : 'minmax(0,1fr) minmax(0,1.2fr)') + ';gap:24px">' +
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p></div><div class="tt-col">' + act + '</div>' + (d.foto ? '<img class="tt-img" src="' + esc(img(d.foto)) + '" alt="">' : '') + '</div>';
     var g = $('#gd'); if (g) { try { $('#fr').value = localStorage.getItem(k) || ''; } catch (e) {} g.addEventListener('click', function () { try { localStorage.setItem(k, $('#fr').value); } catch (e) {} $('#ok').hidden = false; terminar(); }); }
@@ -759,7 +765,7 @@
     var datos = $('#tt-datos'); if (!datos) return;
     var d = JSON.parse(datos.textContent), root = $('#tt');
     if (!P[d.plantilla]) { root.innerHTML = '<p class="tt-text">Plantilla desconocida: ' + esc(d.plantilla) + '</p>'; return; }
-    var mom = d.momento || (d.fase || d.stem ? 'stem' : (d.kay ? 'kay' : 'general')), html = document.documentElement;
+    var mom = d.momento || d.fase || (d.stem ? 'prototipar' : (d.kay ? 'kay' : (d.plantilla === 'portada' ? 'idear' : 'general'))), html = document.documentElement;
     html.dataset.momento = mom; root.dataset.momento = mom;
     root.dataset.num = { entender: '1', fijar: '2', practicar: '3', mediar: '4', stem: '6', kay: '5' }[mom] || '';
     if (d.plantilla === 'portada' || d.plantilla === 'introduccion') root.classList.add('es-portada');
@@ -803,7 +809,7 @@
   };
   function guia(d, root) {
     var dice = d.clara || DICE[d.plantilla] || '', head = root.querySelector('.tt-head');
-    var etiqueta = head && head.firstElementChild ? head.firstElementChild.textContent.replace(/^(lightbulb|style|code|forum|rocket_launch|smart_toy)/, '') : '';
+    var etiqueta = head && head.firstElementChild ? head.firstElementChild.textContent.replace(/^(lightbulb|style|code|forum|rocket_launch|smart_toy|hearing|edit_note|construction|task_alt|emoji_events)/, '') : '';
     var ico0 = head && head.querySelector('.tt-momento .tt-icon') ? head.querySelector('.tt-momento .tt-icon').textContent : 'school';
     var html = '<span class="tt-guia__ava">' + CLARA + '</span><div class="tt-guia__globo"><span class="tt-guia__quien">' +
       ico('sticky_note_2') + 'Nota de Clara' + (etiqueta ? '<span class="tt-guia__mom">' + ico(ico0) + esc(etiqueta) + '</span>' : '') + '</span><p class="tt-guia__dice">' + rt(dice) + '</p></div>';
