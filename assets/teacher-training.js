@@ -862,7 +862,7 @@
     capacidades: 'Al final de cada capítulo vas a poder hacer esto con tus estudiantes.',
     videointro: 'Antes de comenzar, te invito a ver el video de bienvenida al curso y cómo aprovecharlo al máximo en tu práctica docente.',
     menu: 'Empieza por el capítulo que más te inquiete. No hay un orden obligatorio.',
-    quizintro: 'Sin tiempo y sin trampas: aquí vemos si ya sabes guiar.',
+    quizintro: 'Sin límite de tiempo: aquí verifican si ya saben guiar a sus estudiantes.',
     fin: '¡Lo lograste! Tu certificado ya está listo.',
     portada: 'En este capítulo aprendes el tema y cómo guiarlo. Yo te voy diciendo qué mirar.',
     medio: 'Mira con una pregunta en mente: ¿dónde se equivocaría un estudiante?',
