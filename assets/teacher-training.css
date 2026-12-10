@@ -488,6 +488,19 @@ select.tt-input{appearance:auto;min-height:44px}
 @media (max-width:1180px){.tt-menu2__fases li{font-size:11px;padding:3px 8px 3px 3px}.tt-menu2__fases li b{width:17px;height:17px}}
 @media (max-width:1023px){.tt-menu2__fases li:not(.on){display:none}}
 
+/* Tu reto en una frase / Vuelve a tu frase: continuidad con Introducción */
+.tt-frase__h{font:700 30px/36px var(--font-display);margin:0;letter-spacing:-.01em}
+.tt-frase__act{display:flex;flex-direction:column;gap:8px}
+.tt-frase__act .tt-input{font-size:16px;line-height:24px;min-height:84px}
+.tt-reco{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tt-reco li{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:10px;font:400 13px/17px var(--font-body);color:#b9c7e2}
+.tt-reco li b{display:block;font:600 14px/18px var(--font-display);color:#fff}
+.tt-reco li.on{background:rgba(255,255,255,.1)}
+.tt-reco li em{margin-left:auto;font:700 11px/14px var(--font-body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--dt-idear);white-space:nowrap}
+.tt-reco__n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--marino);font:700 12px/1 var(--font-body)}
+.es-frase .tt-capx__foto{flex-basis:30%}
+@media (max-width:1023px){.tt-frase__h{font-size:24px;line-height:29px}.tt-reco li{font-size:12px}.tt-reco li b{font-size:13px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

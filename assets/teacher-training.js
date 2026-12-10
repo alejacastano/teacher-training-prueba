@@ -752,6 +752,21 @@
     if (d.actividad === 'kay') act = d.pedidos.map(function (p) { return '<div class="tt-kay"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><p style="font:600 14px/20px var(--font-body);margin:0">' + esc(p.para) + '</p><p class="tt-small" style="color:var(--ink)">“' + rt(p.pide) + '”</p></div></div>'; }).join('');
     if (d.actividad === 'volver') act = '<div class="tt-caso__student" style="padding:14px"><span class="tt-icon" aria-hidden="true">format_quote</span><p class="tt-text" id="mf"></p></div><label class="tt-small" for="rf">¿Qué cambiarías ahora de tu frase?</label><textarea id="rf" class="tt-input" rows="3"></textarea>';
     if (d.actividad === 'lista') act = '<ul class="tt-lista">' + d.lista.map(function (x) { return '<li>' + ico(x.icono || 'check') + '<span>' + rt(x.texto) + '</span></li>'; }).join('') + '</ul>';
+    if ((d.actividad === 'frase' || d.actividad === 'volver') && !d.capitulo) {
+      /* Introducción / Evaluar: misma geometría que Capacidades, con el recorrido del curso a la derecha */
+      var RECO = [['empatizar', 'Empatizar', 'Bienvenida, video y caso de Sofía'], ['definir', 'Definir', 'Tu reto en una frase'], ['idear', 'Idear', 'Capítulos y retos integradores'], ['prototipar', 'Prototipar', 'Tutor Kay y Proyecto STEAM'], ['evaluar', 'Evaluar', 'Vuelves a tu frase y te certificas']];
+      var aqui = d.actividad === 'frase' ? 'definir' : 'evaluar';
+      root.classList.add('es-capacidades', 'es-frase');
+      root.innerHTML = '<div class="tt-body tt-bleed tt-capx">' +
+        '<div class="tt-capx__izq"><div class="tt-sep" role="presentation"><span>' + (d.actividad === 'frase' ? 'Tu reto del curso' : 'Antes de la evaluación') + '</span></div>' +
+        '<h2 class="tt-frase__h">' + rt(d.titulo) + '</h2><p class="tt-capx__res">' + rt(d.texto) + '</p>' +
+        '<div class="tt-frase__act">' + act + '</div><div class="tt-nota-slot"></div></div>' +
+        '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || (d.actividad === 'frase' ? 'docente-pensativa.jpg' : 'mesa-cuaderno.jpg'))) + '" alt=""></div>' +
+        '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
+        '<p class="tt-capx__ptit">Tu recorrido en el curso</p><ol class="tt-reco">' + RECO.map(function (f, k) {
+          return '<li class="' + (f[0] === aqui ? 'on' : '') + '"' + (f[0] === aqui ? ' aria-current="step"' : '') + '><span class="tt-reco__n" style="background:var(--dt-' + f[0] + ')">' + (k + 1) + '</span><span><b>' + f[1] + '</b>' + f[2] + '</span>' + (f[0] === aqui ? '<em>Estás aquí</em>' : '') + '</li>';
+        }).join('') + '</ol></div></div></div>';
+    } else
     root.innerHTML = head(d, d.nombre || '') + fases +
       '<div class="tt-body" style="display:grid;grid-template-columns:' + (d.foto ? 'minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr)' : 'minmax(0,1fr) minmax(0,1.2fr)') + ';gap:24px">' +
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p></div><div class="tt-col">' + act + '</div>' + (d.foto ? '<img class="tt-img" src="' + esc(img(d.foto)) + '" alt="">' : '') + '</div>';
