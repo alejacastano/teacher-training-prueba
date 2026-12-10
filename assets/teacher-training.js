@@ -334,16 +334,19 @@
     var b = $('.tt-play', root); if (b) b.addEventListener('click', function () { terminar(); });
   };
   P.menu = function (d, root) {
-    var caps = d.capitulos;
+    var caps = d.capitulos, TONOS = ['v', 'd', 'p', 'i', 'k', 's'];
+    root.classList.add('es-menu');
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Capítulos') +
-      '<div class="tt-row" style="justify-content:space-between"><h2 class="tt-title">Elige por dónde empezar</h2><p class="tt-small">' + ico('touch_app', 'font-size:18px') + ' Toca el número de página arriba para abrir el capítulo.</p></div>' +
-      '<div class="tt-body tt-caps" style="--n:' + caps.length + '">' + caps.map(function (c, i) {
-        var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9));
-        return '<article class="tt-cap' + (stem ? ' tt-cap--stem' : '') + '"><div class="tt-cap__foto">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:' + (stem ? '.45' : '1') + '">' : '') + (c.foto ? '' : ico(c.icono || 'menu_book')) + '</div>' +
-          '<div class="tt-cap__body"><span class="tt-cap__n">' + (stem ? 'Parte 2 · Capítulo ' + (i + 1) : 'Capítulo ' + (i + 1)) + '</span><h3 class="tt-cap__t">' + esc(c.titulo) + '</h3>' +
-          '<p class="tt-small" style="font-size:13px;line-height:18px">' + esc(c.sesiones) + '</p>' +
-          '<div class="tt-progreso"><div style="width:' + Math.round(prog.hechos / prog.total * 100) + '%"></div></div>' +
-          '<div class="tt-cap__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong style="color:var(--marino)">Página ' + (i + 2) + '</strong></div></div></article>';
+      '<div class="tt-row" style="justify-content:space-between"><h2 class="tt-menu2__h">Elige por dónde empezar</h2><p class="tt-small">' + ico('touch_app', 'font-size:18px') + ' Toca el número de página arriba para abrir el capítulo.</p></div>' +
+      '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + caps.map(function (c, i) {
+        var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
+        return '<article class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TONOS[i] || 'v') + '" style="--i:' + i + '">' +
+          '<div class="tt-menu2__top">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="">' : '') +
+          '<span class="tt-menu2__num"><small>' + (stem ? 'Parte 2 · ' : '') + 'Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
+          '<div class="tt-menu2__body"><h3>' + esc(c.titulo) + '</h3><p class="tt-menu2__ses">' + esc(c.sesiones) + '</p>' +
+          (c.pregunta ? '<p class="tt-menu2__q">' + esc(c.pregunta) + '</p>' : '') +
+          '<div class="tt-progreso" title="' + pc + ' %"><div style="width:' + pc + '%"></div></div>' +
+          '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>Página ' + (i + 2) + ' ' + ico('arrow_upward', 'font-size:15px') + '</strong></div></div></article>';
       }).join('') + '</div>';
   };
   P.quizintro = function (d, root) {
