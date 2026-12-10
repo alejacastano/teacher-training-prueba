@@ -634,6 +634,15 @@ select.tt-input{appearance:auto;min-height:44px}
 @media (max-width:1023px){.tt-mapc__pizarra pre{font-size:13px;line-height:26px}.tt-car__lista{font-size:13.5px;line-height:19px}.tt-car__prompt p{font-size:13px;line-height:18px}.tt-emp__f label{font-size:13px;line-height:17px}.tt-rut__izq h2{font-size:24px;line-height:30px}.tt-rut__izq--caso h2{font-size:17px;line-height:23px}.tt-rut__b{min-width:220px}.tt-cla__carta p{font-size:17px;line-height:23px}.tt-mq__stat{min-width:120px;padding:10px 12px}}
 .tt-rut__izq .tt-code{color:var(--ink);background:#fff}
 .tt-car__foto img.ajustar{object-fit:contain;background:#3a6a9e}
+/* emparejar compacto (cabe con Aru grande) */
+.tt-emp{gap:8px}.tt-emp .tt-title{font-size:21px;line-height:26px}
+.tt-emp__lista{gap:5px}
+.tt-emp__f{padding:4px 8px 4px 12px;gap:12px}
+.tt-emp__f label{font-size:14px;line-height:18px}
+.tt-emp__et{font-size:10px;line-height:12px}
+.tt-emp__f select{min-height:34px;padding-top:4px;padding-bottom:4px}
+.tt-emp .tt-feedback{padding:6px 12px;font-size:14px}
+.tt-emp .tt-btn{min-height:40px}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
