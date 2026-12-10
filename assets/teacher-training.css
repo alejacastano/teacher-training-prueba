@@ -855,3 +855,12 @@ html[data-momento="definir"] .tt-guia__globo{background:#fdeedd;border-color:#f6
 html[data-momento="idear"] .tt-guia__globo{background:#fdf6d4;border-color:#f0e19a;border-left-color:var(--dt-idear)}html[data-momento="idear"] .tt-guia__quien{color:#7a5f00}
 html[data-momento="prototipar"] .tt-guia__globo{background:#e6f1e0;border-color:#c5ddb9;border-left-color:var(--dt-prototipar)}html[data-momento="prototipar"] .tt-guia__quien{color:#3d6b2c}
 html[data-momento="evaluar"] .tt-guia__globo{background:#e4f4fc;border-color:#bfe3f5;border-left-color:var(--dt-evaluar)}html[data-momento="evaluar"] .tt-guia__quien{color:#1d6188}
+/* Aru en el encabezado, más grande; la nota aparece al pasar el mouse */
+.tt-aruf-cab{display:flex;align-items:center;gap:10px;min-width:0}
+.tt-aruf--cab{position:relative;right:auto;bottom:auto;flex:none;width:76px;height:84px;margin:-10px 0 -12px}
+.tt-aruf--cab .tt-pet{width:76px;height:84px}
+.tt-aruf--cab .tt-aruf__aviso{right:2px;top:6px}
+.tt-aruf--cab .tt-aruf__globo{left:84px;right:auto;top:8px;bottom:auto;transform-origin:left top;max-width:min(520px,70vw);z-index:30}
+.tt-aruf--cab:hover .tt-pet,.tt-aruf--cab:focus .tt-pet{transform:scale(1.06) rotate(-4deg);transition:transform .25s}
+.tt-aruf--suelto{display:inline-block;align-self:flex-start}
+.clara--mascota-cabeza .tt-head{min-height:66px}

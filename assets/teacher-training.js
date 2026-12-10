@@ -1188,6 +1188,24 @@
     var quien = ico('sticky_note_2') + 'Nota de ' + esc(m.nombre);
     root.classList.add('clara--' + v);
     var estado = { tarjetas: 'piensa', quiz: 'piensa', caso: 'piensa', quizintro: 'piensa', fase: 'piensa', medio: 'senala', infografia: 'senala', mapa: 'senala', ejemplo: 'senala', reto: 'senala', menu: 'senala', introduccion: 'saluda', portada: 'saluda', videointro: 'saluda', fin: 'celebra' }[d.plantilla] || '';
+    if (v === 'mascota-cabeza') {
+      var mm2 = document.documentElement.dataset.momento, momEl2 = el.querySelector('.tt-guia__mom');
+      var hc = document.createElement('div'); hc.className = 'tt-aruf tt-aruf--cab'; hc.setAttribute('tabindex', '0'); hc.setAttribute('role', 'note'); hc.setAttribute('aria-label', 'Nota de ' + m.nombre + ': ' + String(dice).replace(/[*`]/g, ''));
+      hc.innerHTML = '<div class="tt-pet" data-estado="' + estado + '">' + m.svg + '</div><span class="tt-aruf__aviso" aria-hidden="true"></span>' +
+        '<div class="tt-aruf__globo tt-guia__globo" aria-hidden="true"><span class="tt-guia__quien">' + quien + '</span><p class="tt-guia__dice">' + rt(dice) + '</p></div>';
+      var enCab = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('tt-head');
+      if (enCab) {
+        var w = document.createElement('div'); w.className = 'tt-aruf-cab'; w.appendChild(hc);
+        if (MOMENTOS[mm2] && momEl2) { var ch = document.createElement('span'); ch.className = 'tt-momento tt-momento--' + mm2; ch.innerHTML = momEl2.innerHTML; w.appendChild(ch); }
+        el.parentNode.replaceChild(w, el);
+      } else { hc.classList.add('tt-aruf--suelto'); el.parentNode.replaceChild(hc, el); }
+      function abre(ms) { hc.classList.add('abierto'); setTimeout(function () { hc.classList.remove('abierto'); }, ms); }
+      hc.addEventListener('mouseenter', function () { hc.classList.add('visto'); });
+      hc.addEventListener('focus', function () { hc.classList.add('visto'); });
+      if (d.plantilla === 'introduccion') setTimeout(function () { abre(5000); }, 600);
+      finPet(hc, function () { hc.querySelector('.tt-guia__dice').textContent = '¡Listo! Tu avance quedó guardado.'; abre(3500); });
+      return;
+    }
     if (v === 'mascota-hover') {
       var mm = document.documentElement.dataset.momento, momEl = el.querySelector('.tt-guia__mom');
       if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('tt-head') && MOMENTOS[mm] && momEl) {
