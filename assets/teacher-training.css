@@ -663,3 +663,27 @@ html[data-tema="pulso"],html[data-tema="pulso"] body{background:var(--m-t,#f5f7f
 .tt-guia--suelta.tt-guia--en-capacidades{bottom:6px}
 /* Portadas: la nota no sale de la foto en pantallas angostas */
 .tt-guia--en-introduccion .tt-guia__globo,.tt-guia--en-portada .tt-guia__globo{max-width:min(340px,calc(45vw - 140px))}
+/* Nota de Aru con el color del momento */
+html[data-momento="entender"] .tt-guia__globo{background:var(--entender-tint);border-color:#c9d6ef;border-left-color:var(--entender)}
+html[data-momento="entender"] .tt-guia__quien{color:var(--entender-ink)}
+html[data-momento="fijar"] .tt-guia__globo{background:var(--fijar-tint);border-color:#b9e2f3;border-left-color:var(--fijar)}
+html[data-momento="fijar"] .tt-guia__quien{color:var(--fijar-ink)}
+html[data-momento="practicar"] .tt-guia__globo{background:var(--practicar-tint);border-color:#f8cbbd;border-left-color:var(--practicar)}
+html[data-momento="practicar"] .tt-guia__quien{color:var(--practicar-ink)}
+html[data-momento="mediar"] .tt-guia__globo{background:var(--mediar-tint);border-color:#cfd5e2;border-left-color:var(--marino)}
+html[data-momento="mediar"] .tt-guia__quien{color:var(--marino)}
+html[data-momento="kay"] .tt-guia__globo{background:#e3f2fb;border-color:#bfe1f5;border-left-color:var(--dt-evaluar)}
+html[data-momento="kay"] .tt-guia__quien{color:var(--fijar-ink)}
+
+/* Aru flotante: aparece su nota al pasar el mouse (variante mascota-hover) */
+.tt-aruf{position:absolute;right:18px;bottom:14px;z-index:20;width:74px;height:82px;outline:none;cursor:help}
+.tt-aruf .tt-pet{width:74px;height:82px;animation:tt-aruf-flota 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(15,30,61,.22))}
+@keyframes tt-aruf-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tt-aruf__aviso{position:absolute;right:6px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--practicar);border:2px solid #fff;animation:tt-aruf-late 1.6s ease-in-out infinite}
+.tt-aruf.visto .tt-aruf__aviso{display:none}
+@keyframes tt-aruf-late{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.tt-aruf__globo{position:absolute;right:62px;bottom:46px;width:max-content;max-width:min(380px,60vw);box-shadow:var(--shadow-lift);opacity:0;transform:translateY(8px) scale(.96);transform-origin:right bottom;pointer-events:none;transition:opacity .22s,transform .22s;animation:none!important}
+.tt-aruf:hover .tt-aruf__globo,.tt-aruf:focus .tt-aruf__globo,.tt-aruf.abierto .tt-aruf__globo{opacity:1;transform:none}
+.tt-aruf:hover .tt-pet,.tt-aruf:focus .tt-pet{animation-play-state:paused}
+.tt-aruf:focus-visible .tt-pet{outline:2px solid var(--entender);outline-offset:2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.tt-aruf .tt-pet,.tt-aruf__aviso{animation:none}}

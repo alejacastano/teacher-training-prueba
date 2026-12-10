@@ -872,6 +872,20 @@
     var quien = ico('sticky_note_2') + 'Nota de ' + esc(m.nombre);
     root.classList.add('clara--' + v);
     var estado = { tarjetas: 'piensa', quiz: 'piensa', caso: 'piensa', quizintro: 'piensa', fase: 'piensa', medio: 'senala', infografia: 'senala', mapa: 'senala', ejemplo: 'senala', reto: 'senala', menu: 'senala', introduccion: 'saluda', portada: 'saluda', videointro: 'saluda', fin: 'celebra' }[d.plantilla] || '';
+    if (v === 'mascota-hover') {
+      var mm = document.documentElement.dataset.momento, momEl = el.querySelector('.tt-guia__mom');
+      if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('tt-head') && MOMENTOS[mm] && momEl) {
+        var chip = document.createElement('span'); chip.className = 'tt-momento tt-momento--' + mm; chip.innerHTML = momEl.innerHTML; el.parentNode.replaceChild(chip, el);
+      } else el.remove();
+      var hv = document.createElement('div'); hv.className = 'tt-aruf'; hv.setAttribute('tabindex', '0'); hv.setAttribute('role', 'note'); hv.setAttribute('aria-label', 'Nota de ' + m.nombre + ': ' + String(dice).replace(/[*`]/g, ''));
+      hv.innerHTML = '<div class="tt-aruf__globo tt-guia__globo" aria-hidden="true"><span class="tt-guia__quien">' + quien + '</span><p class="tt-guia__dice">' + rt(dice) + '</p></div>' +
+        '<div class="tt-pet" data-estado="' + estado + '">' + m.svg + '</div><span class="tt-aruf__aviso" aria-hidden="true"></span>';
+      root.appendChild(hv);
+      hv.addEventListener('mouseenter', function () { hv.classList.add('visto'); });
+      hv.addEventListener('focus', function () { hv.classList.add('visto'); });
+      finPet(hv, function () { hv.querySelector('.tt-guia__dice').textContent = '¡Listo! Tu avance quedó guardado.'; hv.classList.add('abierto'); setTimeout(function () { hv.classList.remove('abierto'); }, 3500); });
+      return;
+    }
     if (v === 'mascota-flota') {
       el.remove();
       var f = document.createElement('div'); f.className = 'tt-pet-flota'; f.setAttribute('role', 'note'); f.setAttribute('aria-label', 'Nota de ' + m.nombre);

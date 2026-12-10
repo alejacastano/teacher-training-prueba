@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infografía · Capítulo 4, Ciclos · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Infografía · Capítulo 4, Ciclos · Python Nivel 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-aru-flota",
+ "cursoNombre": "Python Nivel 1",
+ "linea": "script",
+ "capitulo": 4,
+ "capituloNombre": "Ciclos",
+ "plantilla": "infografia",
+ "nombre": "Infografía",
+ "momento": "entender",
+ "pasos": [
+  {
+   "titulo": "La idea",
+   "encabezado": "Sofía necesita 20 etiquetas",
+   "texto": "Sin ciclo, escribe 20 veces la misma orden. Con un ciclo, la escribe una vez y Python la repite por ella.",
+   "visual": {
+    "destacado": "Una orden escrita una vez, repetida 20 veces.",
+    "icono": "repeat"
+   },
+   "icono": "repeat",
+   "nota": "Imagina 20 etiquetas: con un ciclo escribes la orden una sola vez."
+  },
+  {
+   "titulo": "El código",
+   "encabezado": "Así se ve un ciclo for",
+   "texto": "Todo lo que va con sangría debajo del `for` se repite en cada vuelta.",
+   "nota": "Así recorre `for` las notas en la sesión 13.",
+   "visual": {
+    "codigo": "for i in range(5):\n    print(\"Etiqueta\", i)\nprint(\"Listo\")",
+    "marcar": [
+     2
+    ]
+   },
+   "icono": "code"
+  },
+  {
+   "titulo": "while",
+   "icono": "loop",
+   "encabezado": "Repetir mientras…",
+   "texto": "Cuando no sabes cuántas vueltas habrá.",
+   "visual": {
+    "codigo": "while numero >= 0:\n    total = total + numero\n    numero = int(input())"
+   },
+   "nota": "Sesión 14: adivinar un número; sesión 15: sumar hasta que llegue un negativo, con `break`."
+  },
+  {
+   "titulo": "El error típico",
+   "encabezado": "Le falta una vuelta",
+   "texto": "El estudiante escribe `range(1, 5)` para 5 productos. El segundo número nunca se incluye: da 1, 2, 3 y 4.",
+   "visual": {
+    "fichas": [
+     "`range(1, 5)` → 4 vueltas",
+     "`range(1, 6)` → 5 vueltas",
+     "`range(5)` → 5 vueltas"
+    ]
+   },
+   "icono": "error",
+   "nota": "En la sesión 13, si `range` cuenta mal, el promedio sale mal."
+  }
+ ],
+ "titulo": "Haz que el computador repita por ti",
+ "resumen": "Sesión 13: promedio con `for`. Sesión 14: adivinar con `while`. Sesión 15: sumar hasta un negativo con `break`.",
+ "clara": "Partes 2 y 3: `for` cuando sabes cuántas vueltas habrá, `while` cuando no.",
+ "recurso": 2,
+ "total": 10
+}
+</script>
+<script src="../../assets/teacher-training.js"></script>
+</body>
+</html>

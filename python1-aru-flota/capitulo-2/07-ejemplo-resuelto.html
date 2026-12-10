@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo resuelto · Capítulo 2, Condicionales · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Ejemplo resuelto · Capítulo 2, Condicionales · Python Nivel 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-aru-flota",
+ "cursoNombre": "Python Nivel 1",
+ "linea": "script",
+ "capitulo": 2,
+ "capituloNombre": "Condicionales",
+ "plantilla": "ejemplo",
+ "nombre": "Ejemplo resuelto",
+ "momento": "practicar",
+ "problema": "Un menú inteligente: primero comida o bebida, luego el plato (sesión 8).",
+ "visual": {
+  "codigo": "opcion = \"comida\"\nplato = \"2\"\nif opcion == \"comida\":\n    if plato == \"1\":\n        print(\"Bandeja paisa\")\n    elif plato == \"2\":\n        print(\"Ajiaco\")\n    else:\n        print(\"Plato no válido\")\nelif opcion == \"bebida\":\n    print(\"Menú de bebidas\")"
+ },
+ "pasos": [
+  {
+   "titulo": "Guarda las elecciones",
+   "texto": "En la guía llegan con `input()`; aquí las fijamos para seguir el camino.",
+   "marcar": [
+    1,
+    2
+   ]
+  },
+  {
+   "titulo": "La primera decisión",
+   "texto": "¿Comida? Sí: Python entra a este bloque.",
+   "marcar": [
+    3
+   ]
+  },
+  {
+   "titulo": "Una decisión dentro de otra",
+   "texto": "El segundo `if` tiene más sangría: solo existe dentro de comida.",
+   "marcar": [
+    4,
+    6
+   ]
+  },
+  {
+   "titulo": "El camino que se cumple",
+   "texto": "`plato` es `\"2\"`: imprime **Ajiaco**.",
+   "marcar": [
+    7
+   ]
+  },
+  {
+   "titulo": "Lo que nunca se revisa",
+   "texto": "Como ya entró en comida, el `elif` de bebida se salta.",
+   "marcar": [
+    10,
+    11
+   ]
+  }
+ ],
+ "clara": "Sigue la sangría con el dedo: cada nivel es una decisión dentro de otra.",
+ "recurso": 6,
+ "total": 10
+}
+</script>
+<script src="../../assets/teacher-training.js"></script>
+</body>
+</html>
