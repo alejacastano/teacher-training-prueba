@@ -724,7 +724,7 @@
       $('#hr').className = 'tt-body tt-hr tt-hr--port';
       $('#hr').innerHTML = '<div class="tt-hr__arte">' + TT_ILUS(d.ilus || 'cohete') + '</div><div class="tt-hr__azul"><p class="tt-hr__eti">' + esc(d.etiqueta || 'Hoja de ruta') + '</p><h2>' + rt(d.titulo) + '</h2><p>' + rt(d.texto) + '</p>' +
         '<ol class="tt-hr__mini">' + d.pasos.map(function (p, k) { return '<li class="dt-' + COL[k % 5] + '"><span>' + (k + 1) + '</span>' + esc(p.titulo) + '</li>'; }).join('') + '</ol>' +
-        '<button type="button" class="tt-hr__go" id="hgo"><span>' + esc(d.boton || 'Iniciar ruta') + '</span>' + ico('arrow_forward') + '</button></div>';
+        '<button type="button" class="tt-hr__go" id="hgo"><span>' + esc(d.boton || 'Iniciar ruta') + '</span><i class="tt-hr__goi">' + ico('arrow_forward') + '</i></button></div>';
       $('#hgo').addEventListener('click', function () { paso(0); });
     }
     function paso(k) {
@@ -744,7 +744,7 @@
     function fin() {
       $('#hr').className = 'tt-body tt-hr tt-hr--port';
       $('#hr').innerHTML = '<div class="tt-hr__arte">' + TT_ILUS(d.ilusFin || 'trofeo') + '</div><div class="tt-hr__azul"><p class="tt-hr__eti">Ruta completa</p><h2>' + rt(d.finTitulo || '¡Recorriste la ruta!') + '</h2><p>' + rt(d.finTexto || '') + '</p>' + pausa() +
-        '<button type="button" class="tt-hr__go" id="hre"><span>Ver la ruta de nuevo</span>' + ico('replay') + '</button></div>';
+        '<button type="button" class="tt-hr__go" id="hre"><span>Ver la ruta de nuevo</span><i class="tt-hr__goi">' + ico('replay') + '</i></button></div>';
       $('#hre').addEventListener('click', function () { paso(0); });
       terminar(d.cierraMomento);
     }

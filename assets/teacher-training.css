@@ -824,6 +824,8 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-ig__n{background:var(--c,var(--entender))!important;color:var(--marino)!important}
 .tt-opt:nth-child(4n+1)>b{background:var(--dt-empatizar);color:var(--marino)}.tt-opt:nth-child(4n+2)>b{background:var(--dt-definir);color:var(--marino)}.tt-opt:nth-child(4n+3)>b{background:var(--dt-idear);color:var(--marino)}.tt-opt:nth-child(4n)>b{background:var(--dt-prototipar);color:var(--marino)}
 .tt-flash:nth-child(5n+1) .tt-flash__front{border-top:6px solid var(--dt-empatizar)}.tt-flash:nth-child(5n+2) .tt-flash__front{border-top:6px solid var(--dt-definir)}.tt-flash:nth-child(5n+3) .tt-flash__front{border-top:6px solid var(--dt-idear)}.tt-flash:nth-child(5n+4) .tt-flash__front{border-top:6px solid var(--dt-prototipar)}.tt-flash:nth-child(5n) .tt-flash__front{border-top:6px solid var(--dt-evaluar)}
+.tt-hr__go .tt-hr__goi{font-style:normal;display:grid;place-items:center;width:48px;background:var(--dt-idear);color:var(--marino)}
+.tt-hr__go .tt-hr__goi .tt-icon{padding:0;background:none;font-size:22px;width:auto;overflow:visible}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
