@@ -892,6 +892,11 @@ img.tt-ilus{object-fit:contain!important;max-width:100%}
 
 @media (max-width:1000px){.tt-meto{padding:18px 16px}.tt-meto__ruta{gap:5px}.tt-meto__ruta li{padding:8px 3px 10px}.tt-meto__ruta b{font-size:11.5px}.tt-meto__ruta small{font-size:10.5px}}
 
+/* Menú que navega: tarjetas como enlace o botón */
+a.tt-menu2__c,article.tt-menu2__c[role=button]{color:inherit;text-decoration:none;cursor:pointer}
+a.tt-menu2__c:focus-visible,article.tt-menu2__c[role=button]:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.tt-menu2__prueba{position:absolute;left:16px;bottom:6px;margin:0;font:500 11px/14px var(--font-body);color:var(--ink-muted);background:rgba(255,255,255,.9);padding:2px 8px;border-radius:8px}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

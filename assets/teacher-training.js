@@ -346,7 +346,8 @@
     var b = $('.tt-play', root); if (b) b.addEventListener('click', function () { terminar(); });
   };
   P.menu = function (d, root) {
-    var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' };
+    var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' }, qs = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
+    var nav = qs.get('nav') || d.nav || '', prueba = qs.get('prueba') !== null;
     var FN = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
     var tira = '<ol class="tt-menu2__fases" aria-label="Fases del curso">' + FN.map(function (f, k) { var on = f[0] === 'idear' || f[0] === 'prototipar'; return '<li class="' + (on ? 'on' : '') + '" style="--f:var(--dt-' + f[0] + ')"><b>' + (k + 1) + '</b>' + f[1] + '</li>'; }).join('') + '</ol>';
     function bandas() {
@@ -365,14 +366,27 @@
       '<div class="tt-row" style="justify-content:space-between;align-items:center"><h2 class="tt-menu2__h">Elige por dónde empezar</h2>' + tira + '</div>' +
       '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + bandas() + caps.map(function (c, i) {
         var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
-        return '<article class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
+        var pag = i + 2, href = nav ? nav.replace(/\{pagina\}/g, pag).replace(/\{capitulo\}/g, i + 1) : '';
+        return '<' + (href ? 'a href="' + esc(href) + '" target="_top"' : 'article tabindex="0" role="button"') + ' data-cap="' + (i + 1) + '" data-pag="' + pag + '" class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
           '<div class="tt-menu2__top">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="">' : '') +
           '<span class="tt-menu2__num"><small>Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
           '<div class="tt-menu2__body"><h3>' + esc(c.titulo) + '</h3><p class="tt-menu2__ses">' + esc(c.sesiones) + '</p>' +
           (c.pregunta ? '<p class="tt-menu2__q">' + esc(c.pregunta) + '</p>' : '') +
           '<div class="tt-progreso" title="' + pc + ' %"><div style="width:' + pc + '%"></div></div>' +
-          '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>Página ' + (i + 2) + ' ' + ico('arrow_upward', 'font-size:15px') + '</strong></div></div></article>';
-      }).join('') + '</div>';
+          '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>' + (href ? 'Ir al capítulo ' + ico('arrow_forward', 'font-size:15px') : 'Página ' + pag + ' ' + ico('arrow_upward', 'font-size:15px')) + '</strong></div></div></' + (href ? 'a' : 'article') + '>';
+      }).join('') + '</div>' + (prueba ? '<p class="tt-menu2__prueba" id="mprueba">Modo prueba · ' + (nav ? 'enlace a la página de Arukay' : 'sin enlace: solo aviso a Arukay') + '</p>' : '');
+    /* Navegación: 1) enlace a la página de Arukay si hay plantilla de URL (?nav= o "nav" en el contenido);
+       2) siempre, aviso a Arukay por postMessage para que cambie de página si desarrollo lo habilita. */
+    [].forEach.call(root.querySelectorAll('[data-cap]'), function (el) {
+      function ir(ev) {
+        var cap = +el.getAttribute('data-cap'), pag = +el.getAttribute('data-pag');
+        try { parent.postMessage({ tipo: 'tt-ir-capitulo', curso: d.curso, capitulo: cap, pagina: pag }, '*'); } catch (e) {}
+        var m = $('#mprueba'); if (m) m.textContent = 'Modo prueba · tocaste el capítulo ' + cap + (el.tagName === 'A' ? ': abriendo la página ' + pag + ' de Arukay…' : ': aviso enviado; si no cambia, toca el número ' + pag + ' arriba.');
+        if (el.tagName !== 'A' && ev.type === 'keydown') ev.preventDefault();
+      }
+      el.addEventListener('click', ir);
+      el.addEventListener('keydown', function (ev) { if (el.tagName !== 'A' && (ev.key === 'Enter' || ev.key === ' ')) ir(ev); });
+    });
   };
   /* ===== OVAs nuevos (portafolio Arukay, con identidad del curso) ===== */
   function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
