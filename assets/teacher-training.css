@@ -826,6 +826,25 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-flash:nth-child(5n+1) .tt-flash__front{border-top:6px solid var(--dt-empatizar)}.tt-flash:nth-child(5n+2) .tt-flash__front{border-top:6px solid var(--dt-definir)}.tt-flash:nth-child(5n+3) .tt-flash__front{border-top:6px solid var(--dt-idear)}.tt-flash:nth-child(5n+4) .tt-flash__front{border-top:6px solid var(--dt-prototipar)}.tt-flash:nth-child(5n) .tt-flash__front{border-top:6px solid var(--dt-evaluar)}
 .tt-hr__go .tt-hr__goi{font-style:normal;display:grid;place-items:center;width:48px;background:var(--dt-idear);color:var(--marino)}
 .tt-hr__go .tt-hr__goi .tt-icon{padding:0;background:none;font-size:22px;width:auto;overflow:visible}
+.tt-sem{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.tt-sem__izq{gap:8px}
+.tt-sem .tt-title{font-size:21px;line-height:26px}
+.tt-sem__banco{gap:6px;padding:10px;min-height:0}
+.tt-sem__f{padding:5px 10px;font-size:13px;line-height:17px}
+.tt-sem__cat{padding:6px 10px}
+.tt-sem__ch small{display:none}
+@media (min-width:1400px){.tt-sem__ch small{display:inline}}
+.tt-sem__f .tt-code,.tt-sem__f code{font-size:12px;padding:0 4px}
+@media (max-width:1023px){.tt-sem__cat{padding:4px 8px}.tt-sem__puesto{font-size:10.5px;line-height:13px;padding:1px 6px}.tt-sem .tt-feedback{font-size:12.5px;line-height:16px;padding:4px 10px}.tt-sem .tt-title{font-size:18px;line-height:22px}
+.tt-errores{gap:4px 6px}.tt-errores .er,.tt-errores .pr{padding:5px 9px;font-size:12px;line-height:16px}}
+.tt-aco__lista{gap:4px}.tt-aco__b{min-height:40px;padding:6px 12px}
+.tt-aco__c{padding:0 12px 8px 46px;gap:4px}.tt-aco__c .tt-code{font-size:12px;line-height:17px;padding:6px 10px}
+.tt-aco__c p{font-size:13.5px;line-height:18px}.tt-aco__nota{font-size:13px!important}
+.tt-aco__arte.con-vis{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px}
+.tt-aco__arte.con-vis .tt-ilus{width:46%;max-height:42%}
+.tt-aco__vis{width:100%;background:rgba(255,255,255,.94);border-radius:14px;padding:8px;box-shadow:0 8px 20px rgba(15,30,61,.14)}
+.tt-aco__vis .tt-code{margin:0;font-size:13px;line-height:19px}
+.tt-aco__nota{display:block!important}.tt-aco__nota .tt-icon{vertical-align:-3px;margin-right:4px}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */

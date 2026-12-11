@@ -755,14 +755,14 @@
   P.acordeon = function (d, root) {
     var COL = ['e', 'd', 'i', 'p', 'v'], vistos = {};
     root.innerHTML = head(d, d.nombre || 'Acordeón') + '<div class="tt-body tt-aco"><div class="tt-aco__izq"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div><div class="tt-aco__lista">' +
-      d.secciones.map(function (x, k) { return '<div class="tt-aco__it c-' + COL[k % 5] + '"><button type="button" class="tt-aco__b" aria-expanded="false" data-k="' + k + '"><span class="tt-aco__n">' + (k + 1) + '</span><span class="tt-aco__t">' + rt(x.titulo) + '</span>' + ico('expand_more') + '</button><div class="tt-aco__c" hidden><p>' + rt(x.texto) + '</p>' + (x.visual ? visual(x.visual) : '') + (x.nota ? '<p class="tt-aco__nota">' + ico('school', 'font-size:16px') + rt(x.nota) + '</p>' : '') + '</div></div>'; }).join('') +
+      d.secciones.map(function (x, k) { return '<div class="tt-aco__it c-' + COL[k % 5] + '"><button type="button" class="tt-aco__b" aria-expanded="false" data-k="' + k + '"><span class="tt-aco__n">' + (k + 1) + '</span><span class="tt-aco__t">' + rt(x.titulo) + '</span>' + ico('expand_more') + '</button><div class="tt-aco__c" hidden><p>' + rt(x.texto) + '</p>' + (x.nota ? '<p class="tt-aco__nota">' + ico('school', 'font-size:16px') + rt(x.nota) + '</p>' : '') + '</div></div>'; }).join('') +
       '</div></div><div class="tt-aco__arte dt-e" id="aart">' + TT_ILUS(d.secciones[0].ilus || 'idea') + '</div></div>';
     root.querySelectorAll('.tt-aco__b').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = +b.dataset.k, abrir = b.getAttribute('aria-expanded') !== 'true';
         root.querySelectorAll('.tt-aco__b').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); o.nextSibling.hidden = true; o.parentNode.classList.remove('abierto'); });
         if (abrir) { b.setAttribute('aria-expanded', 'true'); b.nextSibling.hidden = false; b.parentNode.classList.add('abierto'); vistos[k] = 1;
-          var a = $('#aart'); a.className = 'tt-aco__arte dt-' + COL[k % 5]; a.innerHTML = TT_ILUS(d.secciones[k].ilus || 'idea'); }
+          var a = $('#aart'), sx = d.secciones[k]; a.className = 'tt-aco__arte dt-' + COL[k % 5] + (sx.visual ? ' con-vis' : ''); a.innerHTML = (sx.visual ? '<div class="tt-aco__vis">' + visual(sx.visual) + '</div>' : '') + TT_ILUS(sx.ilus || 'idea'); }
         if (Object.keys(vistos).length === d.secciones.length) terminar(d.cierraMomento);
       });
     });
