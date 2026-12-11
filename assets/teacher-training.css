@@ -670,6 +670,23 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-activa__q{margin:0;font:700 17px/22px var(--font-display);color:var(--ink)}
 .tt-activa__t{margin:0;font:400 14px/19px var(--font-body);color:var(--ink-muted)}
 @media (max-width:1023px){.tt-activa__q{font-size:15px;line-height:20px}.tt-activa__t{font-size:12.5px;line-height:17px}}
+/* Cierre de cada capítulo */
+.tt-ccap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.tt-ccap__izq{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.tt-ccap__h{margin:0;font:700 25px/31px var(--font-display);color:var(--ink)}
+.tt-ccap__sint{margin:0;font:400 15px/21px var(--font-body);color:var(--ink-muted)}
+.tt-ccap__clave{background:#eef2fb;border:1px solid #d6e0f3;border-left:4px solid var(--entender);border-radius:4px 14px 14px 4px;padding:10px 14px}
+.tt-ccap__clave b{display:flex;align-items:center;gap:6px;font:700 15px/20px var(--font-display);color:var(--entender-ink)}
+.tt-ccap__clave p{margin:4px 0 0;font:500 15px/21px var(--font-body);color:var(--ink)}
+.tt-ccap__lleva{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tt-ccap__lleva li{display:flex;gap:8px;align-items:flex-start;font:500 14px/19px var(--font-body)}
+.tt-ccap__lleva .tt-icon{font-size:19px;color:#3d8b2c;flex:none}
+.tt-ccap__sigue{margin:0;font:400 14.5px/20px var(--font-body);color:var(--ink)}
+.tt-ccap__sigue b{display:inline-flex;align-items:center;gap:4px;color:var(--marino)}
+.tt-ccap__foto{position:relative;border-radius:18px;overflow:hidden;background:var(--marino)}
+.tt-ccap__foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tt-ccap__sello{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#2f6e22;font:700 13.5px/18px var(--font-body)}
+@media (max-width:1023px){.tt-ccap__h{font-size:20px;line-height:26px}.tt-ccap__sint,.tt-ccap__clave p{font-size:13px;line-height:18px}.tt-ccap__lleva li,.tt-ccap__sigue{font-size:12.5px;line-height:17px}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */

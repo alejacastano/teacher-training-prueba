@@ -624,6 +624,19 @@
     if (todos) TT.complete();
   };
 
+  /* Cierre de cada capítulo: síntesis, conclusión clave, lo que te llevas y lo que sigue */
+  P.cierrecap = function (d, root) {
+    root.classList.add('es-cierrecap');
+    root.innerHTML = head(d, d.nombre || 'Cierre del capítulo') +
+      '<div class="tt-body tt-ccap"><div class="tt-ccap__izq">' +
+      '<h2 class="tt-ccap__h">' + rt(d.titulo) + '</h2><p class="tt-ccap__sint">' + rt(d.sintesis) + '</p>' +
+      '<div class="tt-ccap__clave"><b>' + ico('key', 'font-size:18px') + 'Conclusión clave</b><p>' + rt(d.conclusion) + '</p></div>' +
+      '<ul class="tt-ccap__lleva">' + d.llevas.map(function (l) { return '<li>' + ico('check_circle') + '<span>' + rt(l) + '</span></li>'; }).join('') + '</ul>' +
+      '<p class="tt-ccap__sigue"><b>' + ico('arrow_forward', 'font-size:18px') + 'Lo que sigue:</b> ' + rt(d.sigue) + '</p></div>' +
+      '<div class="tt-ccap__foto"><img src="' + esc(img(d.foto)) + '" alt=""><span class="tt-ccap__sello">' + ico('task_alt') + 'Capítulo ' + d.capitulo + ' completado</span></div></div>';
+    TT.complete();
+  };
+
   /* Guía docente · Recorrido guiado: réplica del menú de la guía; cada parte muestra qué trae y cómo usarla */
   P.recorrido = function (d, root) {
     root.innerHTML = head(d, d.nombre) +
