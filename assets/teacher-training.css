@@ -1077,3 +1077,8 @@ html[data-momento="evaluar"] .tt-guia__globo{background:#e4f4fc;border-color:#bf
 .tt-aruf--suelto{display:inline-block;align-self:flex-start}
 .clara--mascota-cabeza .tt-head{min-height:66px}
 .tt-frame{max-width:none;padding-left:clamp(22px,3vw,56px);padding-right:clamp(22px,3vw,56px)}
+/* Aru abajo cuando hay espacio libre */
+.aru-abajo .tt-head{min-height:0!important}
+.aru-abajo .tt-aruf--cab{position:fixed;left:clamp(14px,2vw,40px);bottom:8px;margin:0;z-index:20}
+.aru-abajo .tt-aruf--cab .tt-aruf__globo{top:auto;bottom:10px;left:82px;transform-origin:left bottom}
+.aru-mini .tt-aruf--cab{transform:scale(.55);transform-origin:left bottom;opacity:.85}

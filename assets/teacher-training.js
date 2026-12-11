@@ -873,8 +873,8 @@
   function rutaDe(d) {
     if (d.ruta) return d.ruta;
     if (d.guiaDoc) return [
-      { t: 'Cómo está organizada', i: 'auto_stories', c: 'entender', r: [1], min: 4 },
-      { t: 'Recorrido por una guía real', i: 'travel_explore', c: 'fijar', r: [2], min: 5 },
+      { t: 'Ubícate en la guía', i: 'auto_stories', c: 'entender', r: [1], min: 4 },
+      { t: 'Úsala en situaciones de clase', i: 'travel_explore', c: 'fijar', r: [2], min: 5 },
       { t: 'Tu próxima clase', i: 'event_available', c: 'practicar', r: [3], min: 4 },
       { t: 'Ficha para imprimir', i: 'print', c: 'mediar', r: [4], min: 2 }];
     if (d.kay) return [
@@ -1416,6 +1416,27 @@
       hc.addEventListener('mouseenter', function () { hc.classList.add('visto'); });
       hc.addEventListener('focus', function () { hc.classList.add('visto'); });
       if (d.plantilla === 'introduccion') setTimeout(function () { abre(5000); }, 600);
+      /* Aru baja a la esquina inferior izquierda cuando ahí no tapa nada: el encabezado se vuelve delgado y gana espacio */
+      if (enCab) {
+        var rootEl = hc.closest('.tt-frame') || document.body;
+        var choca = function () {
+          var a = hc.getBoundingClientRect(), hit = false;
+          rootEl.querySelectorAll('.tt-body *').forEach(function (e) {
+            if (hit || e.closest('.tt-aruf') || e.closest('[hidden]')) return;
+            if (e.children.length && !/^(BUTTON|IMG|svg|CODE|PRE|INPUT|SELECT|TEXTAREA|LABEL)$/i.test(e.tagName) && !(e.childNodes[0] && e.childNodes[0].nodeType === 3 && e.childNodes[0].textContent.trim())) return;
+            var r = e.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            if (r.left < a.right - 6 && r.right > a.left + 6 && r.top < a.bottom - 6 && r.bottom > a.top + 6) hit = true;
+          });
+          return hit;
+        };
+        var ubicar = function () {
+          rootEl.classList.add('aru-abajo');
+          if (choca()) rootEl.classList.remove('aru-abajo');
+        };
+        setTimeout(ubicar, 60);
+        root.addEventListener('click', function () { if (rootEl.classList.contains('aru-abajo')) setTimeout(function () { rootEl.classList.remove('aru-mini'); if (choca()) rootEl.classList.add('aru-mini'); }, 60); });
+      }
       finPet(hc, function () { hc.querySelector('.tt-guia__dice').textContent = '¡Listo! Tu avance quedó guardado.'; abre(3500); });
       return;
     }
