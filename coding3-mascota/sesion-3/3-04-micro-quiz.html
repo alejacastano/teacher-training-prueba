@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-quiz · Capítulo 2, Automatizar con decisiones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=d91c9438">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Micro-quiz · Capítulo 2, Automatizar con decisiones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 2,
+ "capituloNombre": "Automatizar con decisiones",
+ "plantilla": "microquiz",
+ "nombre": "Micro-quiz",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "titulo": "¿Qué tanto dominas el módulo 2?",
+ "texto": "Cinco preguntas para identificar qué conceptos ya tienes claros y cuáles conviene fortalecer antes de Practicar.",
+ "mensajes": {
+  "todo": "Dominas los conceptos clave del módulo. Avanza a Practicar.",
+  "casi": "Vas muy bien. Lee la retroalimentación de las preguntas que fallaste y avanza.",
+  "poco": "Vuelve al carrusel para consolidar los conceptos e intenta de nuevo."
+ },
+ "clara": "La pregunta 4 combina dos condiciones: léela despacio.",
+ "preguntas": [
+  {
+   "enunciado": "La pieza avanza a la derecha al presionar la flecha izquierda. ¿Qué está mal?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al presionar la tecla flecha izquierda"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "cambiar x en 10"
+     }
+    ]
+   },
+   "opciones": [
+    "Debería ser «cambiar x en -10»",
+    "Falta un ciclo «por siempre»",
+    "Debería cambiar y",
+    "Falta una variable"
+   ],
+   "correcta": 0,
+   "porque": "Para ir a la izquierda, x debe **disminuir**: «cambiar x en -10»."
+  },
+  {
+   "enunciado": "¿Qué hace este programa con una pieza azul?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "control",
+      "texto": "si ¿tocando el color rojo? entonces"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "decir Defectuosa",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "si no"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "decir Correcta",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "Dice «Correcta»",
+    "Dice «Defectuosa»",
+    "No dice nada",
+    "Dice las dos cosas"
+   ],
+   "correcta": 0,
+   "porque": "No toca rojo, así que se ejecuta el camino **«si no»**."
+  },
+  {
+   "enunciado": "¿Cuál de estos datos conviene guardar como constante en la fábrica?",
+   "opciones": [
+    "La meta de piezas del día",
+    "Las piezas producidas",
+    "Los defectos encontrados",
+    "La posición de la pieza"
+   ],
+   "correcta": 0,
+   "porque": "La meta **no cambia** mientras corre el programa; las demás sí."
+  },
+  {
+   "enunciado": "Con piezas = 12 y defectos = 4, ¿qué dice el programa?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "control",
+      "texto": "si ¿(piezas > 10) y (defectos < 3)? entonces"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "decir Lote aprobado",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "si no"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "decir Revisar lote",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "Revisar lote",
+    "Lote aprobado",
+    "Nada",
+    "Las dos frases"
+   ],
+   "correcta": 0,
+   "porque": "Con «y» deben cumplirse **las dos**; defectos < 3 es falso."
+  },
+  {
+   "enunciado": "Si demanda = 30, ¿cuánto vale velocidad con «dar a velocidad el valor (demanda / 5)»?",
+   "opciones": [
+    "6",
+    "35",
+    "25",
+    "150"
+   ],
+   "correcta": 0,
+   "porque": "30 ÷ 5 = 6."
+  }
+ ],
+ "recurso": 4,
+ "total": 11
+}
+</script>
+<script src="../../assets/teacher-training.js?v=d91c9438"></script>
+</body>
+</html>
