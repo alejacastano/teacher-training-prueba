@@ -851,6 +851,15 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-capx__foto img[src*="estudiante-audifonos-computador"]{object-position:center 40%}
 .tt-capx__foto img[src*="docente-tablero-sonrie"]{object-position:center 18%}
 
+/* Visual "cajas con nombre" (variables) */
+.tt-cajas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tt-caja{position:relative;width:150px;height:110px;background:#fff;border:3px solid var(--marino,#0f1e3d);border-top:none;border-radius:0 0 14px 14px;display:grid;place-items:center;box-shadow:0 6px 0 rgba(15,30,61,.12)}
+.tt-caja::before{content:"";position:absolute;left:-10px;right:-10px;top:-12px;height:14px;border:3px solid var(--marino,#0f1e3d);border-radius:6px;background:#fff}
+.tt-caja__val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:#16213a}
+.tt-caja__nom{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:999px;font:700 14px 'JetBrains Mono',monospace;color:#0f1e3d;white-space:nowrap}
+.tt-caja.c-e .tt-caja__nom{background:#eb473d;color:#fff}.tt-caja.c-d .tt-caja__nom{background:#f4b982}.tt-caja.c-i .tt-caja__nom{background:#f3d85f}.tt-caja.c-p .tt-caja__nom{background:#92b77d}.tt-caja.c-v .tt-caja__nom{background:#94d4f1}
+.tt-car__vis .tt-cajas+pre,.tt-car__vis .tt-cajas+.tt-code{margin-top:26px}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

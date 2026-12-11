@@ -276,6 +276,7 @@
   /* Un "visual" sirve en infografía, ejemplo resuelto y caso de aula, en cualquier línea. */
   function visual(v) {
     if (!v) return '';
+    if (v.cajas) return '<div class="tt-cajas">' + v.cajas.map(function (c, i) { return '<div class="tt-caja c-' + 'edipv'[i % 5] + '"><span class="tt-caja__val">' + rt(c[1]) + '</span><span class="tt-caja__nom">' + esc(c[0]) + '</span></div>'; }).join('') + '</div>' + (v.codigoCajas ? codigo(v.codigoCajas) : '');
     if (v.codigo) return codigo(v.codigo, v.marcar);
     if (v.bloques) return bloques(v.bloques);
     if (v.hoja) return hojaEstatica(v.hoja);
