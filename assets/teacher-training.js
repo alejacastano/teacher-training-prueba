@@ -1011,7 +1011,7 @@
       pausa() + '</div>' +
       '<div class="tt-kaychat"><div class="tt-kaychat__h"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><b>Tutor Kay</b><small>Línea ' + esc(L.nombre) + ' · ' + esc(d.cursoNombre) + '</small></div><span class="tt-kaychat__ej">Ejemplo</span></div>' +
       '<div class="tt-kaychat__b" id="kb" aria-live="polite"></div>' +
-      '<div class="tt-kaychat__f"><button type="button" class="tt-btn tt-btn--primary" id="kc">' + ico('content_copy') + 'Copiar este pedido</button><span class="tt-small" id="kok"></span></div></div></div>';
+      '<div class="tt-kaychat__f"><button type="button" class="tt-btn tt-btn--primary" id="kc">' + ico('content_copy') + 'Copiar esta solicitud</button><span class="tt-small" id="kok"></span></div></div></div>';
     var bs = $$('.tt-kayop', root), vistos = {};
     function pinta(i) {
       var x = p[i]; press(bs, bs[i]); vistos[i] = 1;
@@ -1032,21 +1032,21 @@
   /* Tutor Kay · Arma tu pedido: elige sesión y necesidad, y copia un pedido bien escrito */
   P.pedido = function (d, root) {
     var T = d.tipos;
-    root.innerHTML = head(d, 'Arma tu pedido') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px">' +
+    root.innerHTML = head(d, d.nombre || 'Redacta tu solicitud') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px">' +
       '<div class="tt-col" style="gap:10px"><h2 class="tt-title">' + rt(d.titulo) + '</h2>' +
       '<label class="tt-small" for="ses" style="color:var(--ink);font-weight:600">1. ¿Para qué sesión?</label><select id="ses" class="tt-input" style="padding:9px 12px">' + d.sesiones.map(function (x, i) { return '<option value="' + i + '">Sesión ' + (i + 1) + ' · ' + esc(x) + '</option>'; }).join('') + '</select>' +
       '<span class="tt-small" style="color:var(--ink);font-weight:600">2. ¿Qué necesitas?</span><div class="tt-row" role="group" aria-label="Qué necesitas">' + T.map(function (x, i) { return '<button type="button" class="tt-pill" data-t="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
       '<label class="tt-small" for="det" style="color:var(--ink);font-weight:600" id="detl"></label><textarea id="det" class="tt-input" rows="3" style="font-size:14px;line-height:20px"></textarea></div>' +
-      '<div class="tt-kaychat"><div class="tt-kaychat__h"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><b>Tu pedido para Tutor Kay</b><small>Cópialo y pégalo en Tutor Kay, dentro de Arukay</small></div></div>' +
+      '<div class="tt-kaychat"><div class="tt-kaychat__h"><span class="tt-kay__ico">' + ico('smart_toy') + '</span><div><b>Tu solicitud para Tutor Kay</b><small>Cópialo y pégalo en Tutor Kay, dentro de Arukay</small></div></div>' +
       '<div class="tt-kaychat__b"><div class="tt-kmsg tt-kmsg--yo" style="max-width:100%;white-space:pre-wrap" id="prev" aria-live="polite"></div><p class="tt-small" id="tip"></p></div>' +
-      '<div class="tt-kaychat__f"><button type="button" class="tt-btn tt-btn--primary" id="cp">' + ico('content_copy') + 'Copiar pedido</button><span class="tt-small" id="ok"></span></div></div></div>';
+      '<div class="tt-kaychat__f"><button type="button" class="tt-btn tt-btn--primary" id="cp">' + ico('content_copy') + 'Copiar solicitud</button><span class="tt-small" id="ok"></span></div></div></div>';
     var t = 0, bs = $$('[data-t]', root);
     function texto() { var x = T[t], s = +$('#ses').value; return x.plantilla.replace('{s}', s + 1).replace('{tema}', d.sesiones[s]).replace('{detalle}', $('#det').value.trim() || x.ejemplo); }
     function pinta() { $('#detl').textContent = '3. ' + T[t].pide; $('#det').placeholder = T[t].ejemplo; $('#prev').textContent = texto(); $('#tip').innerHTML = ico('tips_and_updates', 'font-size:16px') + ' ' + rt(T[t].tip); $('#ok').textContent = ''; }
     bs.forEach(function (b) { b.addEventListener('click', function () { t = +b.dataset.t; press(bs, b); pinta(); }); });
     $('#ses').addEventListener('change', pinta); $('#det').addEventListener('input', function () { $('#prev').textContent = texto(); });
     $('#cp').addEventListener('click', function () { var v = texto(), ok = function () { $('#ok').textContent = 'Copiado. Pégalo en Tutor Kay.'; terminar(true); };
-      try { navigator.clipboard.writeText(v).then(ok, function () { $('#ok').textContent = 'Selecciona el texto del pedido y cópialo con Ctrl + C.'; terminar(true); }); } catch (e) { $('#ok').textContent = 'Selecciona el texto del pedido y cópialo con Ctrl + C.'; terminar(true); } });
+      try { navigator.clipboard.writeText(v).then(ok, function () { $('#ok').textContent = 'Selecciona el texto de la solicitud y cópialo con Ctrl + C.'; terminar(true); }); } catch (e) { $('#ok').textContent = 'Selecciona el texto de la solicitud y cópialo con Ctrl + C.'; terminar(true); } });
     pinta();
   };
 
@@ -1150,8 +1150,8 @@
     comunidad: 'Lo que compartas le sirve a otro docente mañana.',
     ficha: 'Llévate esto a clase: te ahorra explicaciones.',
     fase: 'Vive el proceso que después vas a guiar en tu aula.',
-    kay: 'A Tutor Kay sí puedes escribirle: copia un pedido y pruébalo en Arukay.',
-    pedido: 'Un buen pedido dice la sesión, lo que necesitas y el nivel. Este armador lo hace por ti.'
+    kay: 'A Tutor Kay sí puedes escribirle: copia una solicitud y pruébala en Arukay.',
+    pedido: 'Una buena solicitud dice la sesión, lo que necesitas y el nivel. Este armador te ayuda a redactarla.'
   };
   function guia(d, root) {
     var dice = d.clara || DICE[d.plantilla] || '', head = root.querySelector('.tt-head');
