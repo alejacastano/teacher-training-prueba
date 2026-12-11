@@ -939,6 +939,9 @@ html[data-bloques="mblock"] .tt-bloque[data-cat="misbloques"]{background:#ff6680
 .tt-menu2__chip{flex:none;white-space:nowrap}
 @media (max-width:1400px){.tt-menu2__conlt{display:none}.tt-menu2__chip{padding:4px 10px;font-size:12.5px}}
 
+.tt-bloque.dentro2{margin-left:44px}
+a.tt-btn{text-decoration:none}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

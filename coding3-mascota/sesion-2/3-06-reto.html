@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=13801557">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=d91c9438">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
@@ -23,35 +23,40 @@
  "plantilla": "reto",
  "nombre": "Reto del curso",
  "momento": "practicar",
- "sesion": 6,
- "titulo": "Mueve la pieza con las flechas",
- "enunciado": "Como en la sesión 6, ordena los bloques para que la pieza avance cada vez que se presiona la flecha derecha y avise al llegar a la estación.",
- "pista": "Primero va el evento de la tecla. El aviso va **dentro** del bloque si.",
+ "sesion": 2,
+ "titulo": "Haz que Burbujitas nade sin detenerse",
+ "enunciado": "Como en la sesión 2, ordena los bloques para que el pez nade de lado a lado por siempre y dé la vuelta al llegar al borde.",
+ "pista": "El evento va primero. Lo que se repite va **dentro** de «por siempre».",
  "bloques": [
   {
    "cat": "evento",
-   "texto": "al presionar la tecla flecha derecha"
+   "texto": "al hacer clic en la bandera verde"
   },
   {
    "cat": "movimiento",
-   "texto": "cambiar x en 10"
+   "texto": "ir a x: 0 y: 0"
   },
   {
    "cat": "control",
-   "texto": "si ¿tocando Estación? entonces"
+   "texto": "por siempre"
   },
   {
-   "cat": "apariencia",
-   "texto": "decir ¡Pieza entregada! durante 1 segundo",
-   "dentro": true
+   "cat": "movimiento",
+   "texto": "mover 10 pasos",
+   "nivel": 1
+  },
+  {
+   "cat": "movimiento",
+   "texto": "rebotar si toca un borde",
+   "nivel": 1
   }
  ],
- "bien": "**¡Funciona!** La pieza avanza con cada tecla y avisa al llegar a la estación.",
- "mal": "Lee el programa en voz alta, de arriba abajo: ¿qué debe pasar primero?",
- "recurso": 2,
- "total": 3
+ "bien": "**¡Funciona!** Burbujitas nada sin detenerse y rebota en los bordes.",
+ "mal": "Lee el programa en voz alta: ¿qué pasa una vez y qué se repite?",
+ "recurso": 6,
+ "total": 11
 }
 </script>
-<script src="../../assets/teacher-training.js?v=13801557"></script>
+<script src="../../assets/teacher-training.js?v=d91c9438"></script>
 </body>
 </html>

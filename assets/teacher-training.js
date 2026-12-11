@@ -262,7 +262,7 @@
   }
   function bloques(lista) {
     return '<div class="tt-bloques">' + lista.map(function (b) {
-      return '<span class="tt-bloque' + (b.dentro ? ' dentro' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + esc(b.texto) + '</span>';
+      return '<span class="tt-bloque' + (b.dentro || b.nivel ? ' dentro' : '') + (b.nivel === 2 ? ' dentro2' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + esc(b.texto) + '</span>';
     }).join('') + '</div>';
   }
   function hojaEstatica(t) {
@@ -368,7 +368,7 @@
       (d.conceptos ? '<div class="tt-menu2__con" role="group" aria-label="Buscar por concepto"><span class="tt-menu2__conl">' + ico('search', 'font-size:17px') + '<span class="tt-menu2__conlt">Por concepto</span></span><button type="button" class="tt-menu2__chip tt-menu2__todos" aria-pressed="true" data-k="">' + ico('apps', 'font-size:16px') + 'Todos</button>' + d.conceptos.map(function (k) { return '<button type="button" class="tt-menu2__chip" aria-pressed="false" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + bandas() + caps.map(function (c, i) {
         var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
-        var pag = i + 2, href = nav ? nav.replace(/\{pagina\}/g, pag).replace(/\{capitulo\}/g, i + 1) : '';
+        var pag = i + 2, href = c.url ? c.url : nav ? nav.replace(/\{pagina\}/g, pag).replace(/\{capitulo\}/g, i + 1) : '';
         return '<' + (href ? 'a href="' + esc(href) + '" target="_top"' : 'article tabindex="0" role="button"') + ' data-cap="' + (i + 1) + '" data-pag="' + pag + '" class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
           '<div class="tt-menu2__top">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="">' : '') +
           '<span class="tt-menu2__num"><small>Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
@@ -869,6 +869,16 @@
   };
 
   P.quizintro = function (d, root) {
+    if (d.tipo === 'capitulo' || d.tipo === 'diagnostico') {
+      var diag = d.tipo === 'diagnostico';
+      root.innerHTML = head({ cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre }, diag ? 'Antes de empezar' : 'Quiz del capítulo') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">' +
+        '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:38px;line-height:44px">' + esc(d.titulo || (diag ? '¿Qué sabes ya de mBlock?' : 'Comprueba lo que aprendiste')) + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
+        '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'El quiz está justo debajo de este recuadro.</p></div>' +
+        '<div class="tt-card"><div class="tt-card__top" style="background:var(--' + (diag ? 'entender' : 'fijar') + ')"></div><div class="tt-card__body"><ul class="tt-lista">' +
+        [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite'], [diag ? 'explore' : 'fact_check', diag ? 'No tiene nota: te muestra por dónde empezar' : 'De práctica: el quiz que certifica está en el último capítulo'], ['replay', 'Ves por qué cada respuesta es correcta y puedes repetirlo']].map(function (x) { return '<li>' + ico(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') +
+        '</ul></div></div></div>';
+      return;
+    }
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Quiz final') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">' +
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Demuestra que sabes guiar</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
       '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'El quiz está justo debajo de este recuadro.</p></div>' +
@@ -876,6 +886,17 @@
       [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite: piénsalo con calma'], ['percent', 'Apruebas con ' + d.aprobacion + ' %'], ['replay', 'Si te equivocas, ves por qué y puedes repetirlo'], ['workspace_premium', 'Al aprobar, se activa tu certificado']].map(function (x) { return '<li>' + ico(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul></div></div></div>';
   };
   P.fin = function (d, root) {
+    if (d.sesion) {
+      function enlace(url, txt, icono, prim) { return url ? '<a class="tt-btn tt-btn--' + (prim ? 'primary' : 'secondary') + '" href="' + esc(url) + '" target="_top">' + ico(icono) + txt + '</a>' : ''; }
+      var bot = enlace(d.menuUrl, 'Volver al menú', 'grid_view', !d.siguienteUrl) + enlace(d.siguienteUrl, 'Ir a ' + esc(d.siguienteNombre || 'el siguiente capítulo'), 'arrow_forward', true);
+      root.innerHTML = head({ cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre }, 'Fin de sesión') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px">' +
+        '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:38px;line-height:44px">' + esc(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
+        '<div class="tt-row" style="gap:12px;flex-wrap:wrap">' + (bot || '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_upward', 'font-size:18px') + 'Toca <strong>Sesiones</strong>, arriba, y elige el capítulo que sigue.</p>') + '</div></div>' +
+        '<div class="tt-card"><div class="tt-card__top" style="background:var(--curso,var(--marino))"></div><div class="tt-card__body"><p class="tt-eyebrow" style="margin:0 0 8px">Lo que sigue</p><ul class="tt-lista">' +
+        d.siguientes.map(function (x) { return '<li>' + ico(x.icono) + '<span>' + rt(x.texto) + '</span></li>'; }).join('') + '</ul></div></div></div>';
+      if (d.capitulo) TT.complete();
+      return;
+    }
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Fin de sesión') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px">' +
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Terminaste el curso</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
       '<ul class="tt-lista">' + d.siguientes.map(function (s) { return '<li>' + ico(s.icono) + '<span>' + rt(s.texto) + '</span></li>'; }).join('') + '</ul></div>' +
@@ -930,7 +951,7 @@
       '<h1 class="tt-introx__h1">' + esc(d.capituloNombre) + '</h1><p class="tt-capx__res">' + rt(d.promesa) + '</p>' +
       (d.activacion ? '<div class="tt-activa"><span class="tt-activa__et">' + ico('psychology_alt', 'font-size:16px') + 'Activación de saberes previos</span><p class="tt-activa__q">' + rt(d.activacion.pregunta) + '</p><p class="tt-activa__t">' + rt(d.activacion.texto) + '</p></div>' : '') +
       '<div style="display:flex;align-items:center;gap:12px;max-width:460px"><div class="tt-progreso" style="flex:1"><div id="barra" style="width:0%"></div></div><span id="cuenta" style="font:600 14px/20px var(--font-body);color:var(--ink-muted)"></span></div>' +
-      '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('arrow_downward', 'font-size:18px') + 'Baja por la página: los recursos están en este orden.</p>' +
+      '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('arrow_downward', 'font-size:18px') + (d.enSesion ? 'Los recursos están en la pestaña Capítulos, en este orden.' : 'Baja por la página: los recursos están en este orden.</p>') +
       '<div class="tt-nota-slot"></div></div>' +
       '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto)) + '" alt=""></div>' +
       '<div class="tt-capx__panel tt-ruta2"><p class="tt-capx__ptit">' + (d.stem ? 'Los 5 pasos del proyecto' : 'Ruta del capítulo') + '</p><ul>' + filas + '</ul></div></div></div>';
@@ -1113,7 +1134,7 @@
     el.innerHTML = '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1;min-height:0"><div class="tt-col"><p class="tt-eyebrow" style="margin:0">Bloques disponibles</p><div class="tt-bloques" id="pool"></div></div>' +
       '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Tu programa</p><div class="tt-zona"><div class="tt-bloques" id="prog"><p class="tt-small" id="vacio">Toca los bloques en el orden en que deben ejecutarse.</p></div></div></div></div>' +
       '<div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--secondary" id="lim">' + ico('restart_alt') + 'Empezar de nuevo</button><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('play_arrow') + 'Probar programa</button></div>';
-    function blk(x, enProg) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && x.b.dentro ? ' dentro' : ''); b.dataset.cat = x.b.cat; b.textContent = x.b.texto; return b; }
+    function blk(x, enProg) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && (x.b.dentro || x.b.nivel) ? ' dentro' : '') + (enProg && x.b.nivel === 2 ? ' dentro2' : ''); b.dataset.cat = x.b.cat; b.textContent = x.b.texto; return b; }
     function pinta() {
       var po = $('#pool', el), pr = $('#prog', el); po.innerHTML = ''; pr.innerHTML = prog.length ? '' : '<p class="tt-small">Toca los bloques en el orden en que deben ejecutarse.</p>';
       pool.forEach(function (x) { if (prog.indexOf(x) < 0) { var b = blk(x); b.addEventListener('click', function () { prog.push(x); pinta(); }); po.appendChild(b); } });

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-quiz · Capítulo 1, Programar paso a paso · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=d91c9438">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Micro-quiz · Capítulo 1, Programar paso a paso · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 1,
+ "capituloNombre": "Programar paso a paso",
+ "plantilla": "microquiz",
+ "nombre": "Micro-quiz",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "titulo": "¿Qué tanto dominas el módulo 1?",
+ "texto": "Cinco preguntas para identificar qué conceptos ya tienes claros y cuáles conviene fortalecer antes de Practicar.",
+ "preguntas": [
+  {
+   "enunciado": "El pez no se mueve al presionar la bandera verde. ¿Qué le falta a este programa?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "movimiento",
+      "texto": "mover 10 pasos"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "decir ¡Hola! durante 2 segundos"
+     }
+    ]
+   },
+   "opciones": [
+    "Un evento que inicie la secuencia",
+    "Un bloque de sonido",
+    "Más pasos de movimiento",
+    "Una variable"
+   ],
+   "correcta": 0,
+   "porque": "Sin un bloque de **Eventos** arriba, la secuencia nunca empieza."
+  },
+  {
+   "enunciado": "¿Cuántas veces dice «¡Hola!» este programa?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al hacer clic en la bandera verde"
+     },
+     {
+      "cat": "control",
+      "texto": "repetir 3"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "decir ¡Hola! durante 1 segundo",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "1",
+    "3",
+    "Por siempre",
+    "Ninguna"
+   ],
+   "correcta": 1,
+   "porque": "El bloque «decir» está dentro de «repetir 3»: se ejecuta tres veces."
+  },
+  {
+   "enunciado": "El pez solo cambia de color si toca la basura justo al inicio. ¿Por qué?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al hacer clic en la bandera verde"
+     },
+     {
+      "cat": "control",
+      "texto": "si ¿tocando Basura? entonces"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "cambiar efecto color en 25",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "Falta un ciclo «por siempre» alrededor del «si»",
+    "El efecto de color está mal escrito",
+    "Falta una variable",
+    "El evento es incorrecto"
+   ],
+   "correcta": 0,
+   "porque": "Sin ciclo, la condición se revisa **una sola vez**, al presionar la bandera."
+  },
+  {
+   "enunciado": "El contador de residuos sigue sumando desde el número anterior cada vez que se reinicia el juego. ¿Qué falta?",
+   "opciones": [
+    "«dar a residuos el valor 0» al inicio",
+    "Otro «cambiar residuos en 1»",
+    "Un bloque de sonido",
+    "Un «repetir 10»"
+   ],
+   "correcta": 0,
+   "porque": "Hay que **inicializar** la variable cuando empieza el programa."
+  },
+  {
+   "enunciado": "¿En qué etapa del Design Thinking presentan sus prototipos los estudiantes en la sesión 5?",
+   "opciones": [
+    "Testear",
+    "Empatizar",
+    "Definir",
+    "Idear"
+   ],
+   "correcta": 0,
+   "porque": "La sesión 5 cierra el módulo con la etapa **Testear**: presentar, recibir comentarios y mejorar."
+  }
+ ],
+ "mensajes": {
+  "todo": "Dominas los conceptos clave del módulo. Avanza a Practicar.",
+  "casi": "Vas muy bien. Lee la retroalimentación de las preguntas que fallaste y avanza.",
+  "poco": "Vuelve al carrusel para consolidar los conceptos e intenta de nuevo."
+ },
+ "clara": "La pregunta 3 es el error que más verás en la sesión 3.",
+ "recurso": 4,
+ "total": 11
+}
+</script>
+<script src="../../assets/teacher-training.js?v=d91c9438"></script>
+</body>
+</html>
