@@ -3,103 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python 1 · Dos opciones</title>
-<meta name="claude:search" content="Comparador de dos opciones visuales para el curso Teacher Training de Python 1 de Arukay: Pulso, con el color de cada momento a pleno y movimiento, y Guía, con una docente mentora que acompaña cada pantalla. Se elige una pantalla y se ven las dos versiones funcionando, una sobre otra, a 540 px de alto.">
+<title>Esqueleto Teacher Training</title>
+<meta name="claude:search" content="Guía del esqueleto común de los cursos Teacher Training de Arukay AI Campus: estructura del curso, tipos de pantalla y objetos virtuales de aprendizaje, motores de práctica por línea y banners. Cada pantalla se ve funcionando a 540 px de alto y se puede abrir en tamaño real. Funciona como un catálogo de plantillas y un manual de producción.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* VOICE: presentación de diseño al equipo: directa, para decidir.
-   IDEA: una mesa de revisión: dos pruebas de impresión de la misma pantalla, una sobre otra.
-   PICTURE: las dos pantallas vivas, grandes, comparables línea por línea.
-   COLOUR and TYPE: marino Arukay, franja Design Thinking; Space Grotesk + Inter.
-   LAYOUT: barra de pantallas arriba, dos marcos a todo el ancho, notas de cada dirección al lado en escritorio. */
-:root{color-scheme:light;--bg:#f5f7fb;--ink:#16213a;--mut:#556079;--line:#dce3ee;--marino:#0f1e3d;--ent:#3557a8;--pra:#f0532d}
+/* VOICE: colega que sabe del tema; manual de producción claro y sin adornos.
+   IDEA: la página de un capítulo de Arukay: marcos de 540 px apilados, con la franja Design Thinking como sello.
+   PICTURE: la regla de 5 horas dibujada como barra de pestañas, y cada pantalla viva dentro de su marco.
+   COLOUR and TYPE: "Aula conectada": marino, azul, cian, naranja sobre gris azulado; Space Grotesk + Inter.
+   LAYOUT: bandas a todo el ancho, contenido hasta 1240 px, catálogo en cuadrícula filtrable. */
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--sunk:#eef2f8;--line:#dce3ee;--ink:#16213a;--mut:#556079;--marino:#0f1e3d;--ent:#3557a8;--ent-t:#e7edf8;--ent-i:#22407f;--fij:#1aa3db;--fij-t:#e0f3fb;--fij-i:#0a6a93;--pra:#f98a0b;--pra-t:#fff1e0;--pra-i:#9a4a00;--med-t:#e6e9f0;--ok:#2f7a2a;--ok-t:#e3f3e1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-p{margin:0}
-.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;line-height:1.3}
+p{margin:0}.mut{color:var(--mut)}.w{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.lede{font-size:17px;max-width:68ch;margin-top:12px;color:var(--mut)}
 .franja{display:flex;gap:6px}.franja i{width:36px;height:6px;border-radius:9px}
-.franja i:nth-child(1){background:#ee3b3b}.franja i:nth-child(2){background:#f7a35c}.franja i:nth-child(3){background:#f5ce3e}.franja i:nth-child(4){background:#8cc084}.franja i:nth-child(5){background:#7cc8f0}
-:focus-visible{outline:3px solid #1aa3db;outline-offset:2px}
+.franja i:nth-child(1){background:#eb473d}.franja i:nth-child(2){background:#f4b982}.franja i:nth-child(3){background:#f3d85f}.franja i:nth-child(4){background:#92b77d}.franja i:nth-child(5){background:#94d4f1}
+code{font:600 .9em JetBrains Mono,Consolas,monospace;background:var(--sunk);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--fij);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
-.top{background:var(--marino);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px) 28px}
-.top h1{font-size:clamp(32px,4.4vw,48px);margin-top:16px}
-.top p{color:#c9d6ee;max-width:70ch;margin-top:10px;font-size:17px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px}
-.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
-.card h2 span{font:700 13px/1 Inter,sans-serif;background:#fff;color:var(--marino);border-radius:999px;padding:6px 10px}
-.card p{font-size:15px;margin-top:8px}
-.card ul{margin:10px 0 0;padding-left:18px;color:#dbe3f1;font-size:14px;display:flex;flex-direction:column;gap:4px}
-@media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--marino);color:#fff}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;margin-top:18px}
+.hero .lede{color:#c9d6ee}
+.regla{margin-top:36px;background:#fff;border-radius:18px;padding:22px 24px;color:var(--ink)}
+.tabs{display:flex;gap:3px;border-radius:12px;overflow:hidden;margin-top:12px}
+.tab{padding:12px 12px 10px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;font:600 14px/1.25 Inter,sans-serif}
+.tab b{font:700 22px/1 "Space Grotesk",sans-serif}
+.tab small{font-weight:500;opacity:.85}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mut)}
+@media(max-width:700px){.tabs{flex-wrap:wrap}.tab{flex:1 1 30%!important}}
 </style>
-<header class="top"><div class="w">
- <div class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
- <h1>Python 1 · dos opciones visuales para darle más dinamismo</h1>
- <p>Las mismas pantallas y el mismo contenido. Solo cambia la capa visual, así que la que elijan se aplica a los 53 cursos sin rehacer nada. Elige una pantalla y compara las dos versiones, que puedes probar ahí mismo.</p>
- <div class="cards">
-  <div class="card"><h2><span>1</span>Pulso</h2><p>El color del momento inunda el marco. Bordes marino y sombras sólidas, un número gigante del momento al fondo, portadas a pleno marino y entradas con movimiento.</p>
-   <ul><li>Cada momento se reconoce de lejos, incluso al hacer scroll rápido.</li><li>Más energía sin agregar personajes.</li><li>Riesgo bajo: mantiene la identidad aprobada.</li></ul></div>
-  <div class="card"><h2><span>2</span>Guía · la arriesgada</h2><p>Aru, el búho de Arukay, deja una nota concreta en cada pantalla desde una posición fija del encabezado: qué mirar, dónde se traban los estudiantes, qué llevar al aula. Es una nota, no un chat: para preguntar está Tutor Kay.</p>
-   <ul><li>Da voz y continuidad a las 5 horas.</li><li>La nota de Aru es un campo más del contenido (o usa la de su plantilla).</li><li>Un solo búho para los 53 cursos; solo cambia el accesorio de la línea.</li><li>Riesgo: un personaje gusta o no; conviene probarlo con 3 o 4 docentes.</li><li>Se presenta en la Introducción para que nadie espere conversar con él.</li></ul></div>
+<header class="hero band">
+ <div class="w">
+  <div class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Un solo esqueleto para los 53 Teacher Training</h1>
+  <p class="lede">Las mismas pantallas, la misma estética y el mismo código en todos los cursos. Lo único que cambia es el contenido y, en Practicar, el motor de cada línea. Todo lo que ves abajo está funcionando a 540 px de alto, como en el iframe de Arukay.</p>
+  <div class="regla" aria-label="Cómo se reparten las 5 horas">
+   <h3>Las 5 horas, pestaña por pestaña</h3>
+   <div class="tabs">
+    <div class="tab" style="flex:0 0 88px;background:var(--med-t)"><span>Intro y video</span><b>5′</b></div>
+    <div class="tab" style="flex:200 1 0;background:var(--ent);color:#fff"><span>Capítulos de conceptos<br><small>4 × 50 min (o 3 × ≈ 65): Entender · Fijar · Practicar · Mediar</small></span><b>200′</b></div>
+    <div class="tab" style="flex:80 1 0;background:var(--marino);color:#fff"><span>Proyecto STEM<br><small>5 fases DT</small></span><b>80′</b></div>
+    <div class="tab" style="flex:0 0 88px;background:var(--fij);color:var(--marino)"><span>Quiz</span><b>15′</b></div>
+   </div>
+   <div class="leyenda"><span>Fin de sesión: certificado individual de 5 horas</span><span>Cada capítulo es una página de Arukay con ≈ 11 marcos apilados</span><span>Sin tiempos por recurso; sin temporizador</span></div>
+  </div>
  </div>
-</div></header>
+</header>
 
 <style>
-.bar{position:sticky;top:0;z-index:4;background:rgba(245,247,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar .w{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
-.bar button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1 Inter,sans-serif;cursor:pointer}
-.bar button[aria-pressed=true]{background:var(--marino);border-color:var(--marino);color:#fff}
-@media(max-width:900px){.bar{position:static}}
+.nav{position:sticky;top:0;z-index:5;background:rgba(245,247,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font:600 14px/20px Inter,sans-serif;padding:10px 12px;border-radius:9px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:var(--ent-t);color:var(--ent-i)}
+@media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="bar" aria-label="Pantallas"><div class="w" id="pantallas"></div></nav>
+<nav class="nav" aria-label="Secciones"><div class="w scroll">
+ <a href="#formula">Fórmula del curso</a><a href="#pantallas">Pantallas y OVA</a><a href="#lineas">Las 5 líneas</a><a href="#banners">Banners</a><a href="#produccion">Cómo se produce</a><a href="#pendiente">Por decidir el viernes</a>
+</div></nav>
 
 <style>
-main{padding:24px max(5vw,16px) 56px}
-.par{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:1102px;margin:0 auto}
-.marco{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.marco header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.marco header b{font:700 16px/1.3 "Space Grotesk",sans-serif}
-.marco header small{color:var(--mut);font-size:13px}
-.vista{position:relative;overflow:hidden}
-.vista iframe{position:absolute;left:0;top:0;width:1100px;height:540px;border:0;transform-origin:0 0}
-.nota{max-width:1102px;margin:14px auto 0;color:var(--mut);font-size:14px}
-.base{margin-top:28px}
-.base summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.caja{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.caja h3{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.caja ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.punto{width:12px;height:12px;border-radius:50%;flex:none}
+.momentos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.mom{border-radius:14px;padding:16px 18px}
+.mom b{font:700 18px/1.2 "Space Grotesk",sans-serif;display:block;margin-bottom:4px}
+.mom p{font-size:14px;line-height:1.45}
+@media(max-width:800px){.dos{grid-template-columns:minmax(0,1fr)}.momentos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<main><div class="w">
- <div class="par" id="par"></div>
- <p class="nota">Cada marco es el HTML real que va en el iframe de Arukay (1100 × 540). El progreso de prueba se guarda solo en este navegador.</p>
-</div></main>
+<section class="band" id="formula"><div class="w">
+ <h2>Lo fijo y lo que cambia por curso</h2>
+ <p class="lede">La regla para montar cualquiera de los 53: si una decisión está en la columna de la izquierda, no se discute curso por curso.</p>
+ <div class="dos">
+  <div class="caja"><h3><span class="punto" style="background:var(--marino)"></span>Igual en los 53 cursos</h3><ul>
+   <li>Pestañas de Arukay: Introducción, Video Intro, Capítulos, Quiz, Fin de sesión.</li>
+   <li>Introducción con dos marcos: portada del curso y <strong>capacidades</strong> (una por eje: Dominar el tema, Conocer el curso, Guiar sin dar la respuesta).</li>
+   <li>Capítulos: página 1 = menú; luego un capítulo por página; el último siempre es el <strong>Proyecto STEM</strong> con las 5 fases del Design Thinking.</li>
+   <li>Cada capítulo de conceptos: portada + 4 momentos en el mismo orden y con 10 recursos.</li>
+   <li>Estética "Aula conectada", un CSS y un script para todos, iframe de 540 px.</li>
+   <li>Sofía, 11 años, en los casos de aula. Tutor Kay solo en Prototipar.</li>
+  </ul></div>
+  <div class="caja"><h3><span class="punto" style="background:var(--pra)"></span>Cambia en cada curso</h3><ul>
+   <li>Nombre, línea, promesa, foto y las 3 capacidades.</li>
+   <li>Número de capítulos de conceptos: <strong>4</strong> por defecto, <strong>3</strong> si el curso del estudiante tiene pocas sesiones. Siempre suman ≈ 200 min.</li>
+   <li>Las sesiones del curso del estudiante que cubre cada capítulo.</li>
+   <li>El texto de cada recurso: se escribe en un archivo de contenido, no en código.</li>
+   <li>El <strong>motor de Practicar</strong>, según la línea (ver más abajo).</li>
+   <li>El kit del Proyecto STEM y el Tutor Kay de su línea.</li>
+  </ul></div>
+ </div>
+ <div class="momentos">
+  <div class="mom" style="background:var(--ent-t);color:var(--ent-i)"><b>1 · Entender</b><p>Video o podcast, infografía, mapa mental. ≈ 12 min.</p></div>
+  <div class="mom" style="background:var(--fij-t);color:var(--fij-i)"><b>2 · Fijar</b><p>5 tarjetas de memoria y quiz rápido de 3. ≈ 6 min.</p></div>
+  <div class="mom" style="background:var(--pra-t);color:var(--pra-i)"><b>3 · Practicar</b><p>Ejemplo resuelto y reto del curso del estudiante. ≈ 27 min.</p></div>
+  <div class="mom" style="background:var(--med-t);color:var(--marino)"><b>4 · Mediar</b><p>Caso de aula, comunidad y ficha Para tu clase. ≈ 5 min.</p></div>
+ </div>
+</div></section>
+
+<style>
+#pantallas{background:#fff;border-block:1px solid var(--line)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.filtro{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.filtro[aria-pressed=true]{background:var(--marino);border-color:var(--marino);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;margin-top:24px}
+.ova{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.prev{position:relative;aspect-ratio:1100/540;overflow:hidden;background:var(--sunk);width:100%}
+.tapa{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:zoom-in}
+.tapa:hover{background:rgba(15,30,61,.06)}
+.prev iframe{position:absolute;left:0;top:0;width:1100px;height:540px;border:0;transform-origin:0 0;pointer-events:none}
+.ova .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.chip{align-self:flex-start;font:600 12px/16px Inter,sans-serif;padding:4px 10px;border-radius:999px}
+.ova h3{font-size:18px}
+.ova dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;line-height:1.45}
+.ova dt{color:var(--mut);font-weight:600}.ova dd{margin:0}
+.abrir{align-self:flex-start;margin-top:2px;background:none;border:0;color:var(--ent);font-weight:600;font-size:14px;cursor:pointer;padding:10px 0;min-height:44px}
+</style>
+<section class="band" id="pantallas"><div class="w">
+ <h2>Pantallas y objetos virtuales de aprendizaje</h2>
+ <p class="lede">Cada tarjeta es un OVA: una plantilla con su objetivo, la dosis y los campos que llena el equipo de contenido. Todas están vivas: toca una para abrirla en tamaño real y probarla. El contenido de muestra es de Python 1, Capítulo 4.</p>
+ <div class="filtros" role="group" aria-label="Filtrar pantallas" id="filtros"></div>
+ <div class="grid" id="ovas"></div>
+</div></section>
+
+<style>
+.tabla{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.tabla th{background:var(--sunk);font-size:13px;color:var(--mut)}
+.tabla td:first-child{font-weight:700;font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+.tabla tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 14px!important;padding-inline-start:8.5em!important;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--mut);font:600 12px/1.6 Inter,sans-serif}}
+.ver{background:var(--pra-t);color:var(--pra-i);border:0;border-radius:9px;font-weight:600;font-size:14px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+</style>
+<section class="band" id="lineas"><div class="w">
+ <h2>Las 5 líneas comparten todo menos un motor</h2>
+ <p class="lede">Entender, Fijar y Mediar son idénticos en las 53. En Practicar, el ejemplo resuelto y el reto usan el motor de la línea, para que el docente practique en el mismo formato que sus estudiantes.</p>
+ <table class="tabla stack"><thead><tr><th>Línea</th><th>Cursos (de la propuesta)</th><th>Motor de Practicar</th><th>Cómo practica el docente</th><th>Muestra</th></tr></thead><tbody id="lin"></tbody></table>
+ <p class="mut" style="font-size:14px;margin-top:10px">La línea Script tiene hoy el motor de Python; JavaScript y HTML y CSS necesitan un motor hermano (vista previa en vivo), con la misma pantalla.</p>
+</div></section>
+
+<style>
+#banners{background:var(--marino);color:#fff}
+#banners .lede{color:#c9d6ee}
+.bn{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:26px}
+.bn figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.bn img{width:100%;border-radius:12px;display:block}
+.bn figcaption{font-size:14px;color:#c9d6ee}
+.lineasb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.lineasb img{border-radius:8px;width:100%}
+.mombn{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.mombn img{width:100%;max-width:900px;border-radius:10px}
+.spec{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.spec div{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;font-size:14px;color:#dbe3f1}
+.spec b{display:block;color:#fff;font:700 16px/1.3 "Space Grotesk",sans-serif;margin-bottom:4px}
+@media(max-width:800px){.bn,.spec{grid-template-columns:minmax(0,1fr)}.lineasb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="banners"><div class="w">
+ <h2>Banners: una fórmula, 53 cursos</h2>
+ <p class="lede">Marino con foto real a la derecha, franja Design Thinking, nombre del curso y su línea. La línea se distingue por ícono y nombre, nunca por un color nuevo: los colores quedan para los momentos.</p>
+ <div class="bn">
+  <figure><img src="banners/jpg/python1-banner.jpg" alt="Banner del curso Python 1: fondo marino, franja de cinco colores, título, línea Script, 5 horas y certificado, foto de manos en un portátil"><figcaption>Banner del curso · 1200 × 400 (catálogo y cabecera del curso en Arukay)</figcaption></figure>
+  <figure><img src="banners/jpg/figma-miniatura.jpg" alt="Miniatura del curso Figma: foto de un docente con el nombre del curso sobre marino"><figcaption>Miniatura · 800 × 450 (tarjeta del curso)</figcaption></figure>
+ </div>
+ <div class="lineasb" id="minis"></div>
+ <h3 style="margin-top:30px">Separadores de momento · 1200 × 96</h3>
+ <p class="lede" style="margin-top:6px">Cinco imágenes para todos los cursos. Si Arukay permite una imagen entre marcos, reemplazan la línea de texto y no gastan un iframe.</p>
+ <div class="mombn" id="moms"></div>
+ <div class="spec">
+  <div><b>Qué cambia por curso</b>Nombre, línea (ícono + nombre) y foto del banco. Todo lo demás es fijo.</div>
+  <div><b>Cómo se generan</b><code style="background:rgba(255,255,255,.12);color:#fff">exportar_banners.py</code> toma la lista de cursos y saca los PNG a doble resolución.</div>
+  <div><b>Por confirmar</b>Medidas exactas que pide Arukay y fuente oficial de títulos (estos PNG usan Inter Display mientras tanto).</div>
+ </div>
+</div></section>
+
+<style>
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;counter-reset:p}
+.paso{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;position:relative}
+.paso::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--marino);color:#fff;font:700 16px/1 "Space Grotesk",sans-serif;margin-bottom:10px}
+.paso p{font-size:15px;color:var(--mut);margin-top:6px}
+.cod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+.cod pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:400 13.5px/1.6 JetBrains Mono,Consolas,monospace}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cifra{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.cifra b{display:block;font:700 clamp(28px,3vw,36px)/1 "Space Grotesk",sans-serif;color:var(--marino)}
+.cifra span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.cod{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="produccion"><div class="w">
+ <h2>Cómo se produce un curso sin escribir código</h2>
+ <p class="lede">Un curso no se diseña pantalla por pantalla: se llena un archivo de contenido y el generador arma todos sus HTML con las mismas plantillas.</p>
+ <div class="pasos">
+  <div class="paso"><h3>Llenar el contenido</h3><p>Un archivo por curso (<code>contenido/python1.json</code>): textos, preguntas, retos. Se puede pasar a una hoja de cálculo para el equipo.</p></div>
+  <div class="paso"><h3>Generar</h3><p><code>./construir.sh</code> crea los HTML de todas las páginas y capítulos, numerados y enlazados al CSS y script únicos.</p></div>
+  <div class="paso"><h3>Revisar a 540 px</h3><p>Una prueba automática confirma alto exacto, nada fuera del marco y cero errores, a 1280 y 900 px.</p></div>
+  <div class="paso"><h3>Montar en Arukay</h3><p>Se suben los HTML al servidor y se pega cada URL en su marco, con la línea de texto o el separador entre momentos.</p></div>
+ </div>
+ <div class="cod">
+  <pre aria-label="Ejemplo de un recurso en el archivo de contenido">{
+  "archivo": "09-caso-de-aula.html",
+  "plantilla": "caso",
+  "momento": "mediar",
+  "dice": "Puse `range(1, 5)` para mis 5 productos
+           y el total no me da.",
+  "opciones": [
+    { "texto": "Cámbialo por `range(1, 6)`.",
+      "fb": "Le das la respuesta…" },
+    { "texto": "¿Cuántas veces se repite tu ciclo?",
+      "correcta": true, "fb": "Descubre sola…" }
+  ]
+}</pre>
+  <div class="cifras">
+   <div class="cifra"><b>18</b><span>plantillas para 24 tipos de pantalla, en todo el programa</span></div>
+   <div class="cifra"><b>5</b><span>motores de Practicar, uno por línea</span></div>
+   <div class="cifra"><b>57</b><span>marcos por curso de 4 capítulos: 6 fijos, 44 de conceptos y 7 del Proyecto STEM</span></div>
+   <div class="cifra"><b>2</b><span>archivos de código para los 53 cursos: un CSS y un script</span></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#pendiente{background:#fff;border-top:1px solid var(--line)}
+.preg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.preg div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.preg b{display:block;font:700 16px/1.3 "Space Grotesk",sans-serif;margin-bottom:4px}
+.preg p{font-size:15px;color:var(--mut)}
+@media(max-width:800px){.preg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pendiente"><div class="w">
+ <h2>Por decidir el viernes</h2>
+ <div class="preg">
+  <div><b>Lista de los 53 cursos</b><p>Nombre, línea y número de capítulos de cada uno. La propuesta nombra 24; con la lista completa se generan los 53 banners de una vez.</p></div>
+  <div><b>Imágenes entre marcos</b><p>¿Arukay deja poner una imagen nativa entre recursos? Si sí, los separadores de momento reemplazan la línea de texto.</p></div>
+  <div><b>Medidas de banner</b><p>Tamaño exacto del banner y la miniatura del curso en el catálogo de Arukay.</p></div>
+  <div><b>Alto del iframe y alojamiento</b><p>Si el iframe puede crecer con el contenido (ya enviamos <code>tt-alto</code>) y dónde viven los archivos: Firebase o GitHub de la empresa.</p></div>
+  <div><b>Comunidad y ficha descargable</b><p>Dónde guarda Arukay las respuestas de la comunidad. La ficha "Para tu clase" usa Imprimir → PDF del navegador.</p></div>
+  <div><b>Fuente oficial y validación académica</b><p>Fuente de títulos de la propuesta, logo en SVG, y sesiones por capítulo en cada curso.</p></div>
+ </div>
+</div></section>
+
+<style>
+dialog{border:0;padding:0;border-radius:16px;width:min(1100px,96vw);max-width:none;background:var(--bg);box-shadow:0 20px 60px rgba(15,30,61,.35)}
+dialog::backdrop{background:rgba(15,30,61,.6)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;background:var(--marino);color:#fff}
+.dlg-h b{font:600 16px/1.3 "Space Grotesk",sans-serif}
+.dlg-h button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:9px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
+.dlg-b{position:relative;overflow:hidden}
+.dlg-b iframe{border:0;width:1100px;height:540px;transform-origin:0 0;display:block}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg-h"><b id="dlg-t"></b><button type="button" id="cerrar" aria-label="Cerrar">×</button></div><div class="dlg-b" id="dlg-b"></div></dialog>
 
 <script>
 {
-const P = [
- ['Portada del curso','introduccion/01-portada'],['Portada del capítulo','capitulo-4/01-portada'],['Capacidades','introduccion/02-capacidades'],['Menú','capitulos/00-menu'],['Video','capitulo-4/02-video'],
- ['Infografía','capitulo-4/03-infografia'],['Mapa mental','capitulo-4/04-mapa-mental'],['Tarjetas','capitulo-4/05-tarjetas'],['Quiz rápido','capitulo-4/06-quiz-rapido'],
- ['Ejemplo resuelto','capitulo-4/07-ejemplo-resuelto'],['Reto','capitulo-4/08-reto'],['Caso de aula','capitulo-4/09-caso-de-aula'],['Para tu clase','capitulo-4/11-para-tu-clase'],['Tutor Kay','capitulo-5/04-ejemplos'],['Arma tu pedido','capitulo-5/05-arma-tu-pedido'],
- ['STEM · Definir','capitulo-6/03-definir'],['STEM · Kit','capitulo-6/06-kit'],['Fin de sesión','fin/01-cierre']
+const G = {fijas:['Páginas fijas','var(--med-t)','var(--marino)'], entender:['Entender','var(--ent-t)','var(--ent-i)'], fijar:['Fijar','var(--fij-t)','var(--fij-i)'], practicar:['Practicar','var(--pra-t)','var(--pra-i)'], mediar:['Mediar','var(--med-t)','var(--marino)'], stem:['Proyecto STEM','var(--marino)','#fff']};
+const P = 'python1/', C = P + 'capitulo-4/', S = P + 'capitulo-5/';
+const OVAS = [
+ ['fijas','Portada del curso','introduccion',P+'introduccion/01-portada.html','Que el docente sepa qué curso es, para qué le sirve y cuánto le toma.','Pestaña Introducción','Promesa, foto'],
+ ['fijas','Capacidades del curso','capacidades',P+'introduccion/02-capacidades.html','Anticipar lo que será capaz de hacer: una capacidad por cada eje del curso.','3 capacidades','Resumen, ¿Qué aprenderás?, 3 capacidades, foto'],
+ ['fijas','Video de bienvenida','videointro',P+'video-intro/01-video.html','Recorrer en un minuto lo que encontrará.','1 video de 1 min','Video, 4 puntos'],
+ ['fijas','Menú de capítulos','menu',P+'capitulos/00-menu.html','Elegir por dónde empezar y ver su avance en cada capítulo.','3 a 4 capítulos + STEM','Título, sesiones y minutos de cada capítulo'],
+ ['fijas','Introducción al quiz','quizintro',P+'quiz/01-intro.html','Bajar la ansiedad: qué mide, sin tiempo, con qué nota aprueba.','Encima del quiz nativo','N.º de preguntas, % de aprobación'],
+ ['fijas','Fin de sesión','fin',P+'fin/01-cierre.html','Cerrar con el certificado y los siguientes pasos.','1 marco','Texto, 3 siguientes pasos'],
+ ['fijas','Portada del capítulo','portada',C+'01-portada.html','Saber qué logrará en el capítulo y continuar donde iba.','1 por capítulo','Promesa, sesiones, foto'],
+ ['entender','Video o podcast','medio',C+'02-video.html','Presentar el concepto con imagen y palabra juntas.','Máx. 5 min','Video o audio, duración, 3 puntos, subtítulos o transcripción'],
+ ['entender','Infografía por pasos','infografia',C+'03-infografia.html','Ver la idea, cómo se escribe y el error típico.','2 a 4 pasos','Por paso: título, texto y un visual (código, bloques, hoja, imagen)'],
+ ['entender','Mapa mental','mapa',C+'04-mapa-mental.html','Conectar las piezas del concepto entre sí.','4 a 6 ramas','Centro; por rama: título, texto, visual opcional'],
+ ['fijar','Tarjetas de memoria','tarjetas',C+'05-tarjetas.html','Recordar activamente, sin nota y las veces que quiera.','5 tarjetas','Frente y reverso'],
+ ['fijar','Quiz rápido','quiz',C+'06-quiz-rapido.html','Comprobar la comprensión prediciendo resultados, sin tiempo.','3 preguntas','Enunciado, visual, 4 opciones, porqué'],
+ ['practicar','Ejemplo resuelto','ejemplo',C+'07-ejemplo-resuelto.html','Estudiar una solución paso a paso antes del reto.','3 a 5 pasos','Problema, visual, título y texto de cada paso'],
+ ['practicar','Reto del curso del estudiante','reto',C+'08-reto.html','Resolver el mismo reto que sus estudiantes, con la guía docente a mano.','1 reto','Sesión, enunciado, pista, motor de la línea, respuesta esperada'],
+ ['mediar','Caso de aula','caso',C+'09-caso-de-aula.html','Elegir la pregunta que guía sin dar la respuesta.','3 opciones, 1 correcta','Lo que dice Sofía, visual, opciones con retroalimentación'],
+ ['mediar','Comunidad','comunidad',C+'10-comunidad.html','Compartir cómo lo explicaría en su aula.','1 pregunta','Pregunta, ejemplo de ayuda'],
+ ['mediar','Para tu clase','ficha',C+'11-para-tu-clase.html','Llevarse a clase los errores típicos y la pregunta para cada uno.','3 errores','Error → pregunta, texto (se descarga en PDF)'],
+ ['stem','Portada del Proyecto STEM','portada',S+'01-portada.html','Presentar el proyecto real que unirá todos los capítulos.','1 marco','Promesa, foto'],
+ ['stem','Empatizar','fase',S+'02-empatizar.html','Ponerse en el lugar del estudiante que se bloquea.','1 marco','Título, texto, 3 acciones, foto'],
+ ['stem','Definir','fase',S+'03-definir.html','Escribir el reto de su aula en una frase (se guarda).','1 frase','Título, texto, ejemplo'],
+ ['stem','Idear · Reto integrador','fase',S+'04-idear.html','Unir los conceptos de todos los capítulos en una situación nueva.','1 reto','Reto, un concepto por capítulo'],
+ ['stem','Prototipar · Tutor Kay','fase',S+'05-prototipar.html','Preparar la clase con el Tutor Kay de su línea.','3 pedidos','Pedidos de ejemplo'],
+ ['stem','Prototipar · Kit','fase',S+'06-kit.html','Saber qué materiales conseguir y cuánto cuestan.','Lista de compras','Ítems, precios, total, nota'],
+ ['stem','Evaluar','fase',S+'07-evaluar.html','Volver a su frase y ajustarla.','1 reflexión','Título, texto']
 ];
-const D = [['pulso','Opción 1 · Pulso','Color y movimiento'],['mascota','Opción 2 · Guía con Aru','Con notas de Aru, el búho de Arukay']];
+const LIN = [
+ ['Iconográfico','Pre Lector, Scratch Jr G1–G2','Flechas en cuadrícula','Arma la secuencia de pasos para que el personaje llegue a la meta, como con tarjetas en el piso.','prelector/capitulo-1/08-reto.html'],
+ ['Bloques + Robótica','Arukay Coding 2 a 5, Scratch, Minecraft, Microbit y más','Ordenar bloques','Toca los bloques en el orden correcto y prueba el programa.','scratch/capitulo-2/08-reto.html'],
+ ['Script','Python 1, Python 2, HTML y CSS, Javascript','Código ejecutable','Escribe y ejecuta código real; los errores se explican en español.','python1/capitulo-4/08-reto.html'],
+ ['Diseño','Figma, Diseño 3D con Tinkercad','Zonas sobre una captura','Toca en la captura de la herramienta dónde se hace la acción.','figma/capitulo-2/08-reto.html'],
+ ['Ofimática','Finanzas Personales, Emprendimiento y Mkt','Hoja de cálculo','Escribe la fórmula en la celda marcada y calcula.','finanzas/capitulo-3/08-reto.html']
+];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nav = document.getElementById('pantallas'), par = document.getElementById('par');
-let sel = 0;
-try { const h = location.hash.slice(1); const i = P.findIndex(p => p[1].replace(/\W/g,'-') === h); if (i >= 0) sel = i; } catch (e) {}
-const ro = new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector('iframe'); if (!f) return; const k = Math.min(1, e.contentRect.width / 1100); f.style.transform = `scale(${k})`; e.target.style.height = Math.round(540 * k) + 'px'; }));
-const vista = (el, src, t) => { el.innerHTML = `<iframe src="${esc(src)}" title="${esc(t)}"></iframe>`; ro.observe(el); el.style.height = Math.round(540 * Math.min(1, el.clientWidth / 1100)) + 'px'; };
+const grid = document.getElementById('ovas'), fil = document.getElementById('filtros');
+let filtro = 'todas';
 const pintar = () => {
-  nav.innerHTML = P.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sel}">${esc(p[0])}</button>`).join('');
-  par.innerHTML = D.map(d => `<section class="marco"><header><b>${esc(d[1])}</b><small>${esc(d[2])} · ${esc(P[sel][0])}</small></header><div class="vista" data-d="${d[0]}"></div></section>`).join('');
-  par.querySelectorAll('.vista').forEach(v => vista(v, `python1${v.dataset.d ? '-' + v.dataset.d : ''}/${P[sel][1]}.html`, P[sel][0]));
+  grid.innerHTML = OVAS.filter(o => filtro === 'todas' || o[0] === filtro).map(o => `<article class="ova">
+   <div class="prev"><iframe src="${esc(o[3])}" tabindex="-1" aria-hidden="true" title="${esc(o[1])}"></iframe><button class="tapa" type="button" data-src="${esc(o[3])}" data-t="${esc(o[1])}" aria-label="Abrir ${esc(o[1])} en tamaño real"></button></div>
+   <div class="tx"><span class="chip" style="background:${G[o[0]][1]};color:${G[o[0]][2]}">${G[o[0]][0]}</span><h3>${esc(o[1])}</h3>
+   <dl><dt>Objetivo</dt><dd>${esc(o[4])}</dd><dt>Dosis</dt><dd>${esc(o[5])}</dd><dt>Campos</dt><dd>${esc(o[6])}</dd><dt>Plantilla</dt><dd><code>${esc(o[2])}</code></dd></dl>
+   <button class="abrir" type="button" data-src="${esc(o[3])}" data-t="${esc(o[1])}">Abrir y probar →</button></div></article>`).join('');
+  escalar();
 };
-nav.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = +b.dataset.i; location.hash = P[sel][1].replace(/\W/g,'-'); pintar(); });
+fil.innerHTML = [['todas','Todas']].concat(Object.keys(G).map(k => [k, G[k][0]])).map(f => `<button class="filtro" type="button" data-f="${f[0]}" aria-pressed="${f[0]==='todas'}">${f[1]}</button>`).join('');
+fil.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filtro = b.dataset.f; fil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); pintar(); });
+const ro = new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector('iframe'); if (f) f.style.transform = `scale(${e.contentRect.width / 1100})`; }));
+const escalar = () => grid.querySelectorAll('.prev').forEach(p => ro.observe(p));
+document.getElementById('lin').innerHTML = LIN.map(l => `<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td><button class="ver" type="button" data-src="${esc(l[4])}" data-t="Reto · ${esc(l[0])}">Probar reto</button></td></tr>`).join('');
+document.getElementById('minis').innerHTML = ['prelector','scratch','python1','figma','finanzas'].map(c => `<img src="banners/jpg/${c}-miniatura.jpg" alt="Miniatura del curso ${c}">`).join('');
+document.getElementById('moms').innerHTML = ['1-entender','2-fijar','3-practicar','4-mediar','5-stem'].map(m => `<img src="banners/png/momento-${m}.png" alt="Separador del momento ${m.slice(2)}">`).join('');
+const dlg = document.getElementById('dlg'), db = document.getElementById('dlg-b');
+const ajustar = () => { const f = db.querySelector('iframe'); if (!f) return; const k = Math.min(1, db.clientWidth / 1100); f.style.transform = `scale(${k})`; db.style.height = Math.round(540 * k) + 'px'; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-src]'); if (!b) return;
+  document.getElementById('dlg-t').textContent = b.dataset.t;
+  db.innerHTML = `<iframe src="${esc(b.dataset.src)}" title="${esc(b.dataset.t)}"></iframe>`;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  requestAnimationFrame(ajustar);
+});
+const cerrar = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); db.innerHTML = ''; };
+document.getElementById('cerrar').addEventListener('click', cerrar);
+dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+dlg.addEventListener('close', () => { db.innerHTML = ''; });
+window.addEventListener('resize', ajustar);
 pintar();
 }
 </script>
