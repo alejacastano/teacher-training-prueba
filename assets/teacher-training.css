@@ -845,6 +845,7 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-aco__vis{width:100%;background:rgba(255,255,255,.94);border-radius:14px;padding:8px;box-shadow:0 8px 20px rgba(15,30,61,.14)}
 .tt-aco__vis .tt-code{margin:0;font-size:13px;line-height:19px}
 .tt-aco__nota{display:block!important}.tt-aco__nota .tt-icon{vertical-align:-3px;margin-right:4px}
+.tt-aco,.tt-hr,.tt-ccap,.tt-car__grid{min-height:0}.tt-aco__arte{min-height:0;overflow:hidden}.tt-aco__arte .tt-ilus,.tt-hr__arte .tt-ilus,.tt-hr__carta .tt-ilus,.tt-ccap__foto--ilus .tt-ilus{max-height:300px}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
@@ -1075,3 +1076,4 @@ html[data-momento="evaluar"] .tt-guia__globo{background:#e4f4fc;border-color:#bf
 .tt-aruf--cab:hover .tt-pet,.tt-aruf--cab:focus .tt-pet{transform:scale(1.06) rotate(-4deg);transition:transform .25s}
 .tt-aruf--suelto{display:inline-block;align-self:flex-start}
 .clara--mascota-cabeza .tt-head{min-height:66px}
+.tt-frame{max-width:none;padding-left:clamp(22px,3vw,56px);padding-right:clamp(22px,3vw,56px)}
