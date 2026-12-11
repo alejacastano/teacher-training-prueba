@@ -875,6 +875,23 @@ img.tt-ilus{object-fit:contain!important;max-width:100%}
 .tt-com__caras img.c-e{outline:3px solid #eb473d}.tt-com__caras img.c-d{outline:3px solid #f4b982}.tt-com__caras img.c-i{outline:3px solid #f3d85f}.tt-com__caras img.c-p{outline:3px solid #92b77d}.tt-com__caras img.c-v{outline:3px solid #94d4f1}
 .tt-com__sub{margin:4px 0 0;font-size:15px;color:#556079}
 
+/* Tu reto: metodología ABP + Design Thinking (distinta de Capacidades) */
+.tt-meto{background:#fff;border-radius:22px;padding:22px 26px;box-shadow:var(--shadow-lift);display:flex;flex-direction:column;gap:8px;min-height:0;justify-content:center}
+.tt-meto__eti{margin:0;font:700 12px var(--font-body);letter-spacing:1.6px;text-transform:uppercase;color:#1b76a6}
+.tt-meto__tit{margin:0;font:700 22px/1.2 var(--font-head,'Space Grotesk'),sans-serif;color:#0f1e3d}.tt-meto__tit span{color:#eb473d}
+.tt-meto__txt{margin:0 0 6px;font-size:14px;line-height:1.45;color:#556079}
+.tt-meto__ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
+.tt-meto__ruta li{position:relative;border-radius:14px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+.tt-meto__ruta li.dt-e{background:#fde3e0}.tt-meto__ruta li.dt-d{background:#fdeedd}.tt-meto__ruta li.dt-i{background:#fcf5d3}.tt-meto__ruta li.dt-p{background:#e5f0de}.tt-meto__ruta li.dt-v{background:#e4f4fb}
+.tt-meto__n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--font-body);color:#0f1e3d;background:#fff}
+.tt-meto__ruta b{font-size:13px;color:#0f1e3d}
+.tt-meto__ruta small{font-size:11.5px;line-height:1.3;color:#3d4760}
+.tt-meto__ruta li.on{outline:3px solid #0f1e3d;transform:translateY(-4px);box-shadow:0 10px 20px rgba(15,30,61,.15)}
+.tt-meto__ruta em{font:700 10.5px var(--font-body);font-style:normal;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#0f1e3d;border-radius:999px;padding:3px 8px;margin-top:4px}
+.tt-meto__ruta li:not(:last-child)::after{content:"";position:absolute;right:-7px;top:22px;width:6px;height:2px;background:#0f1e3d;opacity:.35}
+
+@media (max-width:1000px){.tt-meto{padding:18px 16px}.tt-meto__ruta{gap:5px}.tt-meto__ruta li{padding:8px 3px 10px}.tt-meto__ruta b{font-size:11.5px}.tt-meto__ruta small{font-size:10.5px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

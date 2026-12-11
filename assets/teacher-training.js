@@ -1255,11 +1255,13 @@
         '<div class="tt-capx__izq"><div class="tt-sep" role="presentation"><span>' + (d.actividad === 'frase' ? 'Tu reto del curso' : 'Antes de la evaluación') + '</span></div>' +
         '<h2 class="tt-frase__h">' + rt(d.titulo) + '</h2><p class="tt-capx__res">' + rt(d.texto) + '</p>' +
         '<div class="tt-frase__act">' + act + '</div><div class="tt-nota-slot"></div></div>' +
+        (d.actividad === 'frase' ? '<div class="tt-capx__der tt-meto"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><p class="tt-meto__eti">Metodología del curso</p><p class="tt-meto__tit">Aprendizaje basado en problemas <span>+</span> Design Thinking</p><p class="tt-meto__txt">Tu frase es el problema real que orienta todo el curso. Lo resuelves en cinco fases, las mismas que luego guiarás con tus estudiantes.</p><ol class="tt-meto__ruta">' + RECO.map(function (f, k) {
+          return '<li class="dt-' + ({ empatizar: 'e', definir: 'd', idear: 'i', prototipar: 'p', evaluar: 'v' })[f[0]] + (f[0] === aqui ? ' on' : '') + '"' + (f[0] === aqui ? ' aria-current="step"' : '') + '><span class="tt-meto__n">' + (k + 1) + '</span><b>' + f[1] + '</b><small>' + f[2] + '</small>' + (f[0] === aqui ? '<em>Estás aquí</em>' : '') + '</li>'; }).join('') + '</ol></div></div>' :
         '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || (d.actividad === 'frase' ? 'docente-pensativa.jpg' : 'mesa-cuaderno.jpg'))) + '" alt=""></div>' +
         '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
         '<p class="tt-capx__ptit">Tu recorrido en el curso</p><ol class="tt-reco">' + RECO.map(function (f, k) {
           return '<li class="' + (f[0] === aqui ? 'on' : '') + '"' + (f[0] === aqui ? ' aria-current="step"' : '') + '><span class="tt-reco__n" style="background:var(--dt-' + f[0] + ')">' + (k + 1) + '</span><span><b>' + f[1] + '</b>' + f[2] + '</span>' + (f[0] === aqui ? '<em>Estás aquí</em>' : '') + '</li>';
-        }).join('') + '</ol></div></div></div>';
+        }).join('') + '</ol></div></div></div>');
     } else
     root.innerHTML = head(d, d.nombre || '') + fases +
       '<div class="tt-body" style="display:grid;grid-template-columns:' + (d.foto ? 'minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr)' : 'minmax(0,1fr) minmax(0,1.2fr)') + ';gap:24px">' +
