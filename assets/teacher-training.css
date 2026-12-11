@@ -846,6 +846,10 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-aco__vis .tt-code{margin:0;font-size:13px;line-height:19px}
 .tt-aco__nota{display:block!important}.tt-aco__nota .tt-icon{vertical-align:-3px;margin-right:4px}
 .tt-aco,.tt-hr,.tt-ccap,.tt-car__grid{min-height:0}.tt-aco__arte{min-height:0;overflow:hidden}.tt-aco__arte .tt-ilus,.tt-hr__arte .tt-ilus,.tt-hr__carta .tt-ilus,.tt-ccap__foto--ilus .tt-ilus{max-height:300px}
+/* Fotos en franja: priorizar el rostro de los adultos (suelen estar en el tercio superior) */
+.tt-capx__foto img,.tt-introx__foto img{object-position:center 22%}
+.tt-capx__foto img[src*="estudiante-audifonos-computador"]{object-position:center 40%}
+.tt-capx__foto img[src*="docente-tablero-sonrie"]{object-position:center 18%}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
