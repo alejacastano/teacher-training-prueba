@@ -365,7 +365,7 @@
     root.classList.add('es-menu'); if (d.conceptos) root.classList.add('con-menu');
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Capítulos') +
       '<div class="tt-row" style="justify-content:space-between;align-items:center"><h2 class="tt-menu2__h">Elige por dónde empezar</h2>' + tira + '</div>' +
-      (d.conceptos ? '<div class="tt-menu2__con" role="group" aria-label="Buscar por concepto"><span class="tt-menu2__conl">' + ico('search', 'font-size:17px') + 'Por concepto</span>' + d.conceptos.map(function (k) { return '<button type="button" class="tt-menu2__chip" aria-pressed="false" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
+      (d.conceptos ? '<div class="tt-menu2__con" role="group" aria-label="Buscar por concepto"><span class="tt-menu2__conl">' + ico('search', 'font-size:17px') + '<span class="tt-menu2__conlt">Por concepto</span></span><button type="button" class="tt-menu2__chip tt-menu2__todos" aria-pressed="true" data-k="">' + ico('apps', 'font-size:16px') + 'Todos</button>' + d.conceptos.map(function (k) { return '<button type="button" class="tt-menu2__chip" aria-pressed="false" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + bandas() + caps.map(function (c, i) {
         var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
         var pag = i + 2, href = nav ? nav.replace(/\{pagina\}/g, pag).replace(/\{capitulo\}/g, i + 1) : '';
@@ -380,8 +380,9 @@
     /* Entrada por conceptos: al elegir uno se resaltan los capítulos donde aparece y sus sesiones */
     if (d.conceptos) [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (b) {
       b.addEventListener('click', function () {
-        var k = b.getAttribute('data-k'), on = b.getAttribute('aria-pressed') !== 'true';
-        [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (x) { x.setAttribute('aria-pressed', x === b && on ? 'true' : 'false'); });
+        var k = b.getAttribute('data-k'), on = !!k && b.getAttribute('aria-pressed') !== 'true';
+        /* «Todos» (o tocar otra vez el concepto activo) vuelve al menú completo */
+        [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (x) { x.setAttribute('aria-pressed', (on ? x === b : !x.getAttribute('data-k')) ? 'true' : 'false'); });
         root.classList.toggle('con-on', on);
         [].forEach.call(root.querySelectorAll('[data-cap]'), function (el) {
           var c = caps[+el.getAttribute('data-cap') - 1], t = on && c.conceptos && c.conceptos[k], q = el.querySelector('.tt-menu2__q'), s2 = el.querySelector('.tt-menu2__ses2');
