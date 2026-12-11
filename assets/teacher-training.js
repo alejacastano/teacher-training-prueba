@@ -647,7 +647,7 @@
       '<div class="tt-ccap__clave"><b>' + ico('key', 'font-size:18px') + 'Conclusión clave</b><p>' + rt(d.conclusion) + '</p></div>' +
       '<ul class="tt-ccap__lleva">' + d.llevas.map(function (l) { return '<li>' + ico('check_circle') + '<span>' + rt(l) + '</span></li>'; }).join('') + '</ul>' +
       '<p class="tt-ccap__sigue"><b>' + ico('arrow_forward', 'font-size:18px') + 'Lo que sigue:</b> ' + rt(d.sigue) + '</p></div>' +
-      '<div class="tt-ccap__foto' + (d.ilus ? ' tt-ccap__foto--ilus dt-' + ['e', 'd', 'i', 'p', 'v', 'e', 'd'][(d.capitulo - 1) % 7] : '') + '">' + (d.ilus ? TT_ILUS(d.ilus) : '<img src="' + esc(img(d.foto)) + '" alt="">') + '<span class="tt-ccap__sello">' + ico('task_alt') + 'Capítulo ' + d.capitulo + ' completado</span></div></div>';
+      '<div class="tt-ccap__foto' + ((d.ilus || d.visual) ? ' tt-ccap__foto--ilus dt-' + ['e', 'd', 'i', 'p', 'v', 'e', 'd'][(d.capitulo - 1) % 7] : '') + '">' + (d.visual ? '<div class="tt-ccap__vis">' + (d.visualTitulo ? '<p class="tt-ccap__vist">' + esc(d.visualTitulo) + '</p>' : '') + visual(d.visual) + '</div>' : d.ilus ? TT_ILUS(d.ilus) : '<img src="' + esc(img(d.foto)) + '" alt="">') + '<span class="tt-ccap__sello">' + ico('task_alt') + 'Capítulo ' + d.capitulo + ' completado</span></div></div>';
     TT.complete();
   };
 
@@ -1213,11 +1213,12 @@
   };
 
   /* Mediar · Comunidad (una pregunta por capítulo) */
+  var CARAS = ['docente-tablero-sonrie', 'docente-bienvenida', 'docente-laptop', 'docente-escribe-cuaderno', 'docente-pensativa', 'docente-audifonos-piensa', 'docente-escribe'];
   P.comunidad = function (d, root) {
     var k = 'tt:' + d.curso + ':c' + d.capitulo + ':comunidad';
     root.innerHTML = head(d, 'Comunidad') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">' +
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.pregunta) + '</h2><label class="tt-small" for="tx">Tu respuesta (otros docentes del curso la verán)</label><textarea id="tx" class="tt-input" rows="5" maxlength="500" placeholder="' + esc(d.ayuda || 'Cuéntalo como se lo contarías a un colega.') + '"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="pub">' + ico('send') + 'Compartir</button></div>' + pausa() + '</div>' +
-      '<div class="tt-card tt-col" style="padding:18px;gap:10px;overflow:hidden"><p class="tt-eyebrow" style="margin:0">Lo que dicen otros docentes</p><div id="lst" class="tt-col" style="gap:10px"></div></div></div>';
+      '<div class="tt-card tt-col tt-com" style="padding:18px;gap:10px;overflow:hidden"><div class="tt-com__caras" aria-hidden="true">' + CARAS.slice(d.capitulo % 2, (d.capitulo % 2) + 6).map(function (c, i) { return '<img src="' + esc(img('caras/' + c + '.jpg')) + '" alt="" style="z-index:' + (10 - i) + '" class="c-' + 'edipv'[i % 5] + '">'; }).join('') + '</div><p class="tt-com__sub">Docentes que enseñan este curso comparten aquí cómo lo explican en su aula.</p><p class="tt-eyebrow" style="margin:6px 0 0">Lo que dicen otros docentes</p><div id="lst" class="tt-col" style="gap:10px"></div></div></div>';
     function lista() { var l = []; try { l = JSON.parse(localStorage.getItem(k)) || []; } catch (e) {}
       $('#lst').innerHTML = l.length ? l.slice(-3).reverse().map(function (x) { return '<div class="tt-caso__student" style="padding:12px 14px"><div class="tt-caso__avatar" style="width:36px;height:36px;font-size:14px" aria-hidden="true">Tú</div><p class="tt-small" style="color:var(--ink)">' + esc(x) + '</p></div>'; }).join('') : '<p class="tt-small">' + ico('forum', 'font-size:18px') + ' Todavía no hay respuestas. Sé el primero en compartir.</p>'; return l; }
     $('#pub').addEventListener('click', function () { var t = $('#tx').value.trim(); if (!t) return; var l = lista(); l.push(t); try { localStorage.setItem(k, JSON.stringify(l)); } catch (e) {} $('#tx').value = ''; lista(); terminar(true); });

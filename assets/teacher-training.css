@@ -860,6 +860,21 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-caja.c-e .tt-caja__nom{background:#eb473d;color:#fff}.tt-caja.c-d .tt-caja__nom{background:#f4b982}.tt-caja.c-i .tt-caja__nom{background:#f3d85f}.tt-caja.c-p .tt-caja__nom{background:#92b77d}.tt-caja.c-v .tt-caja__nom{background:#94d4f1}
 .tt-car__vis .tt-cajas+pre,.tt-car__vis .tt-cajas+.tt-code{margin-top:26px}
 
+/* Ilustraciones: nunca recortar */
+img.tt-ilus{object-fit:contain!important;max-width:100%}
+.tt-ccap__foto--ilus img.tt-ilus{height:auto;width:auto;max-width:80%;max-height:80%}
+/* Cierre con el código clave del capítulo */
+.tt-ccap__vis{background:#fff;border-radius:16px;padding:22px 24px 26px;width:82%;box-shadow:0 10px 30px rgba(15,30,61,.15);animation:tt-flota 6s ease-in-out infinite}
+.tt-ccap__vist{font:700 13px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#556079;margin:0 0 12px}
+.tt-ccap__vis .tt-cajas{margin-bottom:22px}.tt-ccap__vis .tt-caja{width:130px;height:92px}
+@media (prefers-reduced-motion:reduce){.tt-ccap__vis{animation:none}}
+
+/* Comunidad: rostros de docentes */
+.tt-com__caras{display:flex;padding-left:14px}
+.tt-com__caras img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-left:-14px;border:4px solid #fff;box-shadow:0 4px 10px rgba(15,30,61,.15);position:relative}
+.tt-com__caras img.c-e{outline:3px solid #eb473d}.tt-com__caras img.c-d{outline:3px solid #f4b982}.tt-com__caras img.c-i{outline:3px solid #f3d85f}.tt-com__caras img.c-p{outline:3px solid #92b77d}.tt-com__caras img.c-v{outline:3px solid #94d4f1}
+.tt-com__sub{margin:4px 0 0;font-size:15px;color:#556079}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
