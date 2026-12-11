@@ -556,9 +556,13 @@
       '<div class="tt-car__panel" aria-live="polite" id="cpan"></div></div></div>';
     function pinta() {
       var x = s[i]; vistos[i] = 1;
-      if (x.pantalla) { $('#cimg').hidden = true; var pv = $('#cpant') || (function () { var e = document.createElement('div'); e.id = 'cpant'; e.className = 'tt-car__pant'; $('.tt-car__foto').insertBefore(e, $('#cp')); return e; })();
+      var pvx = function () { return $('#cpant') || (function () { var e = document.createElement('div'); e.id = 'cpant'; $('.tt-car__foto').insertBefore(e, $('#cp')); return e; })(); };
+      if ($('#cpant')) $('#cpant').hidden = false;
+      if (x.ilus || x.visual) { $('#cimg').hidden = true; var pa = pvx(); pa.className = 'tt-car__arte dt-' + ['e', 'd', 'i', 'p', 'v'][i % 5];
+        pa.innerHTML = (x.ilus ? '<div class="tt-car__ilus">' + TT_ILUS(x.ilus) + '</div>' : '') + (x.visual ? '<div class="tt-car__vis">' + visual(x.visual) + '</div>' : ''); }
+      else if (x.pantalla) { $('#cimg').hidden = true; var pv = pvx(); pv.className = 'tt-car__pant';
         pv.innerHTML = '<div class="tt-car__pcab"><span>' + esc(x.pantalla.sesion) + '</span><b>' + esc(x.pantalla.titulo) + '</b></div><ul>' + x.pantalla.lineas.map(function (l) { return '<li>' + rt(l) + '</li>'; }).join('') + '</ul>' + (x.pantalla.marca ? '<span class="tt-car__marca">' + ico('ads_click', 'font-size:16px') + esc(x.pantalla.marca) + '</span>' : ''); }
-      else { $('#cimg').hidden = false; $('#cimg').src = img(x.foto); $('#cimg').classList.toggle('ajustar', !!x.ajustar); }
+      else { if ($('#cpant')) $('#cpant').hidden = true; $('#cimg').hidden = false; $('#cimg').src = img(x.foto); $('#cimg').classList.toggle('ajustar', !!x.ajustar); }
       root.querySelectorAll('.tt-car__dots button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
       $('#cpan').innerHTML = '<p class="tt-eyebrow" style="margin:0">' + (i + 1) + ' de ' + s.length + '</p><h3 class="tt-reco2__t" style="font-size:20px">' + rt(x.titulo) + '</h3>' +
         '<ul class="tt-car__lista">' + x.puntos.map(function (p) { return '<li>' + rt(p) + '</li>'; }).join('') + '</ul>' +
@@ -711,6 +715,7 @@
     function extra(p) {
       if (p.kit) return '<table class="tt-hr__kit">' + p.kit.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + (p.totalKit ? '<tr class="t"><td>Total</td><td>' + esc(p.totalKit) + '</td></tr>' : '') + '</table>' + (p.notaKit ? '<p class="tt-small" style="margin:0">' + rt(p.notaKit) + '</p>' : '');
       if (p.prompts) return '<div class="tt-hr__prompts">' + p.prompts.map(function (q, k) { return '<div class="tt-hr__prompt"><b>' + esc(q.para) + '</b><span>' + rt(q.pide) + '</span><button type="button" class="tt-hr__cp" data-k="' + k + '" aria-label="Copiar">' + ico('content_copy', 'font-size:16px') + '</button></div>'; }).join('') + '</div>';
+      if (p.codigo) return codigo(p.codigo) + (p.puntos ? '<ul class="tt-hr__pts">' + p.puntos.map(function (t) { return '<li>' + rt(t) + '</li>'; }).join('') + '</ul>' : '');
       if (p.puntos) return '<ul class="tt-hr__pts">' + p.puntos.map(function (t) { return '<li>' + rt(t) + '</li>'; }).join('') + '</ul>';
       return '';
     }
@@ -744,6 +749,66 @@
       terminar(d.cierraMomento);
     }
     portada();
+  };
+
+  /* Entender · Acordeón con ilustración: cada sección tiene su color y su dibujo */
+  P.acordeon = function (d, root) {
+    var COL = ['e', 'd', 'i', 'p', 'v'], vistos = {};
+    root.innerHTML = head(d, d.nombre || 'Acordeón') + '<div class="tt-body tt-aco"><div class="tt-aco__izq"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div><div class="tt-aco__lista">' +
+      d.secciones.map(function (x, k) { return '<div class="tt-aco__it c-' + COL[k % 5] + '"><button type="button" class="tt-aco__b" aria-expanded="false" data-k="' + k + '"><span class="tt-aco__n">' + (k + 1) + '</span><span class="tt-aco__t">' + rt(x.titulo) + '</span>' + ico('expand_more') + '</button><div class="tt-aco__c" hidden><p>' + rt(x.texto) + '</p>' + (x.visual ? visual(x.visual) : '') + (x.nota ? '<p class="tt-aco__nota">' + ico('school', 'font-size:16px') + rt(x.nota) + '</p>' : '') + '</div></div>'; }).join('') +
+      '</div></div><div class="tt-aco__arte dt-e" id="aart">' + TT_ILUS(d.secciones[0].ilus || 'idea') + '</div></div>';
+    root.querySelectorAll('.tt-aco__b').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.dataset.k, abrir = b.getAttribute('aria-expanded') !== 'true';
+        root.querySelectorAll('.tt-aco__b').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); o.nextSibling.hidden = true; o.parentNode.classList.remove('abierto'); });
+        if (abrir) { b.setAttribute('aria-expanded', 'true'); b.nextSibling.hidden = false; b.parentNode.classList.add('abierto'); vistos[k] = 1;
+          var a = $('#aart'); a.className = 'tt-aco__arte dt-' + COL[k % 5]; a.innerHTML = TT_ILUS(d.secciones[k].ilus || 'idea'); }
+        if (Object.keys(vistos).length === d.secciones.length) terminar(d.cierraMomento);
+      });
+    });
+  };
+
+  /* Entender · Vuelta por vuelta: traza un ciclo paso a paso y muestra cómo cambian las variables */
+  P.vueltas = function (d, root) {
+    var t = -1, L = d.codigo.split('\n');
+    root.innerHTML = head(d, d.nombre || 'Vuelta por vuelta') + '<div class="tt-body tt-vue"><div class="tt-vue__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<div class="tt-vue__code">' + L.map(function (l, n) { return '<div class="tt-vue__l" data-n="' + (n + 1) + '"><i>' + (n + 1) + '</i><code>' + esc(l) + '</code></div>'; }).join('') + '</div>' +
+      '<div class="tt-row" style="gap:10px"><button type="button" class="tt-btn tt-btn--ghost" id="vre">' + ico('restart_alt') + 'Empezar de nuevo</button><button type="button" class="tt-btn tt-btn--primary" id="vsi">' + ico('play_arrow') + 'Siguiente paso</button></div></div>' +
+      '<div class="tt-vue__der"><div class="tt-vue__vars" id="vvars"></div><div class="tt-vue__exp" id="vexp" aria-live="polite"></div><div class="tt-vue__track" id="vtr"></div></div></div>';
+    var COL = ['e', 'd', 'i', 'p', 'v'];
+    function pinta() {
+      var p = t >= 0 ? d.pasos[t] : null;
+      root.querySelectorAll('.tt-vue__l').forEach(function (e) { e.classList.toggle('on', !!p && +e.dataset.n === p.linea); });
+      var vars = p ? p.vars : d.inicio || {};
+      $('#vvars').innerHTML = Object.keys(d.variables).map(function (k) { var v = vars[k]; return '<div class="tt-vue__var"><span>' + esc(k) + '</span><b' + (p && p.cambia === k ? ' class="cambia"' : '') + '>' + (v === undefined ? '—' : esc(String(v))) + '</b><small>' + esc(d.variables[k]) + '</small></div>'; }).join('');
+      $('#vexp').innerHTML = p ? '<p class="tt-eyebrow" style="margin:0">Paso ' + (t + 1) + ' de ' + d.pasos.length + (p.vuelta ? ' · vuelta ' + p.vuelta : '') + '</p><p class="tt-vue__txt">' + rt(p.explica) + '</p>' : '<p class="tt-vue__txt">' + rt(d.antes) + '</p>';
+      var vu = d.pasos.slice(0, t + 1).filter(function (x) { return x.vuelta; }).map(function (x) { return x.vuelta; }), maxv = vu.length ? Math.max.apply(null, vu) : 0;
+      $('#vtr').innerHTML = '<span class="tt-small">Vueltas</span>' + new Array(d.vueltas + 1).join('.').split('').map(function (_, k) { return '<span class="tt-vue__v dt-' + COL[k % 5] + (k < maxv ? ' hecha' : '') + '">' + (k + 1) + '</span>'; }).join('');
+      $('#vsi').innerHTML = t < d.pasos.length - 1 ? ico('play_arrow') + 'Siguiente paso' : ico('check') + 'Terminado';
+      $('#vsi').disabled = t >= d.pasos.length - 1;
+      if (t === d.pasos.length - 1) { $('#vexp').insertAdjacentHTML('beforeend', '<p class="tt-vue__fin">' + ico('lightbulb', 'font-size:18px') + rt(d.conclusion) + '</p>'); terminar(d.cierraMomento); }
+    }
+    $('#vsi').addEventListener('click', function () { if (t < d.pasos.length - 1) { t++; pinta(); } });
+    $('#vre').addEventListener('click', function () { t = -1; pinta(); });
+    pinta();
+  };
+
+  /* Entender · Árbol de conceptos (en lugar del mapa circular): raíz arriba, ramas de colores que se abren */
+  P.arbol = function (d, root) {
+    var COL = ['e', 'd', 'i', 'p', 'v'], vistos = {};
+    root.innerHTML = head(d, d.nombre || 'Mapa de conceptos') + '<div class="tt-body tt-arb"><div class="tt-arb__top"><div class="tt-arb__raiz">' + TT_ILUS(d.ilus || 'idea').replace('class="tt-ilus"', 'class="tt-ilus tt-arb__mini"') + '<div><b>' + rt(d.centro) + '</b><span>' + rt(d.intro || '') + '</span></div></div></div>' +
+      '<div class="tt-arb__ramas" style="--n:' + d.ramas.length + '">' + d.ramas.map(function (r, k) { return '<button type="button" class="tt-arb__r c-' + COL[k % 5] + '" data-k="' + k + '" aria-pressed="false"><b>' + rt(r.titulo) + '</b><span>' + rt(r.texto) + '</span></button>'; }).join('') + '</div>' +
+      '<div class="tt-arb__hojas" id="ahojas" aria-live="polite"><span class="tt-small" style="display:inline-flex;gap:6px;align-items:center">' + ico('touch_app', 'font-size:18px') + 'Toca una rama para ver sus piezas.</span></div></div>';
+    root.querySelectorAll('.tt-arb__r').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.dataset.k, r = d.ramas[k]; vistos[k] = 1;
+        root.querySelectorAll('.tt-arb__r').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        b.classList.add('visto');
+        $('#ahojas').className = 'tt-arb__hojas c-' + COL[k % 5];
+        $('#ahojas').innerHTML = '<b class="tt-arb__ht">' + rt(r.titulo) + '</b>' + r.hojas.map(function (h) { return '<span class="tt-arb__h">' + rt(h) + '</span>'; }).join('') + '<span class="tt-small" style="margin-left:auto">' + Object.keys(vistos).length + ' de ' + d.ramas.length + '</span>';
+        if (Object.keys(vistos).length === d.ramas.length) terminar(d.cierraMomento);
+      });
+    });
   };
 
   /* Guía docente · Recorrido guiado: réplica del menú de la guía; cada parte muestra qué trae y cómo usarla */

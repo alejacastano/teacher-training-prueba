@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Infografía · Capítulo 4, Ciclos · Python Nivel 1</title>
+<title>Vuelta por vuelta · Capítulo 4, Ciclos · Python Nivel 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=33854b0c">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=d7bf5f61">
 </head>
 <body>
-<main class="tt-frame tt-root" id="tt" aria-label="Infografía · Capítulo 4, Ciclos · Python Nivel 1"></main>
+<main class="tt-frame tt-root" id="tt" aria-label="Vuelta por vuelta · Capítulo 4, Ciclos · Python Nivel 1"></main>
 <script type="application/json" id="tt-datos">
 {
  "curso": "python1-aru-flota",
@@ -19,66 +19,152 @@
  "linea": "script",
  "capitulo": 4,
  "capituloNombre": "Ciclos",
- "plantilla": "infografia",
- "nombre": "Infografía",
- "momento": "entender",
+ "plantilla": "vueltas",
+ "nombre": "Vuelta por vuelta",
+ "titulo": "Sigue el ciclo vuelta por vuelta",
+ "texto": "Presiona **Siguiente paso** y mira qué línea se ejecuta y cómo cambian las variables, como lo harías en el tablero.",
+ "codigo": "notas = [4.0, 3.5, 4.5, 3.0, 5.0]\nsuma = 0\nfor nota in notas:\n    suma = suma + nota\npromedio = suma / 5",
+ "variables": {
+  "nota": "la nota de esta vuelta",
+  "suma": "el acumulador",
+  "promedio": "el resultado"
+ },
+ "vueltas": 5,
  "pasos": [
   {
-   "titulo": "La idea",
-   "encabezado": "Sofía necesita 20 etiquetas",
-   "texto": "Sin ciclo, escribe 20 veces la misma orden. Con un ciclo, la escribe una vez y Python la repite por ella.",
-   "visual": {
-    "destacado": "Una orden escrita una vez, repetida 20 veces.",
-    "icono": "repeat"
-   },
-   "icono": "repeat",
-   "nota": "Imagina 20 etiquetas: con un ciclo escribes la orden una sola vez."
+   "linea": 1,
+   "vars": {},
+   "explica": "Se crea la lista con las cinco notas de Sofía.",
+   "cambia": null
   },
   {
-   "titulo": "El código",
-   "encabezado": "Así se ve un ciclo for",
-   "texto": "Todo lo que va con sangría debajo del `for` se repite en cada vuelta.",
-   "nota": "Así recorre `for` las notas en la sesión 13.",
-   "visual": {
-    "codigo": "for i in range(5):\n    print(\"Etiqueta\", i)\nprint(\"Listo\")",
-    "marcar": [
-     2
-    ]
+   "linea": 2,
+   "vars": {
+    "suma": 0
    },
-   "icono": "code"
+   "explica": "El acumulador `suma` empieza en 0, **fuera** del ciclo.",
+   "cambia": "suma"
   },
   {
-   "titulo": "while",
-   "icono": "loop",
-   "encabezado": "Repetir mientras…",
-   "texto": "Cuando no sabes cuántas vueltas habrá.",
-   "visual": {
-    "codigo": "while numero >= 0:\n    total = total + numero\n    numero = int(input())"
+   "linea": 3,
+   "vuelta": 1,
+   "vars": {
+    "nota": 4.0,
+    "suma": 0
    },
-   "nota": "Sesión 14: adivinar un número; sesión 15: sumar hasta que llegue un negativo, con `break`."
+   "explica": "Vuelta 1: `nota` toma el valor 4.0.",
+   "cambia": "nota"
   },
   {
-   "titulo": "El error típico",
-   "encabezado": "Le falta una vuelta",
-   "texto": "El estudiante escribe `range(1, 5)` para 5 productos. El segundo número nunca se incluye: da 1, 2, 3 y 4.",
-   "visual": {
-    "fichas": [
-     "`range(1, 5)` → 4 vueltas",
-     "`range(1, 6)` → 5 vueltas",
-     "`range(5)` → 5 vueltas"
-    ]
+   "linea": 4,
+   "vuelta": 1,
+   "vars": {
+    "nota": 4.0,
+    "suma": 4.0
    },
-   "icono": "error",
-   "nota": "En la sesión 13, si `range` cuenta mal, el promedio sale mal."
+   "explica": "La línea con sangría se repite: `suma` pasa a 4.0.",
+   "cambia": "suma"
+  },
+  {
+   "linea": 3,
+   "vuelta": 2,
+   "vars": {
+    "nota": 3.5,
+    "suma": 4.0
+   },
+   "explica": "Vuelta 2: `nota` toma el valor 3.5.",
+   "cambia": "nota"
+  },
+  {
+   "linea": 4,
+   "vuelta": 2,
+   "vars": {
+    "nota": 3.5,
+    "suma": 7.5
+   },
+   "explica": "La línea con sangría se repite: `suma` pasa a 7.5.",
+   "cambia": "suma"
+  },
+  {
+   "linea": 3,
+   "vuelta": 3,
+   "vars": {
+    "nota": 4.5,
+    "suma": 7.5
+   },
+   "explica": "Vuelta 3: `nota` toma el valor 4.5.",
+   "cambia": "nota"
+  },
+  {
+   "linea": 4,
+   "vuelta": 3,
+   "vars": {
+    "nota": 4.5,
+    "suma": 12.0
+   },
+   "explica": "La línea con sangría se repite: `suma` pasa a 12.0.",
+   "cambia": "suma"
+  },
+  {
+   "linea": 3,
+   "vuelta": 4,
+   "vars": {
+    "nota": 3.0,
+    "suma": 12.0
+   },
+   "explica": "Vuelta 4: `nota` toma el valor 3.0.",
+   "cambia": "nota"
+  },
+  {
+   "linea": 4,
+   "vuelta": 4,
+   "vars": {
+    "nota": 3.0,
+    "suma": 15.0
+   },
+   "explica": "La línea con sangría se repite: `suma` pasa a 15.0.",
+   "cambia": "suma"
+  },
+  {
+   "linea": 3,
+   "vuelta": 5,
+   "vars": {
+    "nota": 5.0,
+    "suma": 15.0
+   },
+   "explica": "Vuelta 5: `nota` toma el valor 5.0.",
+   "cambia": "nota"
+  },
+  {
+   "linea": 4,
+   "vuelta": 5,
+   "vars": {
+    "nota": 5.0,
+    "suma": 20.0
+   },
+   "explica": "La línea con sangría se repite: `suma` pasa a 20.0.",
+   "cambia": "suma"
+  },
+  {
+   "linea": 5,
+   "vuelta": 5,
+   "vars": {
+    "nota": 5.0,
+    "suma": 20.0,
+    "promedio": 4.0
+   },
+   "explica": "El ciclo terminó. Sin sangría, esta línea se ejecuta **una sola vez**: 20.0 / 5 = 4.0.",
+   "cambia": "promedio"
   }
  ],
- "titulo": "Haz que el computador repita por ti",
- "resumen": "Sesión 13: promedio con `for`. Sesión 14: adivinar con `while`. Sesión 15: sumar hasta un negativo con `break`.",
- "clara": "Partes 2 y 3: `for` cuando sabes cuántas vueltas habrá, `while` cuando no.",
+ "antes": "Antes de empezar: ¿cuántas veces crees que se ejecuta la línea 4? ¿Y la línea 5?",
+ "conclusion": "La línea 4 se ejecutó 5 veces y la 5 solo una: la sangría decide qué se repite.",
+ "clara": "Haz que tus estudiantes predigan cada paso antes de avanzar.",
+ "momento": "entender",
  "recurso": 2,
  "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=33854b0c"></script>
+<script src="../../assets/teacher-training.js?v=d7bf5f61"></script>
 </body>
 </html>

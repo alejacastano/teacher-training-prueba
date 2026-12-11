@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Infografía · Capítulo 1, Datos y variables · Python Nivel 1</title>
+<title>Carrusel · Capítulo 1, Datos y variables · Python Nivel 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=33854b0c">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=d7bf5f61">
 </head>
 <body>
-<main class="tt-frame tt-root" id="tt" aria-label="Infografía · Capítulo 1, Datos y variables · Python Nivel 1"></main>
+<main class="tt-frame tt-root" id="tt" aria-label="Carrusel · Capítulo 1, Datos y variables · Python Nivel 1"></main>
 <script type="application/json" id="tt-datos">
 {
  "curso": "python1-aru-flota",
@@ -19,28 +19,27 @@
  "linea": "script",
  "capitulo": 1,
  "capituloNombre": "Datos y variables",
- "plantilla": "infografia",
- "nombre": "Infografía",
- "momento": "entender",
+ "plantilla": "carrusel",
+ "nombre": "Carrusel",
  "titulo": "Una variable es una caja con nombre",
- "resumen": "Este capítulo recorre las sesiones 1, 2, 3, 5 y 6: del primer `print()` a calcular un descuento.",
- "pasos": [
+ "texto": "Navega con las flechas: cada lámina muestra una parte de la idea de variable.",
+ "diapositivas": [
   {
-   "titulo": "La idea",
-   "icono": "inventory_2",
-   "encabezado": "Guardar para usar después",
-   "texto": "El programa recuerda el precio para calcular con él.",
-   "visual": {
-    "destacado": "precio ← 25000",
-    "icono": "inventory_2"
-   },
-   "nota": "Compáralo con un casillero del colegio: tiene un nombre y adentro guarda una sola cosa a la vez."
+   "titulo": "Guardar para usar después",
+   "puntos": [
+    "El programa recuerda el precio para calcular con él."
+   ],
+   "dato": "Compáralo con un casillero del colegio: tiene un nombre y adentro guarda una sola cosa a la vez.",
+   "datoTitulo": "Para tu clase",
+   "ilus": "caja"
   },
   {
-   "titulo": "Los tipos",
-   "icono": "category",
-   "encabezado": "Cada dato tiene su tipo",
-   "texto": "Texto, entero, decimal y verdadero o falso (sesión 2).",
+   "titulo": "Cada dato tiene su tipo",
+   "puntos": [
+    "Texto, entero, decimal y verdadero o falso (sesión 2)."
+   ],
+   "dato": "`type()` dice el tipo. En la sesión 2 los estudiantes adivinan el tipo sin usarlo.",
+   "datoTitulo": "Para tu clase",
    "visual": {
     "fichas": [
      "`\"Cuaderno\"` str",
@@ -49,37 +48,40 @@
      "`True` bool"
     ]
    },
-   "nota": "`type()` dice el tipo. En la sesión 2 los estudiantes adivinan el tipo sin usarlo."
+   "ilus": "caja"
   },
   {
-   "titulo": "El código",
-   "icono": "code",
-   "encabezado": "Operar y mostrar",
-   "texto": "Con `+ - * /` calculas; con `print()` muestras.",
+   "titulo": "Operar y mostrar",
+   "puntos": [
+    "Con `+ - * /` calculas; con `print()` muestras."
+   ],
+   "dato": "La sesión 3 suma `**`, `//` y `%`: potencia, división entera y residuo.",
+   "datoTitulo": "Para tu clase",
    "visual": {
     "codigo": "precio = 25000\nfinal = precio * 0.9\nprint(\"Final:\", final)"
-   },
-   "nota": "La sesión 3 suma `**`, `//` y `%`: potencia, división entera y residuo."
+   }
   },
   {
-   "titulo": "El error típico",
-   "icono": "error",
-   "encabezado": "Texto + número",
-   "texto": "`\"Total: \" + 67500` da TypeError.",
+   "titulo": "Texto + número",
+   "puntos": [
+    "`\"Total: \" + 67500` da TypeError."
+   ],
+   "dato": "`input()` siempre devuelve texto: por eso en la sesión 5 se convierte con `float()`.",
+   "datoTitulo": "Para tu clase",
    "visual": {
     "fichas": [
      "`\"Total: \" + str(67500)` ✓",
      "`print(\"Total:\", 67500)` ✓"
     ]
-   },
-   "nota": "`input()` siempre devuelve texto: por eso en la sesión 5 se convierte con `float()`."
+   }
   }
  ],
+ "momento": "entender",
  "clara": "Toca la parte 4: el error de texto + número aparece en casi todas las sesiones.",
  "recurso": 2,
  "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=33854b0c"></script>
+<script src="../../assets/teacher-training.js?v=d7bf5f61"></script>
 </body>
 </html>
