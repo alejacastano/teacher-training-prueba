@@ -897,6 +897,22 @@ a.tt-menu2__c,article.tt-menu2__c[role=button]{color:inherit;text-decoration:non
 a.tt-menu2__c:focus-visible,article.tt-menu2__c[role=button]:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .tt-menu2__prueba{position:absolute;left:16px;bottom:6px;margin:0;font:500 11px/14px var(--font-body);color:var(--ink-muted);background:rgba(255,255,255,.9);padding:2px 8px;border-radius:8px}
 
+/* Bloques con los colores de mBlock (Scratch 3) para los cursos de bloques. Solo dentro de los bloques: nunca como color de interfaz.
+   Texto en marino: contraste de 4.5:1 o más sobre todos los colores. */
+.tt-bloque[data-cat="operador"]{background:#59c059;color:var(--ink)}.tt-bloque[data-cat="variable"]{background:#ff8c1a;color:var(--ink)}
+.tt-bloque[data-cat="lista"]{background:#ff661a;color:var(--ink)}.tt-bloque[data-cat="misbloques"]{background:#ff6680;color:var(--ink)}
+html[data-bloques="mblock"] .tt-bloque{color:#0b1530;border-radius:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+html[data-bloques="mblock"] .tt-bloque[data-cat="movimiento"]{background:#4c97ff}
+html[data-bloques="mblock"] .tt-bloque[data-cat="apariencia"]{background:#9966ff}
+html[data-bloques="mblock"] .tt-bloque[data-cat="sonido"]{background:#cf63cf}
+html[data-bloques="mblock"] .tt-bloque[data-cat="evento"]{background:#ffbf00;border-radius:16px 16px 6px 6px}
+html[data-bloques="mblock"] .tt-bloque[data-cat="control"]{background:#ffab19}
+html[data-bloques="mblock"] .tt-bloque[data-cat="sensor"]{background:#5cb1d6}
+html[data-bloques="mblock"] .tt-bloque[data-cat="operador"]{background:#59c059}
+html[data-bloques="mblock"] .tt-bloque[data-cat="variable"]{background:#ff8c1a}
+html[data-bloques="mblock"] .tt-bloque[data-cat="lista"]{background:#ff661a}
+html[data-bloques="mblock"] .tt-bloque[data-cat="misbloques"]{background:#ff6680}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

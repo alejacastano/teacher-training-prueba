@@ -205,7 +205,8 @@
   G.TT_ILUS = function (n) {
     var f = ALIAS[n] || n || 'new-ideas';
     var base = (typeof TT !== 'undefined' && TT.base) || '../../assets/';
-    return '<img class="tt-ilus" src="' + base + 'img/ilus/' + f + '.svg" alt="" aria-hidden="true" loading="lazy">';
+    var dir = (document.documentElement.getAttribute('data-ilus') || '');
+    return '<img class="tt-ilus" src="' + base + 'img/ilus' + (dir ? '-' + dir : '') + '/' + f + '.svg" alt="" aria-hidden="true" loading="lazy">';
   };
 })(window);
 
