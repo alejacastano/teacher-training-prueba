@@ -350,13 +350,13 @@
     var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' }, qs = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
     var nav = qs.get('nav') || d.nav || '', prueba = qs.get('prueba') !== null;
     var FN = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
-    var tira = '<ol class="tt-menu2__fases" aria-label="Fases del curso">' + FN.map(function (f, k) { var on = f[0] === 'idear' || f[0] === 'prototipar'; return '<li class="' + (on ? 'on' : '') + '" style="--f:var(--dt-' + f[0] + ')"><b>' + (k + 1) + '</b>' + f[1] + '</li>'; }).join('') + '</ol>';
+    var tira = '<ol class="tt-menu2__fases" aria-label="Etapas del curso">' + FN.map(function (f, k) { var on = f[0] === 'idear' || f[0] === 'prototipar'; return '<li class="' + (on ? 'on' : '') + '" style="--f:var(--dt-' + f[0] + ')"><b>' + (k + 1) + '</b>' + f[1] + '</li>'; }).join('') + '</ol>';
     function bandas() {
       var out = '', ini = 0, NUM = { empatizar: 1, definir: 2, idear: 3, prototipar: 4, evaluar: 5 }, NOM = { idear: 'Idear', prototipar: 'Prototipar' };
       for (var k = 1; k <= caps.length; k++) {
         if (k === caps.length || caps[k].fase !== caps[ini].fase) {
           var f = caps[ini].fase || 'idear';
-          out += '<p class="tt-menu2__banda" style="--f:var(--dt-' + f + ');grid-column:' + (ini + 1) + ' / ' + (k + 1) + '"><span>Fase ' + NUM[f] + ' · ' + (NOM[f] || f) + '</span></p>';
+          out += '<p class="tt-menu2__banda" style="--f:var(--dt-' + f + ');grid-column:' + (ini + 1) + ' / ' + (k + 1) + '"><span>Etapa ' + NUM[f] + ' · ' + (NOM[f] || f) + '</span></p>';
           ini = k;
         }
       }
@@ -663,7 +663,7 @@
       '<ul class="tt-cierre__lista">' + items + '</ul>' +
       (todos ? '<p class="tt-cierre__sello">' + ico('workspace_premium') + rt(d.sello) + '</p>' : '') + '</div>' +
       '<div class="tt-cierre__der"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
-      '<p class="tt-cierre__ptit">' + ico('task_alt') + 'Lo que sigue · Fase 5, Evaluar</p><ol class="tt-cierre__pasos">' +
+      '<p class="tt-cierre__ptit">' + ico('task_alt') + 'Lo que sigue · Etapa 5, Evaluar</p><ol class="tt-cierre__pasos">' +
       d.siguientes.map(function (s, k) { return '<li><b>' + (k + 1) + '</b><span><em class="tt-cierre__pt">' + esc(s.titulo) + '</em>' + rt(s.texto) + '</span></li>'; }).join('') + '</ol></div>' +
       (todos ? '<div class="tt-confeti" aria-hidden="true">' + new Array(26).join('<i></i>') + '</div>' : '') + '</div>';
     if (todos) TT.complete();
@@ -1270,7 +1270,7 @@
   /* ===== Fases del Design Thinking (Introducción, Proyecto STEM y Evaluar) ===== */
   P.fase = function (d, root) {
     var k = 'tt:' + d.curso + ':frase';
-    var fases = '<div class="tt-fases" aria-label="Fases del Design Thinking">' + FASES.map(function (f) { return '<span class="tt-fase' + (f[0] === d.fase ? ' on' : '') + '"' + (f[0] === d.fase ? ' aria-current="step"' : '') + '><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('') + '</div>';
+    var fases = '<div class="tt-fases" aria-label="Etapas del Design Thinking">' + FASES.map(function (f) { return '<span class="tt-fase' + (f[0] === d.fase ? ' on' : '') + '"' + (f[0] === d.fase ? ' aria-current="step"' : '') + '><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('') + '</div>';
     var act = '';
     if (d.actividad === 'frase') act = '<label class="tt-small" for="fr">Completa la frase</label><textarea id="fr" class="tt-input" rows="3" placeholder="¿Cómo podría yo… para que mis estudiantes…?"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="gd">' + ico('bookmark') + 'Guardar mi frase</button><span class="tt-small" id="ok" hidden>' + ico('check_circle', 'color:var(--success);font-size:18px') + ' Guardada. La retomas en Evaluar.</span></div>';
     if (d.actividad === 'kit') act = '<table class="tt-kit">' + d.kit.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '<tr class="total"><td>Total aproximado por equipo</td><td>' + esc(d.totalKit) + '</td></tr></table><p class="tt-small">' + rt(d.notaKit || '') + '</p>';
@@ -1286,7 +1286,7 @@
         '<div class="tt-capx__izq"><div class="tt-sep" role="presentation"><span>' + (d.actividad === 'frase' ? 'Tu reto del curso' : 'Antes de la evaluación') + '</span></div>' +
         '<h2 class="tt-frase__h">' + rt(d.titulo) + '</h2><p class="tt-capx__res">' + rt(d.texto) + '</p>' +
         '<div class="tt-frase__act">' + act + '</div><div class="tt-nota-slot"></div></div>' +
-        (d.actividad === 'frase' ? '<div class="tt-capx__der tt-meto"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><p class="tt-meto__eti">Metodología del curso</p><p class="tt-meto__tit">Aprendizaje basado en problemas <span>+</span> Design Thinking</p><p class="tt-meto__txt">Tu frase es el problema real que orienta todo el curso. Lo resuelves en cinco fases, las mismas que luego guiarás con tus estudiantes.</p><ol class="tt-meto__ruta">' + RECO.map(function (f, k) {
+        (d.actividad === 'frase' ? '<div class="tt-capx__der tt-meto"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><p class="tt-meto__eti">Metodología del curso</p><p class="tt-meto__tit">Aprendizaje basado en problemas <span>+</span> Design Thinking</p><p class="tt-meto__txt">Tu frase es el problema real que orienta todo el curso. Lo resuelves en cinco etapas, las mismas que luego guiarás con tus estudiantes.</p><ol class="tt-meto__ruta">' + RECO.map(function (f, k) {
           return '<li class="dt-' + ({ empatizar: 'e', definir: 'd', idear: 'i', prototipar: 'p', evaluar: 'v' })[f[0]] + (f[0] === aqui ? ' on' : '') + '"' + (f[0] === aqui ? ' aria-current="step"' : '') + '><span class="tt-meto__n">' + (k + 1) + '</span><b>' + f[1] + '</b><small>' + f[2] + '</small>' + (f[0] === aqui ? '<em>Estás aquí</em>' : '') + '</li>'; }).join('') + '</ol></div></div>' :
         '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || (d.actividad === 'frase' ? 'docente-pensativa.jpg' : 'mesa-cuaderno.jpg'))) + '" alt=""></div>' +
         '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
@@ -1298,7 +1298,7 @@
       '<div class="tt-body" style="display:grid;grid-template-columns:' + (d.foto ? 'minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr)' : 'minmax(0,1fr) minmax(0,1.2fr)') + ';gap:24px">' +
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p></div><div class="tt-col">' + act + '</div>' + (d.foto ? '<img class="tt-img" src="' + esc(img(d.foto)) + '" alt="">' : '') + '</div>';
     var g = $('#gd'); if (g) { try { $('#fr').value = localStorage.getItem(k) || ''; } catch (e) {} g.addEventListener('click', function () { try { localStorage.setItem(k, $('#fr').value); } catch (e) {} $('#ok').hidden = false; terminar(); }); }
-    var mf = $('#mf'); if (mf) { var fr = ''; try { fr = localStorage.getItem(k) || ''; } catch (e) {} mf.textContent = fr || 'Aún no escribiste tu frase en la fase Definir.'; $('#rf').addEventListener('change', function () { terminar(); }); }
+    var mf = $('#mf'); if (mf) { var fr = ''; try { fr = localStorage.getItem(k) || ''; } catch (e) {} mf.textContent = fr || 'Aún no escribiste tu frase en la etapa Definir.'; $('#rf').addEventListener('change', function () { terminar(); }); }
     if (d.actividad === 'kit' || d.actividad === 'kay' || d.actividad === 'lista') terminar();
   };
 

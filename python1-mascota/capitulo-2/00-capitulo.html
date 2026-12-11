@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=4324d1a4">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=13801557">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
 .cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   var KEY = 'tt:' + D.curso + ':c' + D.capitulo, POS = 'tt:' + D.curso + ':c' + D.capitulo + ':pos';
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  $('cap').textContent = D.sinNumero ? ('Fase ' + D.fase) : ((D.fase ? 'Fase ' + D.fase + ' · ' : '') + 'Capítulo ' + D.capitulo);
+  $('cap').textContent = D.sinNumero ? ('Etapa ' + D.fase) : ((D.fase ? 'Etapa ' + D.fase + ' · ' : '') + 'Capítulo ' + D.capitulo);
   $('tit').textContent = D.nombre;
   function grupoDe(m, p) {
     if (p && p.g) return [p.g, 'var(--dt-idear)'];
