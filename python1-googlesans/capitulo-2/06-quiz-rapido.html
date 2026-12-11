@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz rápido · Capítulo 2, Condicionales · Python Nivel 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=26b0237a">
+<style>:root{--font-body:"Google Sans",Inter,system-ui,sans-serif;--font-display:"Google Sans",Inter,system-ui,sans-serif;--font-head:"Google Sans",sans-serif}.tt-ccap__vist{font-family:"Google Sans",sans-serif}</style></head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Quiz rápido · Capítulo 2, Condicionales · Python Nivel 1"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-mascota",
+ "cursoNombre": "Python Nivel 1",
+ "linea": "script",
+ "capitulo": 2,
+ "capituloNombre": "Condicionales",
+ "plantilla": "quiz",
+ "nombre": "Quiz rápido",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "preguntas": [
+  {
+   "enunciado": "¿Qué imprime este código?",
+   "visual": {
+    "codigo": "nota = 4.5\nif nota >= 3:\n    print(\"Aprobó\")\nelif nota >= 4.5:\n    print(\"Excelente\")"
+   },
+   "opciones": [
+    "Aprobó",
+    "Excelente",
+    "Aprobó y Excelente",
+    "Nada"
+   ],
+   "correcta": 0,
+   "porque": "La primera condición ya se cumple, así que el `elif` ni se revisa."
+  },
+  {
+   "enunciado": "¿Qué imprime este código?",
+   "visual": {
+    "codigo": "a = 5\nb = 8\nprint(a > 3 and b < 5)"
+   },
+   "opciones": [
+    "True",
+    "False",
+    "8",
+    "Da error"
+   ],
+   "correcta": 1,
+   "porque": "`a > 3` es verdadero, pero `b < 5` es falso: con `and` el resultado es `False`."
+  },
+  {
+   "enunciado": "Si `opcion = \"bebida\"`, ¿qué imprime?",
+   "visual": {
+    "codigo": "if opcion == \"comida\":\n    print(\"Platos\")\nelif opcion == \"bebida\":\n    print(\"Jugos\")\nelse:\n    print(\"No válida\")"
+   },
+   "opciones": [
+    "Platos",
+    "Jugos",
+    "No válida",
+    "Jugos y No válida"
+   ],
+   "correcta": 1,
+   "porque": "Se cumple la segunda condición y Python sale de toda la estructura."
+  }
+ ],
+ "clara": "En la pregunta 1 solo se ejecuta un camino. Muchos esperan dos mensajes.",
+ "recurso": 5,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=26b0237a"></script>
+</body>
+</html>
