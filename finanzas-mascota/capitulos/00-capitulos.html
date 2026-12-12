@@ -13,7 +13,7 @@
     menu: function () { ver('00-menu.html', '#menu'); }
   };
   addEventListener('message', function (e) { var d = e.data || {}; if (d.tipo === 'tt-ir-capitulo' && d.capitulo) window.TT_CAPITULOS.abrir(d.capitulo); });
-  var h = location.hash; try { if (!h) h = localStorage.getItem(KEY) || ''; } catch (e) {}
+  var h = location.hash; /* al volver a la pestaña se abre el menú */
   var c = /^#c(\d+)$/.exec(h || ''); if (c) window.TT_CAPITULOS.abrir(+c[1]); else window.TT_CAPITULOS.menu();
 })();
 </script></body></html>

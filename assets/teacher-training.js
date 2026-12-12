@@ -1147,9 +1147,9 @@
   /* Fijar · Tarjetas de memoria (5) */
   P.tarjetas = function (d, root) {
     var t = d.tarjetas, i = 0, giradas = {};
-    root.innerHTML = head(d, 'Tarjetas de memoria') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center">' +
+    root.innerHTML = head(d, 'Tarjetas de memoria') + '<div class="tt-body tt-tarj">' +
       '<div class="tt-col"><h2 class="tt-title">Primero responde en tu cabeza. Después gira la tarjeta.</h2><p class="tt-text tt-muted">Recordar una respuesta la fija más que releerla. Sin nota: úsalas las veces que quieras.</p><div class="tt-dots" id="dots"></div>' + pausa() + '</div>' +
-      '<div class="tt-col" style="align-items:center"><button type="button" class="tt-flash" id="fl" style="max-width:520px;height:270px" aria-live="polite"><div class="tt-flash__inner"><div class="tt-flash__face tt-flash__front"><p class="tt-flash__q" id="fq"></p><span class="tt-flash__hint">' + ico('touch_app', 'font-size:16px') + 'Toca para girar</span></div><div class="tt-flash__face tt-flash__back"><p class="tt-text" id="fa"></p><span class="tt-flash__hint" id="fn"></span></div></div></button>' +
+      '<div class="tt-col tt-tarj__der"><button type="button" class="tt-flash tt-tarj__fl" id="fl" aria-live="polite"><div class="tt-flash__inner"><div class="tt-flash__face tt-flash__front"><p class="tt-flash__q" id="fq"></p><span class="tt-flash__hint">' + ico('touch_app', 'font-size:16px') + 'Toca para girar</span></div><div class="tt-flash__face tt-flash__back"><p class="tt-text" id="fa"></p><span class="tt-flash__hint" id="fn"></span></div></div></button>' +
       '<div class="tt-row" style="gap:10px"><button type="button" class="tt-btn tt-btn--secondary" id="ant">' + ico('arrow_back') + 'Anterior</button><span class="tt-small" id="cnt" style="min-width:90px;text-align:center"></span><button type="button" class="tt-btn tt-btn--primary" id="sig">Siguiente' + ico('arrow_forward') + '</button></div></div></div>';
     function pinta() {
       var fl = $('#fl'); fl.classList.remove('is-flipped');

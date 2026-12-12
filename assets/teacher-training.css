@@ -1004,6 +1004,14 @@ a.tt-btn{text-decoration:none}
 .tt-sim__ley i.a{background:var(--curso,var(--entender))}.tt-sim__ley i.b{background:#b8c2d3}
 @media (max-width:860px){.tt-sim__f{display:none}.tt-sim__izq{gap:6px}.tt-sim__st b{font-size:15px}}
 
+/* Tarjetas de memoria: texto y tarjeta juntos; la tarjeta crece en pantallas anchas */
+.tt-tarj{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;max-width:1180px;width:100%;margin-inline:auto}
+.tt-tarj__der{align-items:center}
+.tt-tarj__fl{max-width:560px;height:270px}
+@media (min-width:1150px){.tt-tarj__fl{max-width:640px;height:300px}.tt-tarj .tt-flash__q{font-size:23px;line-height:31px}}
+.tt-tarj{grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:40px;max-width:1240px}
+@media (min-width:1150px){.tt-tarj__fl{max-width:700px;height:310px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
