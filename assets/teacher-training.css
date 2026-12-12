@@ -942,6 +942,33 @@ html[data-bloques="mblock"] .tt-bloque[data-cat="misbloques"]{background:#ff6680
 .tt-bloque.dentro2{margin-left:44px}
 a.tt-btn{text-decoration:none}
 
+/* Tabla dinámica */
+.tt-din{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:22px;min-height:0}
+.tt-din__izq{gap:8px;min-height:0}
+.tt-din__tarea{display:flex;gap:8px;align-items:flex-start;background:var(--practicar-tint);color:var(--practicar-ink);border-radius:12px;padding:8px 12px;font:600 14px/20px var(--font-body)}
+.tt-din__campos{display:flex;flex-wrap:wrap;gap:6px}
+.tt-din__chip{all:unset;box-sizing:border-box;cursor:grab;display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:0 12px 0 6px;border-radius:999px;background:#fff;border:1.5px solid var(--curso,var(--entender));color:var(--curso-oscuro,var(--ink));font:600 13.5px/1 var(--font-body)}
+.tt-din__chip.sel{background:var(--curso,var(--entender));color:#fff}
+.tt-din__chip.usado{opacity:.35;cursor:default;border-style:dashed}
+.tt-din__chip:focus-visible,.tt-din__zona:focus-visible,.tt-din__calc:focus-visible{outline:2px solid var(--curso,var(--entender));outline-offset:2px}
+.tt-din__zonas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tt-din__zona{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:8px 10px;min-height:62px;border-radius:12px;border:2px dashed var(--line);background:var(--surface)}
+.tt-din__zona.sobre{border-color:var(--curso,var(--entender));background:var(--curso-claro,#eef)}
+.tt-din__zn{display:flex;align-items:center;gap:4px;font:700 11.5px/14px var(--font-body);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted)}
+.tt-din__zv{display:flex;align-items:center;justify-content:space-between;gap:4px;font:600 13.5px/18px var(--font-body);color:var(--curso-oscuro,var(--ink))}
+.tt-din__zv i{font-style:normal;font-weight:500;color:var(--ink-muted);font-size:12.5px}
+.tt-din__calc{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);font:600 13px/1 var(--font-body)}
+.tt-din__calc[aria-pressed=true]{background:var(--curso-oscuro,var(--marino));border-color:var(--curso-oscuro,var(--marino));color:#fff}
+.tt-din__der{gap:10px;min-height:0}
+.tt-din__res{flex:1;min-height:0;overflow:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.tt-din__tabla th.izq{text-align:left;font-family:var(--font-body);color:var(--ink)}
+.tt-din__tabla tr:first-child th{background:var(--curso-claro,var(--surface-sunken));color:var(--curso-oscuro,var(--ink))}
+.tt-din__tabla tr.tot td,.tt-din__tabla tr.tot th,.tt-din__tabla td.tot{font-weight:700;background:var(--surface)}
+.tt-din__tabla td{height:32px}
+.tt-din__tabla td span{padding:5px 10px}
+.tt-din__vacio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.tt-din__vacio .tt-ilus{max-height:130px;width:auto}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

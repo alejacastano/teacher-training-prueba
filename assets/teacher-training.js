@@ -209,7 +209,109 @@
     return '<img class="tt-ilus" src="' + base + 'img/ilus' + (dir ? '-' + dir : '') + '/' + f + '.svg" alt="" aria-hidden="true" loading="lazy">';
   };
 })(window);
+/* Fórmulas de hoja de cálculo para los retos de la línea Ofimática.
+   Acepta los nombres en español y en inglés, y ; o , entre argumentos (como Excel según la región).
+   TT.formula('=SUMAR.SI.CONJUNTO(D2:D7;C2:C7;"Efectivo")', celda) → número, texto o booleano.
+   celda('B3') devuelve el valor de la celda (número, texto o null). */
+(function () {
+  var TT = window.TT;
+  function Err(msg) { var e = new Error(msg); e.ayuda = msg; return e; }
+  var NOMBRES = {
+    SUM: 'SUMA', AVERAGE: 'PROMEDIO', COUNT: 'CONTAR', COUNTA: 'CONTARA', IF: 'SI', SUMIF: 'SUMAR.SI', COUNTIF: 'CONTAR.SI',
+    SUMIFS: 'SUMAR.SI.CONJUNTO', COUNTIFS: 'CONTAR.SI.CONJUNTO', ROUND: 'REDONDEAR', FV: 'VF', PMT: 'PAGO', AND: 'Y', OR: 'O'
+  };
+  function num(v) { if (typeof v === 'number') return v; if (typeof v === 'boolean') return v ? 1 : 0; if (v == null || v === '') return 0; var n = Number(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function plano(a) { return Array.isArray(a) ? a : [a]; }
+  function cumple(v, crit) {
+    var c = String(crit), m = c.match(/^(<=|>=|<>|<|>|=)(.*)$/);
+    var op = m ? m[1] : '=', ref = m ? m[2] : c, rn = Number(String(ref).replace(',', '.'));
+    if (ref !== '' && !isNaN(rn) && (typeof v === 'number' || (v != null && v !== '' && !isNaN(Number(v))))) {
+      v = Number(v);
+      return { '=': v === rn, '<>': v !== rn, '<': v < rn, '>': v > rn, '<=': v <= rn, '>=': v >= rn }[op];
+    }
+    var a = String(v == null ? '' : v).trim().toLowerCase(), b = String(ref).trim().toLowerCase();
+    return op === '<>' ? a !== b : op === '=' ? a === b : false;
+  }
+  var F = {
+    'SUMA': function (x) { return x.reduce(function (s, a) { return s + plano(a).reduce(function (t, v) { return t + (typeof v === 'number' ? v : 0); }, 0); }, 0); },
+    'PROMEDIO': function (x) { var v = [].concat.apply([], x.map(plano)).filter(function (n) { return typeof n === 'number'; }); if (!v.length) throw Err('El rango del promedio no tiene números.'); return v.reduce(function (s, n) { return s + n; }, 0) / v.length; },
+    'MAX': function (x) { return Math.max.apply(null, [].concat.apply([], x.map(plano)).filter(function (n) { return typeof n === 'number'; })); },
+    'MIN': function (x) { return Math.min.apply(null, [].concat.apply([], x.map(plano)).filter(function (n) { return typeof n === 'number'; })); },
+    'CONTAR': function (x) { return [].concat.apply([], x.map(plano)).filter(function (n) { return typeof n === 'number'; }).length; },
+    'CONTARA': function (x) { return [].concat.apply([], x.map(plano)).filter(function (n) { return n != null && n !== ''; }).length; },
+    'SI': function (x) { if (x.length < 2) throw Err('SI necesita al menos dos partes: `=SI(prueba;valor_si_verdadero;valor_si_falso)`.'); return (x[0] === true || (typeof x[0] === 'number' && x[0] !== 0)) ? x[1] : (x.length > 2 ? x[2] : false); },
+    'Y': function (x) { return x.every(function (v) { return v === true || (typeof v === 'number' && v !== 0); }); },
+    'O': function (x) { return x.some(function (v) { return v === true || (typeof v === 'number' && v !== 0); }); },
+    'REDONDEAR': function (x) { var p = Math.pow(10, num(x[1])); return Math.round(num(x[0]) * p) / p; },
+    'SUMAR.SI': function (x) {
+      var r = plano(x[0]), s = x.length > 2 ? plano(x[2]) : r;
+      if (s.length !== r.length) throw Err('Los dos rangos de SUMAR.SI deben tener el mismo tamaño.');
+      return r.reduce(function (t, v, i) { return t + (cumple(v, x[1]) ? num(s[i]) : 0); }, 0);
+    },
+    'CONTAR.SI': function (x) { return plano(x[0]).filter(function (v) { return cumple(v, x[1]); }).length; },
+    'SUMAR.SI.CONJUNTO': function (x) {
+      var s = plano(x[0]);
+      if (x.length < 3 || x.length % 2 === 0) throw Err('SUMAR.SI.CONJUNTO va así: primero el rango que se suma y después pares de rango y criterio: `=SUMAR.SI.CONJUNTO(D2:D7;C2:C7;"Efectivo")`.');
+      for (var k = 1; k < x.length; k += 2) if (plano(x[k]).length !== s.length) throw Err('Todos los rangos de SUMAR.SI.CONJUNTO deben tener el mismo número de filas.');
+      return s.reduce(function (t, v, i) { for (var k = 1; k < x.length; k += 2) if (!cumple(plano(x[k])[i], x[k + 1])) return t; return t + num(v); }, 0);
+    },
+    'CONTAR.SI.CONJUNTO': function (x) {
+      if (x.length % 2 === 1) throw Err('CONTAR.SI.CONJUNTO va en pares de rango y criterio: `=CONTAR.SI.CONJUNTO(C2:C7;"Efectivo")`.');
+      var n = plano(x[0]).length, c = 0;
+      for (var i = 0; i < n; i++) { var ok = true; for (var k = 0; k < x.length; k += 2) if (!cumple(plano(x[k])[i], x[k + 1])) { ok = false; break; } if (ok) c++; }
+      return c;
+    },
+    'VF': function (x) { var r = num(x[0]), n = num(x[1]), p = num(x[2]), va = num(x[3]); return r === 0 ? -(va + p * n) : -(va * Math.pow(1 + r, n) + p * (Math.pow(1 + r, n) - 1) / r); },
+    'PAGO': function (x) { var r = num(x[0]), n = num(x[1]), va = num(x[2]); return r === 0 ? -va / n : -va * r / (1 - Math.pow(1 + r, -n)); }
+  };
 
+  TT.formula = function (texto, celda) {
+    var s = String(texto).trim().replace(/^=/, ''), i = 0;
+    function esp() { while (s[i] === ' ') i++; }
+    function ref(r) { var v = celda(r); return v; }
+    function rango(a, b) {
+      var c1 = a.charCodeAt(0), c2 = b.charCodeAt(0), r1 = +a.slice(1), r2 = +b.slice(1), out = [];
+      for (var c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) for (var r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) out.push(ref(String.fromCharCode(c) + r));
+      return out;
+    }
+    function primario() {
+      esp(); var ch = s[i], m;
+      if (ch === '(') { i++; var v = expr(); esp(); if (s[i] !== ')') throw Err('Falta cerrar un paréntesis.'); i++; return v; }
+      if (ch === '"') { var j = s.indexOf('"', i + 1); if (j < 0) throw Err('Falta cerrar unas comillas.'); var t = s.slice(i + 1, j); i = j + 1; return t; }
+      if ((m = s.slice(i).match(/^\d+(\.\d+)?/))) { i += m[0].length; return Number(m[0]); }
+      if ((m = s.slice(i).match(/^([A-Za-z][A-Za-z.]*)\s*\(/))) {
+        var nom = m[1].toUpperCase(); nom = NOMBRES[nom] || nom; i += m[0].length;
+        if (!F[nom]) throw Err('Esta hoja no conoce la función **' + m[1].toUpperCase() + '**. Revisa cómo se escribe.');
+        var args = []; esp();
+        if (s[i] !== ')') { for (;;) { args.push(expr()); esp(); if (s[i] === ';' || s[i] === ',') { i++; continue; } break; } }
+        esp(); if (s[i] !== ')') throw Err('Revisa la fórmula: separa cada parte con punto y coma (;) y cierra el paréntesis.'); i++;
+        return F[nom](args);
+      }
+      if ((m = s.slice(i).match(/^\$?([A-Za-z])\$?(\d+)(?::\$?([A-Za-z])\$?(\d+))?/))) {
+        i += m[0].length;
+        var a = m[1].toUpperCase() + m[2];
+        return m[3] ? rango(a, m[3].toUpperCase() + m[4]) : ref(a);
+      }
+      if ((m = s.slice(i).match(/^(VERDADERO|FALSO|TRUE|FALSE)\b/i))) { i += m[0].length; return /^(VERDADERO|TRUE)$/i.test(m[1]); }
+      throw Err('No entiendo esta parte de la fórmula: «' + s.slice(i, i + 12) + '».');
+    }
+    function postfijo() { var v = primario(); esp(); if (s[i] === '%') { i++; v = num(v) / 100; } return v; }
+    function unario() { esp(); if (s[i] === '-') { i++; return -num(unario()); } if (s[i] === '+') { i++; return unario(); } return postfijo(); }
+    function potencia() { var v = unario(); esp(); while (s[i] === '^') { i++; v = Math.pow(num(v), num(unario())); esp(); } return v; }
+    function producto() { var v = potencia(); esp(); while (s[i] === '*' || s[i] === '/') { var o = s[i++], w = num(potencia()); if (o === '/' && w === 0) throw Err('Estás dividiendo entre cero (Excel mostraría #¡DIV/0!).'); v = o === '*' ? num(v) * w : num(v) / w; esp(); } return v; }
+    function suma() { var v = producto(); esp(); while (s[i] === '+' || s[i] === '-' || s[i] === '&') { var o = s[i++], w = producto(); v = o === '&' ? String(v == null ? '' : v) + String(w == null ? '' : w) : o === '+' ? num(v) + num(w) : num(v) - num(w); esp(); } return v; }
+    function expr() {
+      var v = suma(); esp(); var m = s.slice(i).match(/^(<=|>=|<>|=|<|>)/);
+      if (m) { i += m[1].length; var w = suma(); var a = typeof v === 'string' ? v.toLowerCase() : num(v), b = typeof w === 'string' ? w.toLowerCase() : num(w);
+        return { '=': a === b, '<>': a !== b, '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b }[m[1]]; }
+      return v;
+    }
+    var r = expr(); esp();
+    if (i < s.length) throw Err(s[i] === ')' ? 'Sobra un paréntesis de cierre.' : 'Revisa la fórmula cerca de «' + s.slice(i, i + 12) + '».');
+    if (Array.isArray(r)) throw Err('Un rango solo no da un resultado: úsalo dentro de una función, como `=SUMA(B2:B5)`.');
+    return r;
+  };
+})();
 /* ===== Plantillas del esqueleto generalizable =====
    Cada recurso es un HTML casi vacío con un bloque de datos:
      <main class="tt-frame tt-root" id="tt"></main>
@@ -535,7 +637,7 @@
       '<p class="tt-small" style="margin:0">' + rt(d.texto) + '</p><div class="tt-cla__zona"><div class="tt-cla__carta" id="carta" draggable="true"></div>' +
       '<div class="tt-cla__cats">' + cats.map(function (c, k) { return '<button type="button" class="tt-cla__cat" data-k="' + k + '"><b>' + esc(c) + '</b><span class="tt-small" id="n' + k + '"></span></button>'; }).join('') + '</div></div>' +
       '<div id="lf" class="tt-feedback" hidden aria-live="polite"></div><div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--primary" id="ln" hidden>Siguiente' + ico('arrow_forward') + '</button></div></div>';
-    var cuenta = [0, 0];
+    var cuenta = cats.map(function () { return 0; }); if (cats.length > 2) $('.tt-cla__cats').style.gridTemplateColumns = 'repeat(' + cats.length + ',1fr)';
     function pinta() {
       $('#ccu').textContent = 'Afirmación ' + (i + 1) + ' de ' + a.length; $('#lf').hidden = true; $('#ln').hidden = true;
       $('#carta').className = 'tt-cla__carta'; $('#carta').innerHTML = '<p>' + rt(a[i].texto) + '</p><span class="tt-small">' + ico('drag_indicator', 'font-size:16px') + 'Arrástrala o toca una categoría</span>';
@@ -1186,20 +1288,79 @@
     var f = d.filas, cols = f[0].length, h = '<div style="overflow:hidden;border-radius:10px;border:1px solid var(--line)"><table class="tt-hoja"><tr><th class="fila"></th>';
     for (var c = 0; c < cols; c++) h += '<th>' + String.fromCharCode(65 + c) + '</th>'; h += '</tr>';
     f.forEach(function (r, i) { h += '<tr><th class="fila">' + (i + 1) + '</th>' + r.map(function (v, j) { var id = String.fromCharCode(65 + j) + (i + 1); return id === d.celda ? '<td><input id="cel" aria-label="Celda ' + id + '" placeholder="Escribe aquí"></td>' : '<td class="' + (typeof v === 'number' ? 'num' : '') + '"><span>' + esc(typeof v === 'number' ? v.toLocaleString('es-CO') : v) + '</span></td>'; }).join('') + '</tr>'; });
-    el.innerHTML = h + '</table></div><div class="tt-row" style="justify-content:space-between"><span class="tt-small">Celda <strong>' + esc(d.celda) + '</strong> · puedes usar <code class="tt-c">=SUMA(B2:B4)</code>, <code class="tt-c">+ - * /</code></span><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('calculate') + 'Calcular</button></div>';
-    function val(ref) { var m = ref.match(/^([A-Z])(\d+)$/); var v = f[+m[2] - 1][m[1].charCodeAt(0) - 65]; return typeof v === 'number' ? v : 0; }
-    function rango(a, b) { var s = [], c1 = a.charCodeAt(0), c2 = b.charCodeAt(0), r1 = +a.slice(1), r2 = +b.slice(1); for (var c = c1; c <= c2; c++) for (var r = r1; r <= r2; r++) s.push(val(String.fromCharCode(c) + r)); return s; }
-    function calc(t) {
-      t = t.trim().toUpperCase().replace(/^=/, '').replace(/,/g, '.');
-      t = t.replace(/(SUMA|SUM|PROMEDIO|AVERAGE)\(([A-Z]\d+):([A-Z]\d+)\)/g, function (m, fn, a, b) { var s = rango(a, b), tot = s.reduce(function (x, y) { return x + y; }, 0); return '(' + (/PROM|AVER/.test(fn) ? tot / s.length : tot) + ')'; });
-      t = t.replace(/\b([A-Z])(\d+)\b/g, function (m) { return '(' + val(m) + ')'; });
-      if (!/^[\d+\-*/().\s]+$/.test(t)) throw new Error('formula');
-      return Function('"use strict";return (' + t + ')')();
-    }
+    el.innerHTML = h + '</table></div><div class="tt-row" style="justify-content:space-between"><span class="tt-small">Celda <strong>' + esc(d.celda) + '</strong> · ' + (d.ayudaCelda ? rt(d.ayudaCelda) : 'puedes usar <code class="tt-c">=SUMA(B2:B4)</code>, <code class="tt-c">+ - * /</code>') + '</span><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('calculate') + 'Calcular</button></div>';
+    function celda(ref) { var m = ref.match(/^([A-Z])(\d+)$/), fila = f[+m[2] - 1] || [], v = fila[m[1].charCodeAt(0) - 65]; return v == null || v === '' ? null : v; }
+    function calc(t) { return TT.formula(t, celda); }
     $('#chk', el).addEventListener('click', function () {
-      var v; try { v = calc($('#cel', el).value); } catch (e) { return exito(false, 'No entiendo esa fórmula. Empieza con = y usa letras y números de celda, como `=B2+B3`.'); }
-      var ok = Math.abs(v - d.esperado) < 0.01; exito(ok, (ok ? '' : 'Tu celda da **' + v.toLocaleString('es-CO') + '**. ') + (ok ? d.bien : d.mal));
+      var txt = $('#cel', el).value.trim(), v;
+      if (!/^=/.test(txt)) return exito(false, 'En Excel una fórmula empieza con **=**. Escríbela así: `' + (d.ejemplo || '=SUMA(B2:B4)') + '`.');
+      try { v = calc(txt); } catch (e) { return exito(false, e.ayuda || 'No entiendo esa fórmula. Revisa los paréntesis y separa los argumentos con punto y coma (;).'); }
+      var ok = typeof d.esperado === 'string' ? String(v).trim().toLowerCase() === d.esperado.toLowerCase() : (typeof v === 'number' && Math.abs(v - d.esperado) < 0.01);
+      var mostrado = typeof v === 'number' ? v.toLocaleString('es-CO') : (v === true ? 'VERDADERO' : v === false ? 'FALSO' : String(v));
+      exito(ok, (ok ? '' : 'Tu celda da **' + mostrado + '**. ') + (ok ? d.bien : d.mal));
     });
+  };
+
+  /* Practicar · Tabla dinámica: el docente arma filas, columnas y valores y ve el resumen al instante */
+  P.dinamica = function (d, root) {
+    var D = d.datos, H = D.encabezados, campos = H.slice(), z = { filas: null, columnas: null, valores: null }, calculo = 'suma', sel = null;
+    var NOMZ = { filas: ['Filas', 'table_rows'], columnas: ['Columnas', 'view_column'], valores: ['Valores', 'functions'] };
+    root.innerHTML = head(d, d.nombre || 'Tabla dinámica') + '<div class="tt-body tt-din">' +
+      '<div class="tt-col tt-din__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<div class="tt-din__tarea">' + ico('flag', 'font-size:18px') + '<span>' + rt(d.tarea) + '</span></div>' +
+      '<p class="tt-eyebrow" style="margin:2px 0 0">Campos · ' + D.filas.length + ' registros</p><div class="tt-din__campos" id="dcampos"></div>' +
+      '<div class="tt-din__zonas">' + Object.keys(NOMZ).map(function (k) { return '<button type="button" class="tt-din__zona" data-z="' + k + '"><span class="tt-din__zn">' + ico(NOMZ[k][1], 'font-size:16px') + NOMZ[k][0] + '</span><span class="tt-din__zv" id="z-' + k + '"></span></button>'; }).join('') + '</div>' +
+      '<div class="tt-row" style="gap:8px;align-items:center"><span class="tt-small">Resumir valores como</span><button type="button" class="tt-din__calc" data-c="suma" aria-pressed="true">Suma</button><button type="button" class="tt-din__calc" data-c="cuenta" aria-pressed="false">Cuenta</button></div></div>' +
+      '<div class="tt-col tt-din__der"><div class="tt-din__res" id="dres" aria-live="polite"></div><div id="dfb" class="tt-feedback" hidden aria-live="polite"></div>' + pausa() +
+      '<div class="tt-row" style="justify-content:flex-end;gap:10px"><button type="button" class="tt-btn tt-btn--ghost" id="dreset">' + ico('restart_alt') + 'Vaciar</button><button type="button" class="tt-btn tt-btn--primary" id="dcheck">Comprobar</button></div></div></div>';
+    function chips() {
+      var usados = Object.keys(z).map(function (k) { return z[k]; });
+      $('#dcampos').innerHTML = campos.map(function (c) { var u = usados.indexOf(c) >= 0; return '<button type="button" class="tt-din__chip' + (u ? ' usado' : '') + (sel === c ? ' sel' : '') + '" draggable="true" data-c="' + esc(c) + '"' + (u ? ' disabled' : '') + '>' + ico('drag_indicator', 'font-size:15px') + esc(c) + '</button>'; }).join('');
+      $$('.tt-din__chip', root).forEach(function (b) {
+        b.addEventListener('click', function () { sel = sel === b.dataset.c ? null : b.dataset.c; chips(); });
+        b.addEventListener('dragstart', function (e) { sel = b.dataset.c; e.dataTransfer.setData('text/plain', sel); });
+      });
+      Object.keys(z).forEach(function (k) { $('#z-' + k).innerHTML = z[k] ? '<b>' + esc(z[k]) + '</b>' + ico('close', 'font-size:15px') : '<i>' + (sel ? 'Toca para poner aquí' : 'Vacío') + '</i>'; });
+    }
+    function fmt(v) { return calculo === 'cuenta' ? String(v) : '$' + Math.round(v).toLocaleString('es-CO'); }
+    function tabla() {
+      var cont = $('#dres');
+      if (!z.filas || !z.valores) { cont.innerHTML = '<div class="tt-din__vacio">' + TT_ILUS(d.ilus || 'charts') + '<p class="tt-small">Pon un campo en <b>Filas</b> y otro en <b>Valores</b> para ver el resumen.</p></div>'; return; }
+      var iF = H.indexOf(z.filas), iC = z.columnas ? H.indexOf(z.columnas) : -1, iV = H.indexOf(z.valores), filas = [], cols = [], m = {};
+      D.filas.forEach(function (r) {
+        var a = r[iF], b = iC >= 0 ? r[iC] : 'Total';
+        if (filas.indexOf(a) < 0) filas.push(a); if (cols.indexOf(b) < 0) cols.push(b);
+        var k = a + '|' + b, v = calculo === 'cuenta' ? 1 : (typeof r[iV] === 'number' ? r[iV] : 0);
+        m[k] = (m[k] || 0) + v;
+      });
+      var nombreV = (calculo === 'cuenta' ? 'Cuenta de ' : 'Suma de ') + z.valores;
+      var h = '<table class="tt-hoja tt-din__tabla"><tr><th class="izq">' + esc(nombreV) + '</th>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + (iC >= 0 ? '<th>Total</th>' : '') + '</tr>';
+      var tc = cols.map(function () { return 0; }), tg = 0;
+      filas.forEach(function (a) {
+        var tf = 0;
+        h += '<tr><th class="izq">' + esc(a) + '</th>' + cols.map(function (b, j) { var v = m[a + '|' + b] || 0; tf += v; tc[j] += v; return '<td class="num"><span>' + (v ? fmt(v) : '') + '</span></td>'; }).join('') + (iC >= 0 ? '<td class="num tot"><span>' + fmt(tf) + '</span></td>' : '') + '</tr>';
+        tg += tf;
+      });
+      h += '<tr class="tot"><th class="izq">Total general</th>' + tc.map(function (v) { return '<td class="num"><span>' + fmt(v) + '</span></td>'; }).join('') + (iC >= 0 ? '<td class="num"><span>' + fmt(tg) + '</span></td>' : '') + '</tr></table>';
+      cont.innerHTML = h;
+    }
+    function pinta() { chips(); tabla(); $('#dfb').hidden = true; }
+    $$('.tt-din__zona', root).forEach(function (b) {
+      var poner = function () { var k = b.dataset.z; if (sel) { z[k] = sel; sel = null; } else if (z[k]) z[k] = null; pinta(); };
+      b.addEventListener('click', poner);
+      b.addEventListener('dragover', function (e) { e.preventDefault(); b.classList.add('sobre'); });
+      b.addEventListener('dragleave', function () { b.classList.remove('sobre'); });
+      b.addEventListener('drop', function (e) { e.preventDefault(); b.classList.remove('sobre'); poner(); });
+    });
+    $$('.tt-din__calc', root).forEach(function (b) { b.addEventListener('click', function () { calculo = b.dataset.c; press($$('.tt-din__calc', root), b); tabla(); }); });
+    $('#dreset').addEventListener('click', function () { z = { filas: null, columnas: null, valores: null }; sel = null; pinta(); });
+    $('#dcheck').addEventListener('click', function () {
+      var M = d.meta, ok = z.filas === M.filas && (M.columnas || null) === z.columnas && (z.valores === M.valores || (M.calculo === 'cuenta' && !!z.valores)) && calculo === M.calculo;
+      var pista = !z.filas || !z.valores ? 'Te falta llenar Filas o Valores.' : z.filas !== M.filas ? 'Mira la tarea: ¿qué quieres ver una debajo de otra? Eso va en **Filas**.' : (M.columnas || null) !== z.columnas ? 'Revisa **Columnas**: ' + (M.columnas ? '¿qué quieres comparar lado a lado?' : 'esta tarea no la necesita.') : (z.valores !== M.valores && M.calculo !== 'cuenta') ? 'Revisa qué campo va en **Valores**.' : 'Revisa si la tarea pide **sumar** dinero o **contar** cuántas veces.';
+      fb($('#dfb'), ok, ok ? d.bien : '**Aún no.** ' + pista);
+      if (ok) terminar(d.cierraMomento);
+    });
+    pinta();
   };
 
   /* Mediar · Caso de aula */
