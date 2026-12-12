@@ -1012,6 +1012,32 @@ a.tt-btn{text-decoration:none}
 .tt-tarj{grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:40px;max-width:1240px}
 @media (min-width:1150px){.tt-tarj__fl{max-width:700px;height:310px}}
 
+/* Mapa: ícono claro en el centro en lugar de una miniatura */
+.tt-arb__ico{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--curso,var(--marino));display:grid;place-items:center}.tt-arb__ico .tt-icon{font-size:28px}
+/* Carrusel: la ilustración llena su panel y el texto queda centrado */
+.tt-car__grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.tt-car__arte{padding:14px 58px}
+.tt-car__arte .tt-car__ilus:only-child{max-width:100%;width:100%;height:100%}
+.tt-car__ilus .tt-ilus{max-height:100%;width:100%;height:100%;object-fit:contain}
+.tt-car__panel{justify-content:center;padding:18px 22px}
+@media (min-width:1150px){.tt-car__lista{font-size:16.5px;line-height:24px}.tt-car__prompt p{font-size:15.5px;line-height:22px}.tt-car__panel .tt-reco2__t{font-size:23px!important;line-height:29px}}
+/* Tarjetas: respuesta casi del tamaño de la pregunta (diferencia < 30 %), con ícono o mini hoja */
+.tt-tarj .tt-flash__q{font-size:22px;line-height:30px}
+.tt-tarj__resp{display:flex;gap:16px;align-items:flex-start}
+.tt-tarj__resp .tt-text{flex:1;margin:0;font-size:19px;line-height:28px}
+.tt-tarj__ico{flex:none;width:64px;height:64px;border-radius:16px;background:#fff;color:var(--curso,var(--fijar));display:grid;place-items:center;box-shadow:0 2px 8px rgba(15,30,61,.08)}.tt-tarj__ico .tt-icon{font-size:38px}
+.tt-tarj__ico[hidden],.tt-tarj__vis[hidden]{display:none}
+.tt-tarj__vis{margin-top:10px;background:#fff;border-radius:10px;padding:6px;max-height:124px;overflow:hidden}
+.tt-tarj__vis .tt-hoja td,.tt-tarj__vis .tt-hoja th{height:24px}
+.tt-tarj .tt-title{font-size:24px;line-height:31px}.tt-tarj .tt-text.tt-muted{font-size:17px;line-height:25px}
+@media (min-width:1150px){.tt-tarj .tt-flash__q{font-size:24px;line-height:32px}.tt-tarj__resp .tt-text{font-size:20px;line-height:29px}}
+@media (max-width:900px){.tt-tarj .tt-flash__q{font-size:19px;line-height:26px}.tt-tarj__resp .tt-text{font-size:16.5px;line-height:24px}.tt-tarj__ico{width:48px;height:48px}.tt-tarj__ico .tt-icon{font-size:28px}.tt-tarj .tt-title{font-size:20px;line-height:26px}}
+
+/* Carrusel: la ilustración se ajusta al panel sin salirse */
+.tt-car__arte{overflow:hidden}
+.tt-car__arte .tt-car__ilus:only-child{position:absolute;inset:14px 58px 44px;width:auto;height:auto;max-width:none;display:block}
+.tt-car__arte .tt-car__ilus:only-child .tt-ilus{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
