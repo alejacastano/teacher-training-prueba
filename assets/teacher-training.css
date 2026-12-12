@@ -1038,6 +1038,49 @@ a.tt-btn{text-decoration:none}
 .tt-car__arte .tt-car__ilus:only-child{position:absolute;inset:14px 58px 44px;width:auto;height:auto;max-width:none;display:block}
 .tt-car__arte .tt-car__ilus:only-child .tt-ilus{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
 
+/* Así está construido el curso estudiante */
+.tt-ce{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;min-height:0}
+.tt-ce__izq{display:flex;flex-direction:column;gap:12px;min-height:0}
+.tt-ce__izq .tt-title{margin:0}.tt-ce__izq .tt-text{margin:0}
+.tt-ce__mod{display:flex;gap:12px;align-items:flex-start;background:var(--curso-claro,#e7edf8);border-radius:14px;padding:12px 14px}
+.tt-ce__mod>.tt-icon{color:var(--curso,#3557a8);font-size:28px}
+.tt-ce__mod strong{display:block;color:var(--curso-oscuro,#0f1e3d);font-size:15.5px}.tt-ce__mod span{font-size:14px;color:#3a4560;line-height:1.4}
+.tt-ce__cada>span{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#556079;font-weight:700}
+.tt-ce__cada>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tt-ce__cada b{border:1.5px solid var(--curso,#3557a8);color:var(--curso-oscuro,#0f1e3d);border-radius:999px;padding:4px 11px;font-size:13.5px}
+.tt-ce__fuente{margin:auto 0 0;font-size:12px;color:#6b7590;display:flex;gap:6px;align-items:flex-start;line-height:1.35}
+.tt-ce__der{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #dce3ee;border-radius:16px;overflow:hidden}
+.tt-ce__tabs{display:flex;border-bottom:1px solid #dce3ee;background:#f5f7fb}
+.tt-ce__tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:0;background:none;font:inherit;font-weight:700;font-size:14.5px;color:#556079;cursor:pointer;border-bottom:3px solid transparent;position:relative}
+.tt-ce__tab[aria-selected="true"]{color:var(--curso-oscuro,#0f1e3d);border-bottom-color:var(--curso,#3557a8);background:#fff}
+.tt-ce__tab:focus-visible{outline:3px solid var(--curso,#3557a8);outline-offset:-3px}
+.tt-ce__visto{width:7px;height:7px;border-radius:50%;background:transparent}.tt-ce__tab.is-visto .tt-ce__visto{background:var(--curso,#3557a8)}
+.tt-ce__panel{padding:16px 20px;overflow:hidden;flex:1;display:flex;flex-direction:column;gap:8px}
+.tt-ce__h{margin:0;font-size:19px;line-height:1.25;color:var(--curso-oscuro,#0f1e3d)}
+.tt-ce__ses{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tt-ce__ses li{display:flex;gap:10px;align-items:center;font-size:14.5px;animation:tt-ce-in .35s ease both;animation-delay:var(--d)}
+.tt-ce__ses b{flex:none;width:38px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--curso-claro,#e7edf8);color:var(--curso-oscuro,#0f1e3d);font-size:13px}
+.tt-ce__ses li:last-child b{background:var(--curso,#3557a8);color:#fff}
+.tt-ce__stem{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tt-ce__l{display:flex;gap:12px;align-items:flex-start;border:1px solid #dce3ee;border-radius:12px;padding:12px;animation:tt-ce-in .35s ease both;animation-delay:var(--d)}
+.tt-ce__letra{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--curso,#3557a8);color:#fff;font-weight:700;font-size:20px}
+.tt-ce__l strong{display:block;font-size:15px;color:var(--curso-oscuro,#0f1e3d)}.tt-ce__l span{font-size:13.5px;color:#3a4560;line-height:1.4}
+.tt-ce__l em{font-style:normal;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#8a5a00;background:#fff3d6;border-radius:6px;padding:1px 6px;margin-left:4px}
+.tt-ce__l.is-no{background:#fafbfd;border-style:dashed}.tt-ce__l.is-no .tt-ce__letra{background:#c9d1df;color:#fff}
+.tt-ce__off{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tt-ce__o{display:flex;flex-direction:column;gap:5px;border:1px solid #dce3ee;border-radius:12px;padding:12px 14px;animation:tt-ce-in .35s ease both;animation-delay:var(--d)}
+.tt-ce__o strong{font-size:14.5px;color:var(--curso-oscuro,#0f1e3d);line-height:1.3}.tt-ce__o>span:last-child{font-size:13.5px;color:#3a4560;line-height:1.4}
+.tt-ce__chip{align-self:flex-start;font-size:12px;font-weight:700;background:var(--curso-claro,#e7edf8);color:var(--curso-oscuro,#0f1e3d);border-radius:999px;padding:2px 9px}
+@keyframes tt-ce-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tt-ce__ses li,.tt-ce__l,.tt-ce__o{animation:none}}
+@media (max-width:980px){.tt-ce{grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:16px}.tt-ce__izq .tt-text{font-size:14.5px}.tt-ce__l span,.tt-ce__o>span:last-child{font-size:13px}}
+
+.tt-ce__l .tt-ce__letra{color:#fff;font-size:20px;line-height:1}
+.tt-ce__der .tt-ce__fuente{margin:0;padding:8px 20px;border-top:1px solid #eef1f6;background:#fafbfd}
+@media (max-width:980px){.tt-ce__stem{grid-template-columns:1fr;gap:6px}.tt-ce__l{padding:7px 10px;gap:10px;align-items:center}.tt-ce__l .tt-ce__letra{width:30px;height:30px;font-size:16px}.tt-ce__l strong{display:inline;font-size:14px;margin-right:6px}.tt-ce__l span{font-size:12.5px}.tt-ce__panel{padding:12px 14px}.tt-ce__panel>.tt-small{display:none}}
+@media (max-width:980px){.tt-ce__der .tt-ce__fuente{display:none}.tt-ce__ses{gap:5px}}
+.tt-ce__mod span,.tt-ce__l>div>span,.tt-ce__o>span:last-child{display:block}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

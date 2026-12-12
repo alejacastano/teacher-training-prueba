@@ -1115,6 +1115,46 @@
     }); });
   };
 
+  /* Entender · Así está construido el curso estudiante (datos del informe STEM consolidado) */
+  P.cursoest = function (d, root) {
+    var tabs = [{ id: 'proy', t: 'El proyecto', i: 'construction' }, { id: 'stem', t: 'Áreas STEM', i: 'science' }, { id: 'off', t: 'Sin pantalla', i: 'back_hand' }];
+    var nombres = { S: 'Ciencia', T: 'Tecnología', E: 'Ingeniería', M: 'Matemática' };
+    root.innerHTML = head(d, 'Curso estudiante') +
+      '<div class="tt-body tt-ce"><div class="tt-ce__izq">' +
+      '<h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
+      '<div class="tt-ce__mod">' + ico(d.modalidad.icono || 'stacks') + '<div><strong>' + esc(d.modalidad.nombre) + '</strong><span>' + rt(d.modalidad.texto) + '</span></div></div>' +
+      '<div class="tt-ce__cada"><span>Cada sesión trae</span><div>' + d.cadaSesion.map(function (c) { return '<b>' + rt(c) + '</b>'; }).join('') + '</div></div>' +
+      '</div>' +
+      '<div class="tt-ce__der"><div class="tt-ce__tabs" role="tablist">' + tabs.map(function (x, i) {
+        return '<button type="button" role="tab" class="tt-ce__tab" data-t="' + x.id + '" aria-selected="' + (i === 0) + '">' + ico(x.i) + x.t + '<i class="tt-ce__visto" aria-hidden="true"></i></button>';
+      }).join('') + '</div><div class="tt-ce__panel" id="cep" role="tabpanel" aria-live="polite"></div>' +
+      (d.fuente ? '<p class="tt-ce__fuente">' + ico('description', 'font-size:15px') + 'Fuente: ' + esc(d.fuente) + '</p>' : '') + '</div></div>';
+    var panel = {
+      proy: function () {
+        return '<p class="tt-eyebrow" style="margin:0">Proyecto · ' + esc(d.proyecto.cierre || '') + '</p><h3 class="tt-ce__h">' + rt(d.proyecto.titulo) + '</h3><p class="tt-text" style="margin:0">' + rt(d.proyecto.texto) + '</p>' +
+          '<ol class="tt-ce__ses">' + d.sesiones.map(function (x, i) { return '<li style="--d:' + (i * 0.07) + 's"><b>S' + x.n + '</b><span>' + rt(x.t) + '</span></li>'; }).join('') + '</ol>';
+      },
+      stem: function () {
+        return '<div class="tt-ce__stem">' + d.stem.map(function (x, i) {
+          return '<div class="tt-ce__l ' + (x.nivel === 'no' ? 'is-no' : '') + '" style="--d:' + (i * 0.07) + 's"><span class="tt-ce__letra">' + x.l + '</span><div><strong>' + nombres[x.l] + (x.nivel === 'no' ? ' <em>no se declara</em>' : '') + '</strong><span>' + rt(x.t) + '</span></div></div>';
+        }).join('') + '</div>' + (d.stemNota ? '<p class="tt-small" style="margin:10px 0 0">' + rt(d.stemNota) + '</p>' : '');
+      },
+      off: function () {
+        return '<p class="tt-small" style="margin:0 0 10px">' + rt(d.offlineIntro || 'Actividades que el curso propone hacer sin computador.') + '</p><div class="tt-ce__off">' + d.offline.map(function (x, i) {
+          return '<div class="tt-ce__o" style="--d:' + (i * 0.07) + 's"><span class="tt-ce__chip">' + esc(x.sesion) + '</span><strong>' + rt(x.nombre) + '</strong><span>' + rt(x.texto) + '</span></div>';
+        }).join('') + '</div>';
+      }
+    };
+    var bs = $$('.tt-ce__tab', root), vistos = {};
+    function ver(id) {
+      bs.forEach(function (b) { var on = b.dataset.t === id; b.setAttribute('aria-selected', on); if (on) b.classList.add('is-visto'); });
+      $('#cep').innerHTML = panel[id](); vistos[id] = 1;
+      if (Object.keys(vistos).length === tabs.length) terminar();
+    }
+    bs.forEach(function (b) { b.addEventListener('click', function () { ver(b.dataset.t); }); });
+    ver('proy');
+  };
+
   /* Entender · Mapa mental radial (6 a 8 ramas, cada una con hojas) */
   P.mapa = function (d, root) {
     var r = d.ramas, n = r.length;
