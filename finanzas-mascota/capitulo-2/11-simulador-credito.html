@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="finanzas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de crédito · Capítulo 2, Hacer crecer y proteger el dinero · Finanzas Personales con Excel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=ae336b13">
+<style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Simulador de crédito · Capítulo 2, Hacer crecer y proteger el dinero · Finanzas Personales con Excel"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "finanzas-mascota",
+ "cursoNombre": "Finanzas Personales con Excel",
+ "linea": "ofimatica",
+ "capitulo": 2,
+ "capituloNombre": "Hacer crecer y proteger el dinero",
+ "plantilla": "simulador",
+ "nombre": "Simulador de crédito",
+ "momento": "practicar",
+ "modelo": "credito",
+ "titulo": "¿Cuánto cuesta de verdad un crédito?",
+ "texto": "Mueve el plazo y la tasa: mira cuánto de cada cuota es interés.",
+ "controles": [
+  {
+   "id": "monto",
+   "label": "Valor del préstamo",
+   "min": 200000,
+   "max": 5000000,
+   "paso": 100000,
+   "valor": 1500000
+  },
+  {
+   "id": "tasa",
+   "label": "Tasa mensual",
+   "min": 0.5,
+   "max": 4,
+   "paso": 0.1,
+   "valor": 2,
+   "formato": "pct"
+  },
+  {
+   "id": "plazo",
+   "label": "Plazo",
+   "min": 3,
+   "max": 48,
+   "paso": 1,
+   "valor": 24,
+   "formato": "n",
+   "unidad": "meses"
+  }
+ ],
+ "formula": "En Excel: `=PAGO(B2;B3;-B1)`",
+ "pregunta": {
+  "texto": "Si alargas el plazo de 12 a 36 meses, ¿qué pasa?",
+  "opciones": [
+   "Baja la cuota y los intereses",
+   "Baja la cuota, suben los intereses",
+   "Sube la cuota"
+  ],
+  "correcta": 1,
+  "porque": "Cuotas más pequeñas durante más tiempo: **el total pagado sube**. Es la conversación clave con tus estudiantes."
+ },
+ "cierraMomento": false,
+ "conexion": "Fíjate en las primeras barras: al comienzo casi toda la cuota es interés.",
+ "recurso": 10,
+ "total": 16
+}
+</script>
+<script src="../../assets/teacher-training.js?v=ae336b13"></script>
+</body>
+</html>

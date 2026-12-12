@@ -218,9 +218,9 @@
   function Err(msg) { var e = new Error(msg); e.ayuda = msg; return e; }
   var NOMBRES = {
     SUM: 'SUMA', AVERAGE: 'PROMEDIO', COUNT: 'CONTAR', COUNTA: 'CONTARA', IF: 'SI', SUMIF: 'SUMAR.SI', COUNTIF: 'CONTAR.SI',
-    SUMIFS: 'SUMAR.SI.CONJUNTO', COUNTIFS: 'CONTAR.SI.CONJUNTO', ROUND: 'REDONDEAR', FV: 'VF', PMT: 'PAGO', AND: 'Y', OR: 'O'
+    SUMIFS: 'SUMAR.SI.CONJUNTO', COUNTIFS: 'CONTAR.SI.CONJUNTO', ROUND: 'REDONDEAR', FV: 'VF', PMT: 'PAGO', AND: 'Y', OR: 'O', IFS: 'SI.CONJUNTO'
   };
-  function num(v) { if (typeof v === 'number') return v; if (typeof v === 'boolean') return v ? 1 : 0; if (v == null || v === '') return 0; var n = Number(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function num(v) { if (typeof v === 'number') return v; if (typeof v === 'boolean') return v ? 1 : 0; if (v == null || v === '') return 0; var sv = String(v).trim(), pct = /%$/.test(sv), n = Number(sv.replace('%', '').replace(',', '.')); if (pct && !isNaN(n)) return n / 100; return isNaN(n) ? 0 : n; }
   function plano(a) { return Array.isArray(a) ? a : [a]; }
   function cumple(v, crit) {
     var c = String(crit), m = c.match(/^(<=|>=|<>|<|>|=)(.*)$/);
@@ -240,6 +240,7 @@
     'CONTAR': function (x) { return [].concat.apply([], x.map(plano)).filter(function (n) { return typeof n === 'number'; }).length; },
     'CONTARA': function (x) { return [].concat.apply([], x.map(plano)).filter(function (n) { return n != null && n !== ''; }).length; },
     'SI': function (x) { if (x.length < 2) throw Err('SI necesita al menos dos partes: `=SI(prueba;valor_si_verdadero;valor_si_falso)`.'); return (x[0] === true || (typeof x[0] === 'number' && x[0] !== 0)) ? x[1] : (x.length > 2 ? x[2] : false); },
+    'SI.CONJUNTO': function (x) { for (var k = 0; k + 1 < x.length; k += 2) if (x[k] === true || (typeof x[k] === 'number' && x[k] !== 0)) return x[k + 1]; throw Err('Ninguna condición de SI.CONJUNTO se cumple (Excel mostraría #N/A). Revisa cómo está escrito el país.'); },
     'Y': function (x) { return x.every(function (v) { return v === true || (typeof v === 'number' && v !== 0); }); },
     'O': function (x) { return x.some(function (v) { return v === true || (typeof v === 'number' && v !== 0); }); },
     'REDONDEAR': function (x) { var p = Math.pow(10, num(x[1])); return Math.round(num(x[0]) * p) / p; },
@@ -1293,12 +1294,62 @@
     function calc(t) { return TT.formula(t, celda); }
     $('#chk', el).addEventListener('click', function () {
       var txt = $('#cel', el).value.trim(), v;
-      if (!/^=/.test(txt)) return exito(false, 'En Excel una fórmula empieza con **=**. Escríbela así: `' + (d.ejemplo || '=SUMA(B2:B4)') + '`.');
+      if (!/^=/.test(txt)) return exito(false, 'En Excel una fórmula empieza con **=**, por ejemplo `=SUMA(A1:A3)`. Sin ese signo, la hoja la toma como texto.');
       try { v = calc(txt); } catch (e) { return exito(false, e.ayuda || 'No entiendo esa fórmula. Revisa los paréntesis y separa los argumentos con punto y coma (;).'); }
       var ok = typeof d.esperado === 'string' ? String(v).trim().toLowerCase() === d.esperado.toLowerCase() : (typeof v === 'number' && Math.abs(v - d.esperado) < 0.01);
       var mostrado = typeof v === 'number' ? v.toLocaleString('es-CO') : (v === true ? 'VERDADERO' : v === false ? 'FALSO' : String(v));
       exito(ok, (ok ? '' : 'Tu celda da **' + mostrado + '**. ') + (ok ? d.bien : d.mal));
     });
+  };
+
+  /* Practicar · Simulador financiero con deslizadores: interés compuesto o crédito */
+  P.simulador = function (d, root) {
+    var v = {}, resp = false;
+    d.controles.forEach(function (c) { v[c.id] = c.valor; });
+    function pesos(n) { return '$' + Math.round(n).toLocaleString('es-CO'); }
+    function fmtC(c, x) { return c.formato === 'pct' ? String(x).replace('.', ',') + ' %' : c.formato === 'n' ? x + ' ' + (c.unidad || '') : pesos(x); }
+    root.innerHTML = head(d, d.nombre || 'Simulador') + '<div class="tt-body tt-sim">' +
+      '<div class="tt-col tt-sim__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
+      d.controles.map(function (c) { return '<label class="tt-sim__ctl"><span class="tt-sim__lab">' + esc(c.label) + '<b id="o-' + c.id + '"></b></span><input type="range" id="c-' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.paso + '" value="' + c.valor + '"></label>'; }).join('') +
+      (d.formula ? '<p class="tt-small tt-sim__f">' + ico('function', 'font-size:16px') + '<span>' + rt(d.formula) + '</span></p>' : '') +
+      (d.pregunta ? '<div class="tt-sim__q"><p class="tt-sim__qt">' + ico('quiz', 'font-size:17px') + rt(d.pregunta.texto) + '</p><div class="tt-sim__ops">' + d.pregunta.opciones.map(function (o, i) { return '<button type="button" class="tt-sim__op" data-i="' + i + '">' + rt(o) + '</button>'; }).join('') + '</div></div>' : '') +
+      '<div id="sfb" class="tt-feedback" hidden aria-live="polite"></div>' + pausa() + '</div>' +
+      '<div class="tt-col tt-sim__der"><div class="tt-sim__stats" id="sst"></div><div class="tt-sim__graf" id="sgr" aria-hidden="true"></div><p class="tt-small tt-sim__ley" id="sley"></p></div></div>';
+    function calcula() {
+      var barras = [], stats = [], ley = '';
+      if (d.modelo === 'credito') {
+        var m = v.monto, r = v.tasa / 100, n = v.plazo, cuota = r === 0 ? m / n : m * r / (1 - Math.pow(1 + r, -n)), saldo = m, total = cuota * n;
+        for (var k = 1; k <= n; k++) { var int = saldo * r, cap = cuota - int; saldo = Math.max(0, saldo - cap); barras.push([{ v: cap, c: 'b' }, { v: int, c: 'a' }]); }
+        stats = [['Cuota mensual', pesos(cuota)], ['Total pagado', pesos(total)], ['Intereses', pesos(total - m)]];
+        ley = '<i class="a"></i>Intereses <i class="b"></i>Abono a la deuda · una barra por cuota';
+      } else {
+        var c0 = v.capital, t = v.tasa / 100, a = v.anios;
+        for (var y = 1; y <= a; y++) barras.push([{ v: c0 * (1 + t * y), c: 'b', lado: 1 }, { v: c0 * Math.pow(1 + t, y), c: 'a', lado: 1 }]);
+        var comp = c0 * Math.pow(1 + t, a), simp = c0 * (1 + t * a);
+        stats = [['Con interés compuesto', pesos(comp)], ['Con interés simple', pesos(simp)], ['Diferencia', pesos(comp - simp)]];
+        ley = '<i class="a"></i>Interés compuesto <i class="b"></i>Interés simple · una pareja de barras por año';
+      }
+      $('#sst').innerHTML = stats.map(function (x, i) { return '<div class="tt-sim__st' + (i === 0 ? ' pri' : '') + '"><span>' + esc(x[0]) + '</span><b>' + x[1] + '</b></div>'; }).join('');
+      var max = 0; barras.forEach(function (b) { var tot = b[0].lado ? Math.max(b[0].v, b[1].v) : b[0].v + b[1].v; max = Math.max(max, tot); });
+      $('#sgr').innerHTML = barras.map(function (b) {
+        if (b[0].lado) return '<div class="tt-sim__par"><i class="b" style="height:' + (b[0].v / max * 100) + '%"></i><i class="a" style="height:' + (b[1].v / max * 100) + '%"></i></div>';
+        return '<div class="tt-sim__pila"><i class="a" style="height:' + (b[1].v / max * 100) + '%"></i><i class="b" style="height:' + (b[0].v / max * 100) + '%"></i></div>';
+      }).join('');
+      $('#sley').innerHTML = ley;
+    }
+    d.controles.forEach(function (c) {
+      var inp = $('#c-' + c.id), out = $('#o-' + c.id);
+      var pinta = function () { v[c.id] = Number(inp.value); out.textContent = fmtC(c, v[c.id]); calcula(); };
+      inp.addEventListener('input', pinta); out.textContent = fmtC(c, c.valor);
+    });
+    $$('.tt-sim__op', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (resp) return; resp = true; var i = +b.dataset.i, ok = i === d.pregunta.correcta;
+        b.classList.add(ok ? 'is-right' : 'is-wrong'); if (!ok) $$('.tt-sim__op', root)[d.pregunta.correcta].classList.add('is-right');
+        $('.tt-sim__ops').hidden = true; fb($('#sfb'), ok, (ok ? '**Así es.** ' : '**La respuesta es: ' + d.pregunta.opciones[d.pregunta.correcta] + '.** ') + d.pregunta.porque); terminar(d.cierraMomento);
+      });
+    });
+    calcula();
   };
 
   /* Practicar · Tabla dinámica: el docente arma filas, columnas y valores y ve el resumen al instante */

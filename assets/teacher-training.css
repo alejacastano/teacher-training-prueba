@@ -969,6 +969,41 @@ a.tt-btn{text-decoration:none}
 .tt-din__vacio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
 .tt-din__vacio .tt-ilus{max-height:130px;width:auto}
 
+/* Simulador financiero */
+.tt-sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;min-height:0}
+.tt-sim__izq{gap:9px;min-height:0}
+.tt-sim__ctl{display:flex;flex-direction:column;gap:2px}
+.tt-sim__lab{display:flex;justify-content:space-between;font:600 13.5px/18px var(--font-body);color:var(--ink)}
+.tt-sim__lab b{font-family:var(--font-mono);color:var(--curso-oscuro,var(--ink))}
+.tt-sim__ctl input{width:100%;accent-color:var(--curso,var(--entender));height:22px;margin:0}
+.tt-sim__f{display:flex;gap:6px;align-items:center;margin:0}
+.tt-sim__q{background:var(--practicar-tint);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.tt-sim__qt{margin:0;display:flex;gap:6px;align-items:flex-start;font:600 14px/19px var(--font-body);color:var(--practicar-ink)}
+.tt-sim__ops{display:flex;flex-wrap:wrap;gap:6px}
+.tt-sim__op{all:unset;cursor:pointer;box-sizing:border-box;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font:600 13px/17px var(--font-body);color:var(--ink)}
+.tt-sim__op:focus-visible{outline:2px solid var(--curso,var(--entender));outline-offset:2px}
+.tt-sim__op.is-right{border-color:var(--success);background:var(--success-tint)}
+.tt-sim__op.is-wrong{border-color:var(--danger);background:var(--danger-tint)}
+.tt-sim__der{gap:10px;min-height:0}
+.tt-sim__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tt-sim__st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.tt-sim__st span{font:600 11.5px/14px var(--font-body);color:var(--ink-muted)}
+.tt-sim__st b{font:700 17px/22px var(--font-mono);color:var(--ink)}
+.tt-sim__st.pri{background:var(--curso,var(--entender));border-color:transparent}
+.tt-sim__st.pri span,.tt-sim__st.pri b{color:#fff}
+.tt-sim__graf{flex:1;min-height:120px;display:flex;align-items:flex-end;gap:3px;padding:10px 10px 0;background:#fff;border:1px solid var(--line);border-radius:12px;border-bottom:2px solid var(--line)}
+.tt-sim__par{flex:1;height:100%;display:flex;align-items:flex-end;gap:2px}
+.tt-sim__par i,.tt-sim__pila i{display:block;border-radius:3px 3px 0 0;transition:height .2s}
+.tt-sim__par i{flex:1}
+.tt-sim__pila{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.tt-sim__pila i{border-radius:0}.tt-sim__pila i:first-child{border-radius:3px 3px 0 0}
+.tt-sim__graf i.a{background:var(--curso,var(--entender))}
+.tt-sim__graf i.b{background:#b8c2d3}
+.tt-sim__ley{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tt-sim__ley i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.tt-sim__ley i.a{background:var(--curso,var(--entender))}.tt-sim__ley i.b{background:#b8c2d3}
+@media (max-width:860px){.tt-sim__f{display:none}.tt-sim__izq{gap:6px}.tt-sim__st b{font-size:15px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
