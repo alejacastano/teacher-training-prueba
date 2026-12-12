@@ -54,12 +54,34 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc__item{padding:3px 8px;font-size:13px;line-height:17px}.cc__dot{width:18px;height:18px;font-size:10px}
 .cc__nav{padding:8px 12px 10px}.cc__btn{min-height:38px}
 .cc__cab{padding:10px 18px 4px}.cc__menu{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin:0 0 6px -4px;padding:3px 10px 3px 6px;border-radius:999px;font:600 12px/16px var(--font-body);color:#fff;background:rgba(255,255,255,.12)}.cc__menu:hover{background:rgba(255,255,255,.22)}.cc__menu:focus-visible{outline:2px solid var(--dt-evaluar)}.cc__menu .tt-icon{font-size:16px}.cc__grupo{margin:4px 0 0}.cc__item{padding:2px 8px;line-height:16px}.cc__dot{width:17px;height:17px}.cc__nav{padding:6px 12px 10px}.cc__btn{min-height:36px}
+
+/* Ruta plegable: una franja delgada deja casi toda la pantalla al recurso */
+.cc{transition:grid-template-columns .25s ease}
+.cc__pliega{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);z-index:3}
+.cc__pliega:hover{background:rgba(255,255,255,.24)}.cc__pliega:focus-visible{outline:2px solid var(--dt-evaluar)}
+.cc__pliega .tt-icon{font-size:20px}
+.cc__cab{padding-right:48px}
+.cc__mini{display:none}
+.cc.plegado{grid-template-columns:64px minmax(0,1fr)!important}
+.cc.plegado .cc__cab{padding:48px 6px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cc.plegado .cc__cab>*:not(.cc__menu):not(.cc__mini){display:none}
+.cc.plegado .cc__pliega{left:16px;right:auto}
+.cc.plegado .cc__menu{margin:0;padding:6px;font-size:0;gap:0}
+.cc.plegado .cc__menu .tt-icon{font-size:20px}
+.cc.plegado .cc__mini{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 18px/1 var(--font-display);color:#fff;text-align:center}
+.cc.plegado .cc__mini small{font:600 11px/14px var(--font-body);color:#b9c7e2}
+.cc.plegado .cc__mini i{display:block;width:6px;height:120px;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.cc.plegado .cc__mini i b{position:absolute;left:0;right:0;top:0;background:var(--dt-prototipar);border-radius:3px;transition:height .4s}
+.cc.plegado .cc__lista,.cc.plegado .cc__nota{display:none}
+.cc.plegado .cc__nav{margin-top:auto;flex-direction:column;align-items:center;padding:8px 10px 12px}
+.cc.plegado .cc__btn{flex:0 0 44px;width:44px;min-height:44px;padding:0}
+.cc.plegado #sigtxt{display:none}
 </style>
 </head>
 <body>
 <div class="cc">
- <nav class="cc__lado" aria-label="Ruta del capítulo">
-  <div class="cc__cab"><button type="button" class="cc__menu" id="vmenu" hidden><span class="tt-icon" aria-hidden="true">arrow_back</span>Menú de capítulos</button><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
+ <nav class="cc__lado" aria-label="Ruta del capítulo"><button type="button" class="cc__pliega" id="pliega" aria-expanded="true" title="Ocultar la ruta"><span class="tt-icon" aria-hidden="true">left_panel_close</span></button>
+  <div class="cc__cab"><button type="button" class="cc__menu" id="vmenu" hidden><span class="tt-icon" aria-hidden="true">arrow_back</span>Menú de capítulos</button><p class="cc__mini" id="mini" aria-hidden="true"></p><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
    <div class="cc__prog"><div class="cc__barra"><i id="barra"></i></div><span id="cuenta"></span></div></div>
   <div class="cc__lista" id="lista"></div>
   <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
@@ -101,6 +123,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('barra').style.width = Math.round(n / total * 100) + '%'; $('cuenta').textContent = n + ' de ' + total;
   }
   var actual = -1;
+  /* Ruta plegable: se oculta sola al empezar el capítulo; el docente puede abrirla o cerrarla cuando quiera */
+  var PL = 'tt:' + D.curso + ':ruta', manual = null; try { manual = localStorage.getItem(PL); } catch (e) {}
+  function plegar(si, recordar) {
+    document.querySelector('.cc').classList.toggle('plegado', si);
+    $('pliega').setAttribute('aria-expanded', si ? 'false' : 'true');
+    $('pliega').title = si ? 'Mostrar la ruta del capítulo' : 'Ocultar la ruta';
+    $('pliega').querySelector('.tt-icon').textContent = si ? 'left_panel_open' : 'left_panel_close';
+    if (recordar) { manual = si ? 'oculta' : 'visible'; try { localStorage.setItem(PL, manual); } catch (e) {} }
+  }
+  $('pliega').addEventListener('click', function () { plegar(!document.querySelector('.cc').classList.contains('plegado'), true); });
+  function mini() {
+    var total = P.length - (D.sinNumero ? 0 : 1), n = D.sinNumero ? actual + 1 : actual, h = hechos().filter(function (x) { return x > 0; }).length;
+    $('mini').innerHTML = (actual === 0 && !D.sinNumero ? '<span class="tt-icon" style="font-size:20px">flag</span>' : n) + '<small>de ' + total + '</small><i><b style="height:' + Math.round(h / Math.max(1, total) * 100) + '%"></b></i>';
+  }
+
   function ir(i, foco) {
     i = Math.max(0, Math.min(P.length - 1, i)); if (i === actual) return; actual = i;
     var m = $('marco'); m.classList.add('sale');
@@ -112,7 +149,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
-    pintar();
+    if (manual === null) plegar(i > 0, false); else plegar(manual === 'oculta', false);
+    pintar(); mini();
   }
   /* La ruta dentro de la portada también navega: sus recursos se vuelven clicables */
   function escucharRuta() {
@@ -131,7 +169,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   $('ant').addEventListener('click', function () { ir(actual - 1); });
   $('sig').addEventListener('click', function () { if (SHELL && actual === P.length - 1) SHELL.menu(); else ir(actual + 1); });
   addEventListener('storage', function (e) { if (e.key === KEY) pintar(); });
-  setInterval(pintar, 2500);
+  setInterval(function () { pintar(); mini(); }, 2500);
   var inicio = 0; try { var h = location.hash.match(/^#r(\d+)/); inicio = h ? +h[1] : (+localStorage.getItem(POS) || 0); } catch (e) {}
   ir(inicio);
 })();

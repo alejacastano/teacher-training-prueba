@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=d91c9438">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=8ebb4f2f">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
 .cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
@@ -53,13 +53,35 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc__lista{padding-top:0;padding-bottom:0}.cc__grupo{margin:5px 0 0;font-size:10.5px;line-height:14px}
 .cc__item{padding:3px 8px;font-size:13px;line-height:17px}.cc__dot{width:18px;height:18px;font-size:10px}
 .cc__nav{padding:8px 12px 10px}.cc__btn{min-height:38px}
-.cc__cab{padding:10px 18px 4px}.cc__grupo{margin:4px 0 0}.cc__item{padding:2px 8px;line-height:16px}.cc__dot{width:17px;height:17px}.cc__nav{padding:6px 12px 10px}.cc__btn{min-height:36px}
+.cc__cab{padding:10px 18px 4px}.cc__menu{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin:0 0 6px -4px;padding:3px 10px 3px 6px;border-radius:999px;font:600 12px/16px var(--font-body);color:#fff;background:rgba(255,255,255,.12)}.cc__menu:hover{background:rgba(255,255,255,.22)}.cc__menu:focus-visible{outline:2px solid var(--dt-evaluar)}.cc__menu .tt-icon{font-size:16px}.cc__grupo{margin:4px 0 0}.cc__item{padding:2px 8px;line-height:16px}.cc__dot{width:17px;height:17px}.cc__nav{padding:6px 12px 10px}.cc__btn{min-height:36px}
+
+/* Ruta plegable: una franja delgada deja casi toda la pantalla al recurso */
+.cc{transition:grid-template-columns .25s ease}
+.cc__pliega{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);z-index:3}
+.cc__pliega:hover{background:rgba(255,255,255,.24)}.cc__pliega:focus-visible{outline:2px solid var(--dt-evaluar)}
+.cc__pliega .tt-icon{font-size:20px}
+.cc__cab{padding-right:48px}
+.cc__mini{display:none}
+.cc.plegado{grid-template-columns:64px minmax(0,1fr)!important}
+.cc.plegado .cc__cab{padding:48px 6px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cc.plegado .cc__cab>*:not(.cc__menu):not(.cc__mini){display:none}
+.cc.plegado .cc__pliega{left:16px;right:auto}
+.cc.plegado .cc__menu{margin:0;padding:6px;font-size:0;gap:0}
+.cc.plegado .cc__menu .tt-icon{font-size:20px}
+.cc.plegado .cc__mini{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 18px/1 var(--font-display);color:#fff;text-align:center}
+.cc.plegado .cc__mini small{font:600 11px/14px var(--font-body);color:#b9c7e2}
+.cc.plegado .cc__mini i{display:block;width:6px;height:120px;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.cc.plegado .cc__mini i b{position:absolute;left:0;right:0;top:0;background:var(--dt-prototipar);border-radius:3px;transition:height .4s}
+.cc.plegado .cc__lista,.cc.plegado .cc__nota{display:none}
+.cc.plegado .cc__nav{margin-top:auto;flex-direction:column;align-items:center;padding:8px 10px 12px}
+.cc.plegado .cc__btn{flex:0 0 44px;width:44px;min-height:44px;padding:0}
+.cc.plegado #sigtxt{display:none}
 </style>
 </head>
 <body>
 <div class="cc">
- <nav class="cc__lado" aria-label="Ruta del capítulo">
-  <div class="cc__cab"><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
+ <nav class="cc__lado" aria-label="Ruta del capítulo"><button type="button" class="cc__pliega" id="pliega" aria-expanded="true" title="Ocultar la ruta"><span class="tt-icon" aria-hidden="true">left_panel_close</span></button>
+  <div class="cc__cab"><button type="button" class="cc__menu" id="vmenu" hidden><span class="tt-icon" aria-hidden="true">arrow_back</span>Menú de capítulos</button><p class="cc__mini" id="mini" aria-hidden="true"></p><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
    <div class="cc__prog"><div class="cc__barra"><i id="barra"></i></div><span id="cuenta"></span></div></div>
   <div class="cc__lista" id="lista"></div>
   <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
@@ -67,11 +89,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
  </nav>
  <main class="cc__vista" id="vista"><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe></main>
 </div>
-<script type="application/json" id="cc-datos">{"curso": "python1-aru-flota", "cursoNombre": "Python Nivel 1", "capitulo": 2, "nombre": "Condicionales", "fase": "3 · Idear", "pregunta": "¿Por qué mi programa responde siempre lo mismo?", "stem": false, "pasos": [{"f": "01-portada.html", "n": "Bienvenida", "m": "inicio", "t": ""}, {"f": "02-podcast.html", "n": "Podcast", "m": "entender", "t": ""}, {"f": "03-infografia.html", "n": "Hoja de ruta", "m": "entender", "t": ""}, {"f": "04-mapa-interactivo.html", "n": "Mapa interactivo", "m": "entender", "t": ""}, {"f": "05-tarjetas.html", "n": "Tarjetas de memoria", "m": "fijar", "t": ""}, {"f": "06-quiz-rapido.html", "n": "Quiz rápido", "m": "fijar", "t": ""}, {"f": "07-ejemplo-resuelto.html", "n": "Ejemplo resuelto", "m": "practicar", "t": ""}, {"f": "08-reto.html", "n": "Reto del curso", "m": "practicar", "t": ""}, {"f": "09-error-y-pregunta.html", "n": "Error típico y pregunta", "m": "mediar", "t": ""}, {"f": "10-comunidad.html", "n": "Comunidad", "m": "mediar", "t": ""}, {"f": "11-para-tu-clase.html", "n": "Para tu clase", "m": "mediar", "t": ""}, {"f": "12-reto-integrador.html", "n": "Reto integrador", "m": "practicar", "t": "", "g": "Reto integrador"}, {"f": "13-cierre.html", "n": "Cierre del capítulo", "m": "kay", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "evaluar": ["5 · Evaluar", "task_alt"]}}</script>
+<script type="application/json" id="cc-datos">{"curso": "python1-aru-flota", "cursoNombre": "Python Nivel 1", "capitulo": 2, "nombre": "Condicionales", "fase": "3 · Idear", "pregunta": "¿Por qué mi programa responde siempre lo mismo?", "stem": false, "pasos": [{"f": "01-portada.html", "n": "Bienvenida", "m": "inicio", "t": ""}, {"f": "02-podcast.html", "n": "Podcast", "m": "entender", "t": ""}, {"f": "03-infografia.html", "n": "Hoja de ruta", "m": "entender", "t": ""}, {"f": "04-mapa-interactivo.html", "n": "Mapa interactivo", "m": "entender", "t": ""}, {"f": "05-tarjetas.html", "n": "Tarjetas de memoria", "m": "fijar", "t": ""}, {"f": "06-quiz-rapido.html", "n": "Quiz rápido", "m": "fijar", "t": ""}, {"f": "07-ejemplo-resuelto.html", "n": "Ejemplo resuelto", "m": "practicar", "t": ""}, {"f": "08-reto.html", "n": "Reto del curso", "m": "practicar", "t": ""}, {"f": "09-error-y-pregunta.html", "n": "Error típico y pregunta", "m": "mediar", "t": ""}, {"f": "10-comunidad.html", "n": "Comunidad", "m": "mediar", "t": ""}, {"f": "11-para-tu-clase.html", "n": "Para tu clase", "m": "mediar", "t": ""}, {"f": "12-reto-integrador.html", "n": "Reto integrador", "m": "practicar", "t": "", "g": "Reto integrador"}, {"f": "13-cierre.html", "n": "Cierre del capítulo", "m": "kay", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "idear": ["3 · Idear", "lightbulb"], "prototipar": ["4 · Prototipar", "construction"], "evaluar": ["5 · Evaluar", "task_alt"]}}</script>
 <script>
 (function () {
   var D = JSON.parse(document.getElementById('cc-datos').textContent), P = D.pasos;
   var COL = { entender: 'var(--entender)', fijar: 'var(--fijar)', practicar: 'var(--practicar)', mediar: '#8fa3c9', kay: 'var(--dt-evaluar)', inicio: 'var(--dt-idear)', empatizar: 'var(--dt-empatizar)', definir: 'var(--dt-definir)', evaluar: 'var(--dt-evaluar)' };
+  var SHELL = null; try { if (window.parent !== window && window.parent.TT_CAPITULOS) SHELL = window.parent.TT_CAPITULOS; } catch (e) {}
+  if (SHELL) { document.getElementById('vmenu').hidden = false; document.getElementById('vmenu').addEventListener('click', function () { SHELL.menu(); }); }
   var KEY = 'tt:' + D.curso + ':c' + D.capitulo, POS = 'tt:' + D.curso + ':c' + D.capitulo + ':pos';
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -99,6 +123,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('barra').style.width = Math.round(n / total * 100) + '%'; $('cuenta').textContent = n + ' de ' + total;
   }
   var actual = -1;
+  /* Ruta plegable: se oculta sola al empezar el capítulo; el docente puede abrirla o cerrarla cuando quiera */
+  var PL = 'tt:' + D.curso + ':ruta', manual = null; try { manual = localStorage.getItem(PL); } catch (e) {}
+  function plegar(si, recordar) {
+    document.querySelector('.cc').classList.toggle('plegado', si);
+    $('pliega').setAttribute('aria-expanded', si ? 'false' : 'true');
+    $('pliega').title = si ? 'Mostrar la ruta del capítulo' : 'Ocultar la ruta';
+    $('pliega').querySelector('.tt-icon').textContent = si ? 'left_panel_open' : 'left_panel_close';
+    if (recordar) { manual = si ? 'oculta' : 'visible'; try { localStorage.setItem(PL, manual); } catch (e) {} }
+  }
+  $('pliega').addEventListener('click', function () { plegar(!document.querySelector('.cc').classList.contains('plegado'), true); });
+  function mini() {
+    var total = P.length - (D.sinNumero ? 0 : 1), n = D.sinNumero ? actual + 1 : actual, h = hechos().filter(function (x) { return x > 0; }).length;
+    $('mini').innerHTML = (actual === 0 && !D.sinNumero ? '<span class="tt-icon" style="font-size:20px">flag</span>' : n) + '<small>de ' + total + '</small><i><b style="height:' + Math.round(h / Math.max(1, total) * 100) + '%"></b></i>';
+  }
+
   function ir(i, foco) {
     i = Math.max(0, Math.min(P.length - 1, i)); if (i === actual) return; actual = i;
     var m = $('marco'); m.classList.add('sale');
@@ -106,11 +145,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     m.onload = function () { m.classList.remove('sale'); escucharRuta(); };
     botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     botones[i].scrollIntoView({ block: 'nearest' });
-    $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1;
-    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (D.sinNumero ? 'Listo' : 'Fin del capítulo') : 'Siguiente');
+    $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1 && !SHELL;
+    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
-    pintar();
+    if (manual === null) plegar(i > 0, false); else plegar(manual === 'oculta', false);
+    pintar(); mini();
   }
   /* La ruta dentro de la portada también navega: sus recursos se vuelven clicables */
   function escucharRuta() {
@@ -127,9 +167,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   }
   botones.forEach(function (b, i) { b.addEventListener('click', function () { ir(i); }); });
   $('ant').addEventListener('click', function () { ir(actual - 1); });
-  $('sig').addEventListener('click', function () { ir(actual + 1); });
+  $('sig').addEventListener('click', function () { if (SHELL && actual === P.length - 1) SHELL.menu(); else ir(actual + 1); });
   addEventListener('storage', function (e) { if (e.key === KEY) pintar(); });
-  setInterval(pintar, 2500);
+  setInterval(function () { pintar(); mini(); }, 2500);
   var inicio = 0; try { var h = location.hash.match(/^#r(\d+)/); inicio = h ? +h[1] : (+localStorage.getItem(POS) || 0); } catch (e) {}
   ir(inicio);
 })();
