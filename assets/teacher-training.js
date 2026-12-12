@@ -466,7 +466,7 @@
       }
       return out;
     }
-    root.classList.add('es-menu'); if (d.conceptos) root.classList.add('con-menu');
+    root.classList.add('es-menu'); if (d.conceptos || caps.length >= 6) root.classList.add('con-menu');
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Capítulos') +
       '<div class="tt-row" style="justify-content:space-between;align-items:center"><h2 class="tt-menu2__h">Elige por dónde empezar</h2>' + tira + '</div>' +
       (d.conceptos ? '<div class="tt-menu2__con" role="group" aria-label="Buscar por concepto"><span class="tt-menu2__conl">' + ico('search', 'font-size:17px') + '<span class="tt-menu2__conlt">Por concepto</span></span><button type="button" class="tt-menu2__chip tt-menu2__todos" aria-pressed="true" data-k="">' + ico('apps', 'font-size:16px') + 'Todos</button>' + d.conceptos.map(function (k) { return '<button type="button" class="tt-menu2__chip" aria-pressed="false" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
