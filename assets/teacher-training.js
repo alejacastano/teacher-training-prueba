@@ -451,7 +451,8 @@
   };
   P.menu = function (d, root) {
     var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' }, qs = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
-    var nav = qs.get('nav') || d.nav || '', prueba = qs.get('prueba') !== null;
+    var nav = qs.get('nav') || d.nav || '', prueba = qs.get('prueba') !== null, enCapitulos = false;
+    try { enCapitulos = window.parent !== window && !!window.parent.TT_CAPITULOS; } catch (e) {}
     var FN = [['empatizar', 'Empatizar'], ['definir', 'Definir'], ['idear', 'Idear'], ['prototipar', 'Prototipar'], ['evaluar', 'Evaluar']];
     var tira = '<ol class="tt-menu2__fases" aria-label="Etapas del curso">' + FN.map(function (f, k) { var on = f[0] === 'idear' || f[0] === 'prototipar'; return '<li class="' + (on ? 'on' : '') + '" style="--f:var(--dt-' + f[0] + ')"><b>' + (k + 1) + '</b>' + f[1] + '</li>'; }).join('') + '</ol>';
     function bandas() {
@@ -478,7 +479,7 @@
           '<div class="tt-menu2__body"><h3>' + esc(c.titulo) + '</h3><p class="tt-menu2__ses">' + esc(c.sesiones) + '</p>' +
           (c.pregunta ? '<p class="tt-menu2__q">' + esc(c.pregunta) + '</p>' : '') + (d.conceptos ? '<p class="tt-menu2__ses2" hidden></p>' : '') +
           '<div class="tt-progreso" title="' + pc + ' %"><div style="width:' + pc + '%"></div></div>' +
-          '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>' + (href ? 'Ir al capítulo ' + ico('arrow_forward', 'font-size:15px') : 'Página ' + pag + ' ' + ico('arrow_upward', 'font-size:15px')) + '</strong></div></div></' + (href ? 'a' : 'article') + '>';
+          '<div class="tt-menu2__meta"><span>' + ico('schedule', 'font-size:16px') + ' ≈ ' + c.min + ' min</span><strong>' + (href || enCapitulos ? 'Abrir capítulo ' + ico('arrow_forward', 'font-size:15px') : 'Página ' + pag + ' ' + ico('arrow_upward', 'font-size:15px')) + '</strong></div></div></' + (href ? 'a' : 'article') + '>';
       }).join('') + '</div>' + (prueba ? '<p class="tt-menu2__prueba" id="mprueba">Modo prueba · ' + (nav ? 'enlace a la página de Arukay' : 'sin enlace: solo aviso a Arukay') + '</p>' : '');
     /* Entrada por conceptos: al elegir uno se resaltan los capítulos donde aparece y sus sesiones */
     if (d.conceptos) [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (b) {
@@ -500,6 +501,7 @@
     [].forEach.call(root.querySelectorAll('[data-cap]'), function (el) {
       function ir(ev) {
         var cap = +el.getAttribute('data-cap'), pag = +el.getAttribute('data-pag');
+        if (enCapitulos) { try { window.parent.TT_CAPITULOS.abrir(cap); } catch (e) {} return; }
         try { parent.postMessage({ tipo: 'tt-ir-capitulo', curso: d.curso, capitulo: cap, pagina: pag }, '*'); } catch (e) {}
         var m = $('#mprueba'); if (m) m.textContent = 'Modo prueba · tocaste el capítulo ' + cap + (el.tagName === 'A' ? ': abriendo la página ' + pag + ' de Arukay…' : ': aviso enviado; si no cambia, toca el número ' + pag + ' arriba.');
         if (el.tagName !== 'A' && ev.type === 'keydown') ev.preventDefault();

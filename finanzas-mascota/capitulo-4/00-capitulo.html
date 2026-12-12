@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=ae336b13"><style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=8ebb4f2f"><style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
 .cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
@@ -53,13 +53,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc__lista{padding-top:0;padding-bottom:0}.cc__grupo{margin:5px 0 0;font-size:10.5px;line-height:14px}
 .cc__item{padding:3px 8px;font-size:13px;line-height:17px}.cc__dot{width:18px;height:18px;font-size:10px}
 .cc__nav{padding:8px 12px 10px}.cc__btn{min-height:38px}
-.cc__cab{padding:10px 18px 4px}.cc__grupo{margin:4px 0 0}.cc__item{padding:2px 8px;line-height:16px}.cc__dot{width:17px;height:17px}.cc__nav{padding:6px 12px 10px}.cc__btn{min-height:36px}
+.cc__cab{padding:10px 18px 4px}.cc__menu{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin:0 0 6px -4px;padding:3px 10px 3px 6px;border-radius:999px;font:600 12px/16px var(--font-body);color:#fff;background:rgba(255,255,255,.12)}.cc__menu:hover{background:rgba(255,255,255,.22)}.cc__menu:focus-visible{outline:2px solid var(--dt-evaluar)}.cc__menu .tt-icon{font-size:16px}.cc__grupo{margin:4px 0 0}.cc__item{padding:2px 8px;line-height:16px}.cc__dot{width:17px;height:17px}.cc__nav{padding:6px 12px 10px}.cc__btn{min-height:36px}
 </style>
 </head>
 <body>
 <div class="cc">
  <nav class="cc__lado" aria-label="Ruta del capítulo">
-  <div class="cc__cab"><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
+  <div class="cc__cab"><button type="button" class="cc__menu" id="vmenu" hidden><span class="tt-icon" aria-hidden="true">arrow_back</span>Menú de capítulos</button><p class="cc__cap" id="cap"></p><h1 class="cc__tit" id="tit"></h1>
    <div class="cc__prog"><div class="cc__barra"><i id="barra"></i></div><span id="cuenta"></span></div></div>
   <div class="cc__lista" id="lista"></div>
   <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
@@ -72,6 +72,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 (function () {
   var D = JSON.parse(document.getElementById('cc-datos').textContent), P = D.pasos;
   var COL = { entender: 'var(--entender)', fijar: 'var(--fijar)', practicar: 'var(--practicar)', mediar: '#8fa3c9', kay: 'var(--dt-evaluar)', inicio: 'var(--dt-idear)', empatizar: 'var(--dt-empatizar)', definir: 'var(--dt-definir)', evaluar: 'var(--dt-evaluar)' };
+  var SHELL = null; try { if (window.parent !== window && window.parent.TT_CAPITULOS) SHELL = window.parent.TT_CAPITULOS; } catch (e) {}
+  if (SHELL) { document.getElementById('vmenu').hidden = false; document.getElementById('vmenu').addEventListener('click', function () { SHELL.menu(); }); }
   var KEY = 'tt:' + D.curso + ':c' + D.capitulo, POS = 'tt:' + D.curso + ':c' + D.capitulo + ':pos';
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -106,8 +108,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     m.onload = function () { m.classList.remove('sale'); escucharRuta(); };
     botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     botones[i].scrollIntoView({ block: 'nearest' });
-    $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1;
-    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (D.sinNumero ? 'Listo' : 'Fin del capítulo') : 'Siguiente');
+    $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1 && !SHELL;
+    $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
     pintar();
@@ -127,7 +129,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   }
   botones.forEach(function (b, i) { b.addEventListener('click', function () { ir(i); }); });
   $('ant').addEventListener('click', function () { ir(actual - 1); });
-  $('sig').addEventListener('click', function () { ir(actual + 1); });
+  $('sig').addEventListener('click', function () { if (SHELL && actual === P.length - 1) SHELL.menu(); else ir(actual + 1); });
   addEventListener('storage', function (e) { if (e.key === KEY) pintar(); });
   setInterval(pintar, 2500);
   var inicio = 0; try { var h = location.hash.match(/^#r(\d+)/); inicio = h ? +h[1] : (+localStorage.getItem(POS) || 0); } catch (e) {}
