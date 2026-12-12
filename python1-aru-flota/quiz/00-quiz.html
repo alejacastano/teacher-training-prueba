@@ -76,6 +76,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc.plegado .cc__nav{margin-top:auto;flex-direction:column;align-items:center;padding:8px 10px 12px}
 .cc.plegado .cc__btn{flex:0 0 44px;width:44px;min-height:44px;padding:0}
 .cc.plegado #sigtxt{display:none}
+.cc__aviso{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;margin:0;display:flex;align-items:center;gap:10px;max-width:min(560px,90%);padding:12px 18px;border-radius:14px;background:var(--marino);color:#fff;font:600 14.5px/20px var(--font-body);box-shadow:0 8px 24px rgba(15,30,61,.25)}.cc__aviso .tt-icon{color:var(--dt-prototipar);font-size:22px}.cc__aviso[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -87,9 +88,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
    <button class="cc__btn cc__btn--sig" id="sig" type="button"><span id="sigtxt">Siguiente</span><span class="tt-icon" aria-hidden="true">arrow_forward</span></button></div>
  </nav>
- <main class="cc__vista" id="vista"><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe></main>
+ <main class="cc__vista" id="vista"><p class="cc__aviso" id="aviso" role="status" hidden></p><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe></main>
 </div>
-<script type="application/json" id="cc-datos">{"curso": "python1-aru-flota", "cursoNombre": "Python Nivel 1", "capitulo": 0, "nombre": "Quiz", "fase": "5 · Evaluar", "pregunta": "", "stem": false, "pasos": [{"f": "00-tu-frase.html", "n": "Vuelve a tu frase", "m": "evaluar", "t": ""}, {"f": "01-intro.html", "n": "quizintro", "m": "evaluar", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "idear": ["3 · Idear", "lightbulb"], "prototipar": ["4 · Prototipar", "construction"], "evaluar": ["5 · Evaluar", "task_alt"]}, "sinNumero": true}</script>
+<script type="application/json" id="cc-datos">{"curso": "python1-aru-flota", "cursoNombre": "Python Nivel 1", "capitulo": 0, "nombre": "Quiz", "fase": "5 · Evaluar", "pregunta": "", "stem": false, "pasos": [{"f": "00-tu-frase.html", "n": "Vuelve a tu frase", "m": "evaluar", "t": ""}, {"f": "01-intro.html", "n": "quizintro", "m": "evaluar", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "idear": ["3 · Idear", "lightbulb"], "prototipar": ["4 · Prototipar", "construction"], "evaluar": ["5 · Evaluar", "task_alt"]}, "sinNumero": true, "alTerminar": "¡Listo! Responde la evaluación aquí abajo, en esta misma pestaña de **Quiz**."}</script>
 <script>
 (function () {
   var D = JSON.parse(document.getElementById('cc-datos').textContent), P = D.pasos;
@@ -145,7 +146,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     m.onload = function () { m.classList.remove('sale'); escucharRuta(); };
     botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     botones[i].scrollIntoView({ block: 'nearest' });
-    $('ant').disabled = i === 0; $('sig').disabled = i === P.length - 1 && !SHELL;
+    $('ant').disabled = i === 0; $('sig').disabled = false;
     $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
@@ -167,7 +168,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   }
   botones.forEach(function (b, i) { b.addEventListener('click', function () { ir(i); }); });
   $('ant').addEventListener('click', function () { ir(actual - 1); });
-  $('sig').addEventListener('click', function () { if (SHELL && actual === P.length - 1) SHELL.menu(); else ir(actual + 1); });
+  function avisar() {
+    var a = $('aviso'); a.innerHTML = '<span class="tt-icon" aria-hidden="true">task_alt</span><span>' + esc(D.alTerminar || '¡Listo! Sigue con la siguiente pestaña o página de Arukay, en la barra de arriba.').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') + '</span>';
+    a.hidden = false; clearTimeout(a._t); a._t = setTimeout(function () { a.hidden = true; }, 7000);
+  }
+  $('sig').addEventListener('click', function () { if (actual === P.length - 1) { if (SHELL) SHELL.menu(); else avisar(); } else ir(actual + 1); });
   addEventListener('storage', function (e) { if (e.key === KEY) pintar(); });
   setInterval(function () { pintar(); mini(); }, 2500);
   var inicio = 0; try { var h = location.hash.match(/^#r(\d+)/); inicio = h ? +h[1] : (+localStorage.getItem(POS) || 0); } catch (e) {}
