@@ -48,6 +48,7 @@
   TT.init = function (c) {
     cfg = c;
     if (c.recurso) { var s = load(c); s.last = c.recurso; save(c, s); }
+    if (TT._pendiente) { TT._pendiente = false; TT.complete(); }
     paintDone();
     mobileNotice();
     reportHeight();
@@ -56,7 +57,7 @@
 
   /* Llamar cuando el docente termina la actividad del recurso. */
   TT.complete = function () {
-    if (!cfg || !cfg.recurso) return;
+    if (!cfg || !cfg.recurso) { TT._pendiente = true; return; } /* se llamó antes de init: se guarda al iniciar */
     var s = load(cfg);
     if (s.done.indexOf(cfg.recurso) < 0) s.done.push(cfg.recurso);
     save(cfg, s);

@@ -1411,3 +1411,27 @@ html[data-momento="evaluar"] .tt-guia__globo{background:#e4f4fc;border-color:#bf
 .aru-abajo .tt-aruf--cab{position:fixed;left:clamp(14px,2vw,40px);bottom:8px;margin:0;z-index:20}
 .aru-abajo .tt-aruf--cab .tt-aruf__globo{top:auto;bottom:10px;left:82px;transform-origin:left bottom}
 .aru-mini .tt-aruf--cab{transform:scale(.55);transform-origin:left bottom;opacity:.85}
+
+/* ===== Pruebas por dispositivo (13 dic): ajustes para pantallas muy anchas y marcos angostos ===== */
+/* iMac y monitores grandes: el contenido no se estira más allá de 1480 px; queda centrado */
+body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480px;margin-left:auto;margin-right:auto}
+/* Sesiones en profundidad: modo compacto también entre 980 y 1040 px */
+@media (max-width:1040px){.tt-carp__grid{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px}.tt-carp__ilus{height:58px}.tt-carp__nav{gap:4px}.tt-carp__nav button{min-height:38px;padding:4px 8px}.tt-carp__nav button span{font-size:12.5px}.tt-carp__idea{font-size:14px}.tt-carp__pasos,.tt-carp__fichas span,.tt-carp__notas p:last-child{font-size:12.5px}.tt-carp__pan{padding:12px 14px;gap:7px}}
+/* Infografía con bloques: bloques más compactos en marcos medianos */
+@media (max-width:1100px){.tt-ig__v .tt-bloque{font-size:12px;padding:4px 8px;min-height:0}}
+/* Marcos angostos (iPad vertical dentro de Arukay) */
+@media (max-width:760px){
+  .tt-com__caras img:nth-child(n+5){display:none}
+  .tt-ccap__vis{display:none}
+  .tt-ce__tab{font-size:12.5px;gap:4px;padding:0 6px;min-width:0;white-space:normal;line-height:1.15;text-align:center}
+  .tt-ce__tab .tt-icon{display:none}
+  .tt-sim__st{min-width:0;overflow-wrap:anywhere}
+  .tt-sim__stats{gap:6px}
+  .tt-hoja{max-width:100%;overflow-x:auto}
+  .tt-car__grid{grid-template-columns:minmax(0,1fr)!important}
+  .tt-car__grid>:first-child{min-height:300px}
+}
+@media (max-width:760px){.tt-hoja{max-width:calc(100vw - 56px)}}
+@media (max-width:620px){.tt-caso__student .tt-hoja,.tt-hoja{font-size:12px}.tt-hoja td,.tt-hoja th{padding:4px 6px!important}.tt-body>.tt-col{min-width:0}}
+@media (max-width:760px){.tt-body>*,.tt-body>*>*{min-width:0}.tt-hoja{max-width:100%}}
+@media (max-width:640px){.tt-body:has(.tt-hoja){display:flex!important;flex-direction:column}.tt-body:has(.tt-hoja)>*{width:100%}}
