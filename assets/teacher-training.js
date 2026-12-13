@@ -805,13 +805,13 @@
     var hechos = 0;
     var items = d.logros.map(function (l) {
       var pr = TT.progress({ curso: d.curso, capitulo: l.capitulo }, new Array(l.recursos || 9)), ok = pr.hechos >= pr.total; if (ok) hechos++;
-      return '<li class="' + (ok ? 'ok' : '') + '">' + ico(ok ? 'check_circle' : 'radio_button_unchecked') + '<span>' + rt(l.texto) + '<small>Capítulo ' + l.capitulo + (ok ? '' : ' · pendiente, página ' + (l.capitulo + 1)) + '</small></span></li>';
+      return '<li class="' + (ok ? 'ok' : '') + '">' + ico(ok ? 'check_circle' : 'radio_button_unchecked') + '<span>' + rt(l.texto) + '<small>Capítulo ' + l.capitulo + (ok ? '' : d.sinPaginas ? ' · pendiente' : ' · pendiente, página ' + (l.capitulo + 1)) + '</small></span></li>';
     }).join('');
     var todos = hechos === d.logros.length, faltan = d.logros.length - hechos;
     root.classList.add('es-cierrecaps');
     root.innerHTML = head(d, d.nombre || 'Cierre de los capítulos') + '<div class="tt-body tt-cierre">' +
       '<div class="tt-cierre__izq"><p class="tt-eyebrow" style="margin:0">' + esc(d.cursoNombre) + ' · ' + hechos + ' de ' + d.logros.length + ' capítulos</p>' +
-      '<h2 class="tt-cierre__h">' + (todos ? rt(d.titulo) : hechos === 0 ? 'Este es su punto de llegada' : 'Vas muy bien: te ' + (faltan === 1 ? 'falta 1 capítulo' : 'faltan ' + faltan + ' capítulos')) + '</h2>' +
+      '<h2 class="tt-cierre__h">' + (todos ? rt(d.titulo) : hechos === 0 ? 'Este es tu punto de llegada' : 'Vas muy bien: te ' + (faltan === 1 ? 'falta 1 capítulo' : 'faltan ' + faltan + ' capítulos')) + '</h2>' +
       '<p class="tt-cierre__sub">' + (todos ? rt(d.texto) : hechos === 0 ? 'Al completar los capítulos, tendrás:' : 'Esto es lo que ya tienes. Retoma los capítulos pendientes desde la página indicada.') + '</p>' +
       '<ul class="tt-cierre__lista">' + items + '</ul>' +
       (todos ? '<p class="tt-cierre__sello">' + ico('workspace_premium') + rt(d.sello) + '</p>' : '') + '</div>' +
