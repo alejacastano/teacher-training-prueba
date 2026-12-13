@@ -473,6 +473,7 @@
     var b = $('.tt-play', root); if (b) b.addEventListener('click', function () { terminar(); });
   };
   P.menu = function (d, root) {
+    var OFF = (d.primerCapitulo || 1) - 1;
     var caps = d.capitulos, TF = { idear: 'i', prototipar: 'p' }, qs = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
     var nav = qs.get('nav') || d.nav || '', prueba = qs.get('prueba') !== null, enCapitulos = false;
     try { enCapitulos = window.parent !== window && !!window.parent.TT_CAPITULOS; } catch (e) {}
@@ -494,11 +495,11 @@
       '<div class="tt-row" style="justify-content:space-between;align-items:center"><h2 class="tt-menu2__h">Elige por dónde empezar</h2>' + tira + '</div>' +
       (d.conceptos ? '<div class="tt-menu2__con" role="group" aria-label="Buscar por concepto"><span class="tt-menu2__conl">' + ico('search', 'font-size:17px') + '<span class="tt-menu2__conlt">Por concepto</span></span><button type="button" class="tt-menu2__chip tt-menu2__todos" aria-pressed="true" data-k="">' + ico('apps', 'font-size:16px') + 'Todos</button>' + d.conceptos.map(function (k) { return '<button type="button" class="tt-menu2__chip" aria-pressed="false" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="tt-body tt-menu2" style="--n:' + caps.length + '">' + bandas() + caps.map(function (c, i) {
-        var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
-        var pag = i + 2, href = c.url ? c.url : nav ? nav.replace(/\{pagina\}/g, pag).replace(/\{capitulo\}/g, i + 1) : '';
-        return '<' + (href ? 'a href="' + esc(href) + '" target="_top"' : 'article tabindex="0" role="button"') + ' data-cap="' + (i + 1) + '" data-pag="' + pag + '" class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
+        var stem = c.stem, prog = TT.progress({ curso: d.curso, capitulo: i + 1 + OFF }, new Array(c.recursos || 9)), pc = Math.round(prog.hechos / prog.total * 100);
+        var pag = i + 2, href = c.url ? c.url : nav ? nav.replace(/\{pagina\}/g, pag).replace(/\{capitulo\}/g, i + 1 + OFF) : '';
+        return '<' + (href ? 'a href="' + esc(href) + '" target="_top"' : 'article tabindex="0" role="button"') + ' data-cap="' + (i + 1 + OFF) + '" data-pag="' + pag + '" class="tt-menu2__c tt-menu2__c--' + (stem ? 's' : TF[c.fase] || 'v') + '" style="--i:' + i + '">' +
           '<div class="tt-menu2__top">' + (c.foto ? '<img src="' + esc(img(c.foto)) + '" alt="">' : '') +
-          '<span class="tt-menu2__num"><small>Capítulo</small>' + (i + 1) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
+          '<span class="tt-menu2__num"><small>Capítulo</small>' + (i + 1 + OFF) + '</span><span class="tt-menu2__ico">' + ico(c.icono || 'menu_book') + '</span></div>' +
           '<div class="tt-menu2__body"><h3>' + esc(c.titulo) + '</h3><p class="tt-menu2__ses">' + esc(c.sesiones) + '</p>' +
           (c.pregunta ? '<p class="tt-menu2__q">' + esc(c.pregunta) + '</p>' : '') + (d.conceptos ? '<p class="tt-menu2__ses2" hidden></p>' : '') +
           '<div class="tt-progreso" title="' + pc + ' %"><div style="width:' + pc + '%"></div></div>' +
@@ -512,7 +513,7 @@
         [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (x) { x.setAttribute('aria-pressed', (on ? x === b : !x.getAttribute('data-k')) ? 'true' : 'false'); });
         root.classList.toggle('con-on', on);
         [].forEach.call(root.querySelectorAll('[data-cap]'), function (el) {
-          var c = caps[+el.getAttribute('data-cap') - 1], t = on && c.conceptos && c.conceptos[k], q = el.querySelector('.tt-menu2__q'), s2 = el.querySelector('.tt-menu2__ses2');
+          var c = caps[+el.getAttribute('data-cap') - 1 - OFF], t = on && c.conceptos && c.conceptos[k], q = el.querySelector('.tt-menu2__q'), s2 = el.querySelector('.tt-menu2__ses2');
           el.classList.toggle('es-con', !!t); el.classList.toggle('no-con', on && !t);
           if (s2) { s2.hidden = !t; s2.innerHTML = t ? '<b>' + esc(k) + '</b>' + esc(t) : ''; }
           if (q) q.hidden = !!t;
@@ -1630,7 +1631,7 @@
 
   /* ===== Fases del Design Thinking (Introducción, Proyecto STEM y Evaluar) ===== */
   P.fase = function (d, root) {
-    var k = 'tt:' + d.curso + ':frase';
+    var k = 'tt:' + (d.fraseClave || d.curso) + ':frase';
     var fases = '<div class="tt-fases" aria-label="Etapas del Design Thinking">' + FASES.map(function (f) { return '<span class="tt-fase' + (f[0] === d.fase ? ' on' : '') + '"' + (f[0] === d.fase ? ' aria-current="step"' : '') + '><i style="background:var(--dt-' + f[0] + ')"></i>' + f[1] + '</span>'; }).join('') + '</div>';
     var act = '';
     if (d.actividad === 'frase') act = '<label class="tt-small" for="fr">Completa la frase</label><textarea id="fr" class="tt-input" rows="3" placeholder="¿Cómo podría yo… para que mis estudiantes…?"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="gd">' + ico('bookmark') + 'Guardar mi frase</button><span class="tt-small" id="ok" hidden>' + ico('check_circle', 'color:var(--success);font-size:18px') + ' Guardada. La retomas en Evaluar.</span></div>';

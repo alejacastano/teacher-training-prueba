@@ -1133,7 +1133,7 @@ a.tt-btn{text-decoration:none}
 .tt-aco__chip{position:static;align-self:flex-start;flex:none}
 @container (max-width:380px){.tt-nav #ant{font-size:0;gap:0;padding-left:12px;padding-right:12px}.tt-nav #ant .tt-icon{font-size:20px}.tt-nav .tt-btn{padding-left:12px;padding-right:12px}}
 /* Marcos angostos (iPad vertical): el recurso crece hacia abajo y se desplaza, en lugar de cortarse */
-@media (max-width:760px){html:not(.tt-es-movil) .tt-frame{height:auto;min-height:540px;overflow:visible}html:not(.tt-es-movil) .tt-body{flex:none}}
+@media (max-width:860px){html:not(.tt-es-movil) .tt-frame{height:auto;min-height:540px;overflow:visible}html:not(.tt-es-movil) .tt-body{flex:none}}
 
 .tt-meto__enf{margin:2px 0 0;display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--curso-oscuro,#0f1e3d);background:var(--curso-claro,#e7edf8);border-radius:999px;padding:3px 10px}
 
