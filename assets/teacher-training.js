@@ -975,18 +975,23 @@
 
   /* Entender · Árbol de conceptos (en lugar del mapa circular): raíz arriba, ramas de colores que se abren */
   P.arbol = function (d, root) {
-    var COL = ['e', 'd', 'i', 'p', 'v'], vistos = {};
-    root.innerHTML = head(d, d.nombre || 'Mapa de conceptos') + '<div class="tt-body tt-arb"><div class="tt-arb__top"><div class="tt-arb__raiz">' + (d.icono ? '<span class="tt-arb__ico">' + ico(d.icono) + '</span>' : TT_ILUS(d.ilus || 'idea').replace('class="tt-ilus"', 'class="tt-ilus tt-arb__mini"')) + '<div><b>' + rt(d.centro) + '</b><span>' + rt(d.intro || '') + '</span></div></div></div>' +
-      '<div class="tt-arb__ramas" style="--n:' + d.ramas.length + '">' + d.ramas.map(function (r, k) { return '<button type="button" class="tt-arb__r c-' + COL[k % 5] + '" data-k="' + k + '" aria-pressed="false"><b>' + rt(r.titulo) + '</b><span>' + rt(r.texto) + '</span></button>'; }).join('') + '</div>' +
-      '<div class="tt-arb__hojas" id="ahojas" aria-live="polite"><span class="tt-small" style="display:inline-flex;gap:6px;align-items:center">' + ico('touch_app', 'font-size:18px') + 'Toca una rama para ver sus piezas.</span></div></div>';
-    root.querySelectorAll('.tt-arb__r').forEach(function (b) {
+    /* Mapa de conceptos: raíz con ilustración a la izquierda, ramas en un eje y el detalle de la rama elegida a la derecha */
+    var vistos = {}, n = d.ramas.length;
+    root.innerHTML = head(d, d.nombre || 'Mapa de conceptos') + '<div class="tt-body tt-arb2">' +
+      '<div class="tt-arb2__raiz"><div class="tt-arb2__arte">' + (d.icono ? '<span class="tt-arb__ico">' + ico(d.icono) + '</span>' : TT_ILUS(d.ilus || 'idea')) + '</div>' +
+      '<p class="tt-arb2__eti">Mapa de conceptos</p><h2 class="tt-arb2__centro">' + rt(d.centro) + '</h2><p class="tt-arb2__intro">' + rt(d.intro || '') + '</p></div>' +
+      '<ol class="tt-arb2__ramas" style="--n:' + n + '">' + d.ramas.map(function (r, k) { return '<li><button type="button" class="tt-arb2__r" data-k="' + k + '" aria-pressed="false"><span class="tt-arb2__n">' + (k + 1) + '</span><b>' + rt(r.titulo) + '</b>' + ico('chevron_right') + '</button></li>'; }).join('') + '</ol>' +
+      '<div class="tt-arb2__det" id="adet" aria-live="polite"><div class="tt-arb2__vacio">' + ico('touch_app') + '<p>Toca una rama para ver qué es y las piezas que tus estudiantes usan.</p><p class="tt-small">' + n + ' ramas</p></div></div></div>';
+    root.querySelectorAll('.tt-arb2__r').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = +b.dataset.k, r = d.ramas[k]; vistos[k] = 1;
-        root.querySelectorAll('.tt-arb__r').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        root.querySelectorAll('.tt-arb2__r').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         b.classList.add('visto');
-        $('#ahojas').className = 'tt-arb__hojas c-' + COL[k % 5];
-        $('#ahojas').innerHTML = '<b class="tt-arb__ht">' + rt(r.titulo) + '</b>' + r.hojas.map(function (h) { return '<span class="tt-arb__h">' + rt(h) + '</span>'; }).join('') + '<span class="tt-small" style="margin-left:auto">' + Object.keys(vistos).length + ' de ' + d.ramas.length + '</span>';
-        if (Object.keys(vistos).length === d.ramas.length) terminar(d.cierraMomento);
+        var c = Object.keys(vistos).length;
+        $('#adet').innerHTML = '<p class="tt-arb2__eti">Rama ' + (k + 1) + ' de ' + n + '</p><h3 class="tt-arb2__t">' + rt(r.titulo) + '</h3><p class="tt-arb2__x">' + rt(r.texto) + '</p>' +
+          (r.hojas && r.hojas.length ? '<p class="tt-arb2__eti" style="margin-top:4px">Piezas</p><div class="tt-arb2__hojas">' + r.hojas.map(function (h) { return '<span>' + rt(h) + '</span>'; }).join('') + '</div>' : '') +
+          '<div class="tt-arb2__prog"><span style="width:' + Math.round(c / n * 100) + '%"></span></div><p class="tt-small" style="margin:0">' + (c === n ? 'Recorriste todas las ramas.' : c + ' de ' + n + ' ramas vistas') + '</p>';
+        if (c === n) terminar(d.cierraMomento);
       });
     });
   };

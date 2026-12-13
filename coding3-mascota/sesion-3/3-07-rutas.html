@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elige una ruta · Capítulo 2, Automatizar con decisiones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=930c6b8c">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Elige una ruta · Capítulo 2, Automatizar con decisiones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 2,
+ "capituloNombre": "Automatizar con decisiones",
+ "plantilla": "rutas",
+ "nombre": "Elige una ruta",
+ "momento": "mediar",
+ "titulo": "¿Qué quieres fortalecer?",
+ "texto": "En la fábrica cada estudiante se equivoca distinto. Elige un tema: cada ruta trae dos situaciones de aula.",
+ "meta": "Las tres opciones son preguntas. Elige la que lleva al estudiante a descubrir el error sin dárselo.",
+ "rutas": [
+  {
+   "nombre": "Condicionales",
+   "icono": "alt_route",
+   "casos": [
+    {
+     "situacion": "Eva usó dos «si» separados y la pieza roja dice «Defectuosa» y también «Correcta».",
+     "opciones": [
+      "«¿Por qué no usas un «si… si no»?»",
+      "«¿Qué pasa con una pieza roja en el primer «si»? ¿Y en el segundo?»",
+      "«¿Revisaste los colores que elegiste?»"
+     ],
+     "correcta": 1,
+     "porque": "Al seguir la pieza por cada bloque, Eva descubre que los dos «si» son independientes. La primera pregunta le da la solución y la tercera la distrae del problema real."
+    },
+    {
+     "situacion": "Tom programó «si ¿tocando el color rojo?», pero la pieza nunca se aparta aunque pasa por el rojo.",
+     "opciones": [
+      "«¿Cuántas veces revisa tu programa si la pieza toca el rojo?»",
+      "«¿Pusiste el «si» dentro de un «por siempre»?»",
+      "«¿Estás seguro de que elegiste el mismo rojo?»"
+     ],
+     "correcta": 0,
+     "porque": "Lo lleva a notar que la condición se revisa una sola vez. La segunda le dicta el arreglo y la tercera lo pone a buscar en el lugar equivocado."
+    }
+   ]
+  },
+  {
+   "nombre": "Operadores",
+   "icono": "calculate",
+   "casos": [
+    {
+     "situacion": "Mia aprueba los lotes con «piezas > 10 o defectos < 3» y pasa un lote con 8 defectos.",
+     "opciones": [
+      "«¿Y si cambias «o» por «y»?»",
+      "«¿Revisaste el número de defectos?»",
+      "«¿Qué deben cumplir los dos datos para aprobar un lote?»"
+     ],
+     "correcta": 2,
+     "porque": "Al volver al criterio, Mia ve que necesita que se cumplan las dos condiciones. La primera es la respuesta dicha como pregunta y la segunda no apunta al operador."
+    },
+    {
+     "situacion": "Sam calcula la velocidad con «demanda + 5» y la banda va demasiado rápido.",
+     "opciones": [
+      "«¿Por qué sumas en vez de dividir?»",
+      "«Si la demanda es 30, ¿qué velocidad esperas? ¿Cuál te da tu programa?»",
+      "«¿Viste el ejemplo del tablero?»"
+     ],
+     "correcta": 1,
+     "porque": "Comparar lo esperado con lo que obtiene le muestra el error sin decírselo. La primera ya lo señala y la tercera no da una pista concreta."
+    }
+   ]
+  }
+ ],
+ "clara": "No hay una sola pregunta perfecta: la mejor deja pensar al estudiante.",
+ "conexion": "Dos temas y cuatro situaciones de la fábrica para practicar preguntas que guían.",
+ "recurso": 7,
+ "total": 11
+}
+</script>
+<script src="../../assets/teacher-training.js?v=930c6b8c"></script>
+</body>
+</html>
