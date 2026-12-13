@@ -346,11 +346,11 @@
 (function () {
   var TT = window.TT;
   var LINEAS = {
-    iconografico: { nombre: 'Iconográfico', icono: 'touch_app', motor: 'flechas' },
-    bloques: { nombre: 'Bloques + Robótica', icono: 'extension', motor: 'bloques' },
+    iconografico: { nombre: 'Coding', icono: 'touch_app', motor: 'flechas' },
+    bloques: { nombre: 'Coding', icono: 'extension', motor: 'bloques' },
     script: { nombre: 'Script', icono: 'terminal', motor: 'python' },
-    diseno: { nombre: 'Diseño', icono: 'view_in_ar', motor: 'hotspots' },
-    ofimatica: { nombre: 'Ofimática', icono: 'table_chart', motor: 'hoja' }
+    diseno: { nombre: 'Digital Skills', icono: 'view_in_ar', motor: 'hotspots' },
+    ofimatica: { nombre: 'Digital Skills', icono: 'table_chart', motor: 'hoja' }
   };
   var MOMENTOS = {
     entender: ['Entender', 'lightbulb'], fijar: ['Fijar', 'style'],
