@@ -670,7 +670,32 @@
   };
 
   /* Entender o Practicar · Carrusel con prompts sugeridos */
+  /* Entender · Sesiones en profundidad: ilustración pequeña, navegación por sesión y el concepto desarrollado */
+  P.carruselProfundo = function (d, root) {
+    var s = d.diapositivas, i = 0, vistos = {};
+    root.innerHTML = head(d, d.nombre || 'Sesiones') + '<div class="tt-body tt-carp"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div>' +
+      '<div class="tt-carp__grid"><div class="tt-carp__izq"><div class="tt-carp__ilus" id="pil" aria-hidden="true"></div><div class="tt-carp__nav" role="tablist" aria-label="Sesiones">' +
+      s.map(function (x, k) { return '<button type="button" role="tab" data-k="' + k + '"><b>' + esc(x.n || ('S' + (k + 1))) + '</b><span>' + esc(x.corto || x.titulo) + '</span><i aria-hidden="true"></i></button>'; }).join('') +
+      '</div></div><div class="tt-carp__pan" id="ppan" role="tabpanel" aria-live="polite"></div></div></div>';
+    var bs = $$('.tt-carp__nav button', root);
+    function pinta() {
+      var x = s[i]; vistos[i] = 1;
+      bs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i); if (vistos[k]) b.classList.add('visto'); });
+      $('#pil').innerHTML = x.ilus ? TT_ILUS(x.ilus) : '';
+      $('#ppan').innerHTML = '<p class="tt-eyebrow" style="margin:0">Sesión ' + esc(String(x.sesion || i + 1)) + ' de ' + esc(String(d.totalSesiones || s.length)) + '</p><h3 class="tt-carp__t">' + rt(x.titulo) + '</h3><p class="tt-carp__idea">' + rt(x.idea) + '</p>' +
+        '<div class="tt-carp__dos"><div><p class="tt-carp__et">' + ico('groups', 'font-size:17px') + 'Qué hacen tus estudiantes</p><ol class="tt-carp__pasos">' + x.hacen.map(function (h) { return '<li>' + rt(h) + '</li>'; }).join('') + '</ol></div>' +
+        '<div><p class="tt-carp__et">' + ico('build', 'font-size:17px') + esc(d.herrTitulo || 'Herramientas') + '</p><div class="tt-carp__fichas">' + x.herramientas.map(function (h) { return '<span>' + rt(h) + '</span>'; }).join('') + '</div></div></div>' +
+        '<div class="tt-carp__dos tt-carp__notas"><div class="tt-carp__err"><p class="tt-carp__et">' + ico('error', 'font-size:17px') + 'Error frecuente</p><p>' + rt(x.error) + '</p></div>' +
+        '<div class="tt-carp__dato"><p class="tt-carp__et">' + ico('lightbulb', 'font-size:17px') + 'Para tu clase</p><p>' + rt(x.dato) + '</p></div></div>';
+      if (Object.keys(vistos).length === s.length) terminar(d.cierraMomento);
+    }
+    bs.forEach(function (b, k) { b.addEventListener('click', function () { i = k; pinta(); }); });
+    root.addEventListener('keydown', function (e) { if (e.target.getAttribute('role') !== 'tab') return; if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { i = (i + 1) % s.length; pinta(); bs[i].focus(); e.preventDefault(); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { i = (i - 1 + s.length) % s.length; pinta(); bs[i].focus(); e.preventDefault(); } });
+    pinta();
+  };
+
   P.carrusel = function (d, root) {
+    if (d.profundo) return P.carruselProfundo(d, root);
     var s = d.diapositivas, i = 0, vistos = {};
     root.innerHTML = head(d, d.nombre || 'Carrusel') + '<div class="tt-body tt-car"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div>' +
       '<div class="tt-car__grid"><div class="tt-car__foto"><img id="cimg" alt=""><button type="button" class="tt-car__fl tt-car__fl--i" id="cp" aria-label="Anterior">' + ico('chevron_left') + '</button><button type="button" class="tt-car__fl tt-car__fl--d" id="cn" aria-label="Siguiente">' + ico('chevron_right') + '</button>' +
@@ -738,11 +763,11 @@
       $('#rut').innerHTML = '<div class="tt-rut__izq tt-rut__izq--caso"><button type="button" class="tt-rut__casa" id="rh" aria-label="Volver a las rutas">' + ico('home') + '</button><p class="tt-rut__et">' + esc(r.nombre) + ' · Caso ' + (n + 1) + ' de ' + r.casos.length + '</p><h2>' + rt(c.situacion) + '</h2>' + (c.codigo ? codigo(c.codigo) : '') + '</div>' +
         '<div class="tt-rut__der"><p class="tt-rut__h">¿Qué harías?</p><div class="tt-col" style="gap:0" id="rops"></div><div id="rf" class="tt-feedback" hidden aria-live="polite"></div><div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--primary" id="rn" hidden>' + (n < r.casos.length - 1 ? 'Siguiente caso' : 'Volver a las rutas') + ico('arrow_forward') + '</button></div></div>';
       c.opciones.forEach(function (o, j) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.innerHTML = '<b>' + 'AB'[j] + '</b><span>' + rt(o) + '</span>';
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-opt'; b.innerHTML = '<b>' + 'ABCD'[j] + '</b><span>' + rt(o) + '</span>';
         b.addEventListener('click', function () {
           if (resp) return; resp = true; var ok = j === c.correcta;
           b.classList.add(ok ? 'is-right' : 'is-wrong'); if (!ok) $('#rops').children[c.correcta].classList.add('is-right');
-          fb($('#rf'), ok, (ok ? '**Buena decisión.** ' : '**Mejor la otra.** ') + c.porque); $('#rn').hidden = false; $('#rn').focus();
+          fb($('#rf'), ok, (ok ? '**Buena decisión.** ' : '**Hay una opción mejor.** ') + c.porque); $('#rn').hidden = false; $('#rn').focus();
         });
         $('#rops').appendChild(b);
       });
@@ -877,17 +902,23 @@
   P.acordeon = function (d, root) {
     var COL = ['e', 'd', 'i', 'p', 'v'], vistos = {};
     root.innerHTML = head(d, d.nombre || 'Acordeón') + '<div class="tt-body tt-aco"><div class="tt-aco__izq"><div><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:2px 0 0">' + rt(d.texto) + '</p></div><div class="tt-aco__lista">' +
-      d.secciones.map(function (x, k) { return '<div class="tt-aco__it c-' + COL[k % 5] + '"><button type="button" class="tt-aco__b" aria-expanded="false" data-k="' + k + '"><span class="tt-aco__n">' + (k + 1) + '</span><span class="tt-aco__t">' + rt(x.titulo) + '</span>' + ico('expand_more') + '</button><div class="tt-aco__c" hidden><p>' + rt(x.texto) + '</p>' + (x.nota ? '<p class="tt-aco__nota">' + ico('school', 'font-size:16px') + rt(x.nota) + '</p>' : '') + '</div></div>'; }).join('') +
-      '</div></div><div class="tt-aco__arte dt-e" id="aart">' + TT_ILUS(d.secciones[0].ilus || 'idea') + '</div></div>';
+      d.secciones.map(function (x, k) { return '<div class="tt-aco__it c-' + COL[k % 5] + '"><button type="button" class="tt-aco__b" aria-expanded="false" data-k="' + k + '"><span class="tt-aco__n">' + (k + 1) + '</span><span class="tt-aco__t">' + rt(x.titulo) + '</span>' + ico('expand_more') + '</button><div class="tt-aco__c" hidden><p>' + rt(x.texto) + '</p>' + (x.puntos ? '<ul class="tt-aco__pts">' + x.puntos.map(function (q) { return '<li>' + rt(q) + '</li>'; }).join('') + '</ul>' : '') + (x.nota ? '<p class="tt-aco__nota">' + ico('school', 'font-size:16px') + rt(x.nota) + '</p>' : '') + '</div></div>'; }).join('') +
+      '</div></div><div class="tt-aco__arte dt-e" id="aart"></div></div>';
+    function arte(k) {
+      var a = $('#aart'), sx = d.secciones[k];
+      a.className = 'tt-aco__arte dt-' + COL[k % 5];
+      a.innerHTML = '<div class="tt-aco__carta"><div class="tt-aco__ilu">' + TT_ILUS(sx.ilus || 'idea') + '</div>' + (sx.visual ? '<div class="tt-aco__fv">' + visual(sx.visual) + '</div>' : '') + '<span class="tt-aco__chip">' + rt(sx.corto || sx.titulo) + '</span></div>';
+    }
     root.querySelectorAll('.tt-aco__b').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = +b.dataset.k, abrir = b.getAttribute('aria-expanded') !== 'true';
         root.querySelectorAll('.tt-aco__b').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); o.nextSibling.hidden = true; o.parentNode.classList.remove('abierto'); });
         if (abrir) { b.setAttribute('aria-expanded', 'true'); b.nextSibling.hidden = false; b.parentNode.classList.add('abierto'); vistos[k] = 1;
-          var a = $('#aart'), sx = d.secciones[k]; a.className = 'tt-aco__arte dt-' + COL[k % 5] + (sx.visual ? ' con-vis' : ''); a.innerHTML = (sx.visual ? '<div class="tt-aco__vis">' + visual(sx.visual) + '</div>' : '') + TT_ILUS(sx.ilus || 'idea'); }
+          arte(k); }
         if (Object.keys(vistos).length === d.secciones.length) terminar(d.cierraMomento);
       });
     });
+    arte(0); root.querySelector('.tt-aco__b').click();
   };
 
   /* Entender · Vuelta por vuelta: traza un ciclo paso a paso y muestra cómo cambian las variables */
@@ -1117,13 +1148,13 @@
 
   /* Entender · Así está construido el curso estudiante (datos del informe STEM consolidado) */
   P.cursoest = function (d, root) {
-    var tabs = [{ id: 'proy', t: 'El proyecto', i: 'construction' }, { id: 'stem', t: 'Áreas STEM', i: 'science' }, { id: 'off', t: 'Sin pantalla', i: 'back_hand' }];
+    var tabs = [{ id: 'proy', t: 'El proyecto', i: 'construction' }, { id: 'stem', t: 'Áreas STEM', i: 'science' }, { id: 'off', t: d.offTab || 'Sin pantalla', i: 'back_hand' }];
     var nombres = { S: 'Ciencia', T: 'Tecnología', E: 'Ingeniería', M: 'Matemática' };
     root.innerHTML = head(d, 'Curso estudiante') +
       '<div class="tt-body tt-ce"><div class="tt-ce__izq">' +
       '<h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
       '<div class="tt-ce__mod">' + ico(d.modalidad.icono || 'stacks') + '<div><strong>' + esc(d.modalidad.nombre) + '</strong><span>' + rt(d.modalidad.texto) + '</span></div></div>' +
-      '<div class="tt-ce__cada"><span>Cada sesión trae</span><div>' + d.cadaSesion.map(function (c) { return '<b>' + rt(c) + '</b>'; }).join('') + '</div></div>' +
+      '<div class="tt-ce__cada"><span>' + esc(d.cadaTitulo || 'Cada sesión trae') + '</span><div>' + d.cadaSesion.map(function (c) { return '<b>' + rt(c) + '</b>'; }).join('') + '</div></div>' +
       '</div>' +
       '<div class="tt-ce__der"><div class="tt-ce__tabs" role="tablist">' + tabs.map(function (x, i) {
         return '<button type="button" role="tab" class="tt-ce__tab" data-t="' + x.id + '" aria-selected="' + (i === 0) + '">' + ico(x.i) + x.t + '<i class="tt-ce__visto" aria-hidden="true"></i></button>';
@@ -1135,8 +1166,8 @@
           '<ol class="tt-ce__ses">' + d.sesiones.map(function (x, i) { return '<li style="--d:' + (i * 0.07) + 's"><b>S' + x.n + '</b><span>' + rt(x.t) + '</span></li>'; }).join('') + '</ol>';
       },
       stem: function () {
-        return '<div class="tt-ce__stem">' + d.stem.map(function (x, i) {
-          return '<div class="tt-ce__l ' + (x.nivel === 'no' ? 'is-no' : '') + '" style="--d:' + (i * 0.07) + 's"><span class="tt-ce__letra">' + x.l + '</span><div><strong>' + nombres[x.l] + (x.nivel === 'no' ? ' <em>no se declara</em>' : '') + '</strong><span>' + rt(x.t) + '</span></div></div>';
+        return (d.stemIntro ? '<p class="tt-small" style="margin:0 0 8px">' + rt(d.stemIntro) + '</p>' : '') + '<div class="tt-ce__stem">' + d.stem.map(function (x, i) {
+          return '<div class="tt-ce__l ' + (x.nivel === 'no' ? 'is-no' : '') + '" style="--d:' + (i * 0.07) + 's"><span class="tt-ce__letra">' + x.l + '</span><div><strong>' + nombres[x.l] + (x.nivel === 'no' ? ' <em>' + esc(d.noTexto || 'no se declara') + '</em>' : '') + '</strong><span>' + rt(x.t) + '</span></div></div>';
         }).join('') + '</div>' + (d.stemNota ? '<p class="tt-small" style="margin:10px 0 0">' + rt(d.stemNota) + '</p>' : '');
       },
       off: function () {
@@ -1526,7 +1557,7 @@
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.pregunta) + '</h2><label class="tt-small" for="tx">Tu respuesta (otros docentes del curso la verán)</label><textarea id="tx" class="tt-input" rows="5" maxlength="500" placeholder="' + esc(d.ayuda || 'Cuéntalo como se lo contarías a un colega.') + '"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="pub">' + ico('send') + 'Compartir</button></div>' + pausa() + '</div>' +
       '<div class="tt-card tt-col tt-com" style="padding:18px;gap:10px;overflow:hidden"><div class="tt-com__caras" aria-hidden="true">' + CARAS.slice(d.capitulo % 2, (d.capitulo % 2) + 6).map(function (c, i) { return '<img src="' + esc(img('caras/' + c + '.jpg')) + '" alt="" style="z-index:' + (10 - i) + '" class="c-' + 'edipv'[i % 5] + '">'; }).join('') + '</div><p class="tt-com__sub">Docentes que enseñan este curso comparten aquí cómo lo explican en su aula.</p><p class="tt-eyebrow" style="margin:6px 0 0">Lo que dicen otros docentes</p><div id="lst" class="tt-col" style="gap:10px"></div></div></div>';
     function lista() { var l = []; try { l = JSON.parse(localStorage.getItem(k)) || []; } catch (e) {}
-      $('#lst').innerHTML = l.length ? l.slice(-3).reverse().map(function (x) { return '<div class="tt-caso__student" style="padding:12px 14px"><div class="tt-caso__avatar" style="width:36px;height:36px;font-size:14px" aria-hidden="true">Tú</div><p class="tt-small" style="color:var(--ink)">' + esc(x) + '</p></div>'; }).join('') : '<p class="tt-small">' + ico('forum', 'font-size:18px') + ' Todavía no hay respuestas. Sé el primero en compartir.</p>'; return l; }
+      $('#lst').innerHTML = l.length ? l.slice(-3).reverse().map(function (x) { return '<div class="tt-caso__student" style="padding:12px 14px"><div class="tt-caso__avatar" style="width:36px;height:36px;font-size:14px" aria-hidden="true">Tú</div><p class="tt-small" style="color:var(--ink)">' + esc(x) + '</p></div>'; }).join('') : '<p class="tt-small">' + ico('forum', 'font-size:18px') + ' Todavía no hay respuestas. Comparte la primera respuesta.</p>'; return l; }
     $('#pub').addEventListener('click', function () { var t = $('#tx').value.trim(); if (!t) return; var l = lista(); l.push(t); try { localStorage.setItem(k, JSON.stringify(l)); } catch (e) {} $('#tx').value = ''; lista(); terminar(true); });
     lista();
   };

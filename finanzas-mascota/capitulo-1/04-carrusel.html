@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=c952b2bd">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=8eebc398">
 <style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
 </head>
 <body>
@@ -23,65 +23,118 @@
  "plantilla": "carrusel",
  "nombre": "Las cinco sesiones",
  "momento": "entender",
- "titulo": "Cinco sesiones, la misma hoja de Leo",
- "texto": "Navega con las flechas: cada lámina es una sesión y la hoja de cálculo de Leo crece en cada una.",
+ "titulo": "Las cinco sesiones, una por una",
+ "texto": "Elige una sesión: qué aprenden, cómo lo hacen en Excel y dónde suelen equivocarse.",
  "diapositivas": [
   {
-   "titulo": "Sesión 1 · Finanzas personales y Excel",
+   "sesion": 1,
+   "n": "S1",
+   "corto": "Finanzas personales y Excel",
+   "titulo": "Finanzas personales y Excel",
    "ilus": "fin-s1-excel",
-   "puntos": [
-    "Crear una hoja, escribir datos y darles formato.",
-    "Primeras funciones: **SUMA** y **PROMEDIO**."
+   "idea": "Antes de las fórmulas, entienden qué es una hoja de cálculo: filas, columnas y celdas donde cada dato tiene su lugar.",
+   "hacen": [
+    "Nombran celdas por su columna y fila (B3, C7).",
+    "Escriben sus primeros datos y les dan formato de moneda.",
+    "Calculan el total y el promedio de una semana de gastos."
    ],
-   "datoTitulo": "Para tu clase",
-   "dato": "Pide que registren una semana de sus propios gastos: los datos reales motivan más que los inventados."
+   "herramientas": [
+    "`=SUMA(B2:B8)`",
+    "`=PROMEDIO(B2:B8)`",
+    "Formato de moneda"
+   ],
+   "error": "Escriben el total a mano: si cambia un dato, el total queda mal.",
+   "dato": "Pide que registren una semana de sus propios gastos: los datos reales motivan más."
   },
   {
-   "titulo": "Sesión 2 · Ingresos y presupuesto",
+   "sesion": 2,
+   "n": "S2",
+   "corto": "Ingresos y presupuesto",
+   "titulo": "Ingresos y presupuesto",
    "ilus": "fin-s2-presupuesto",
-   "puntos": [
-    "Separar ingresos de gastos por categorías.",
-    "Calcular el **dinero restante** y resaltarlo con formato condicional."
+   "idea": "Un presupuesto compara lo que entra con lo que sale. La diferencia es el dinero restante, y puede ser negativa.",
+   "hacen": [
+    "Separan ingresos y gastos en dos tablas.",
+    "Agrupan los gastos por categoría: transporte, comida, ocio.",
+    "Resaltan el dinero restante cuando queda en negativo."
    ],
-   "datoTitulo": "Para tu clase",
-   "dato": "El error más común: sumar ingresos y gastos juntos. Pregunta qué entra y qué sale."
+   "herramientas": [
+    "`=B2-B9`",
+    "Formato condicional",
+    "Categorías de gasto"
+   ],
+   "error": "Suman ingresos y gastos en la misma columna y el resultado no significa nada.",
+   "dato": "Antes de la fórmula, pregunta: «¿Qué entra y qué sale?»."
   },
   {
-   "titulo": "Sesión 3 · Ahorro y metas SMART",
+   "sesion": 3,
+   "n": "S3",
+   "corto": "Ahorro y metas SMART",
+   "titulo": "Ahorro y metas SMART",
    "ilus": "fin-s3-smart",
-   "puntos": [
-    "Formular metas específicas, medibles, alcanzables, relevantes y con fecha.",
-    "Seguir el avance con un gráfico de progreso."
+   "idea": "Una meta de ahorro funciona cuando se puede medir: específica, medible, alcanzable, relevante y con fecha.",
+   "hacen": [
+    "Convierten un deseo en una meta SMART.",
+    "Calculan cuánto ahorrar cada mes para llegar a tiempo.",
+    "Siguen su avance con un gráfico de progreso."
    ],
-   "datoTitulo": "Para tu clase",
+   "herramientas": [
+    "`=B1/B2`",
+    "Porcentaje de avance",
+    "Gráfico de barras"
+   ],
+   "error": "Ponen una meta sin fecha, así que no pueden calcular cuánto ahorrar al mes.",
    "dato": "«Quiero ahorrar» no es una meta. «Ahorrar $300.000 para diciembre» sí lo es."
   },
   {
-   "titulo": "Sesión 4 · Dinero digital",
+   "sesion": 4,
+   "n": "S4",
+   "corto": "Dinero digital",
+   "titulo": "Dinero digital",
    "ilus": "fin-s4-pagos",
-   "puntos": [
-    "Clasificar pagos en efectivo, tarjeta y transferencia.",
-    "Reconocer riesgos y hábitos de pago seguros."
+   "idea": "Pagar con tarjeta o con el celular es cómodo, pero el dinero sigue saliendo. Aprenden a registrarlo y a cuidarlo.",
+   "hacen": [
+    "Clasifican sus pagos en efectivo, tarjeta y transferencia.",
+    "Registran cada pago con su medio en la hoja.",
+    "Reconocen fraudes comunes y hábitos de pago seguros."
    ],
-   "datoTitulo": "Para tu clase",
-   "dato": "Conecta con su experiencia: billeteras digitales, recargas y compras en línea."
+   "herramientas": [
+    "Lista desplegable",
+    "Registro de pagos",
+    "Hábitos seguros"
+   ],
+   "error": "Creen que lo que pagan con tarjeta «no cuenta» porque no ven salir el efectivo.",
+   "dato": "Conecta con lo que ya usan: billeteras digitales, recargas y compras en línea."
   },
   {
-   "titulo": "Sesión 5 · Proyecto presupuesto familiar",
+   "sesion": 5,
+   "n": "S5",
+   "corto": "Proyecto: presupuesto familiar",
+   "titulo": "Proyecto: presupuesto familiar",
    "ilus": "fin-s5-viaje",
-   "puntos": [
-    "Planear un viaje familiar de julio a diciembre.",
-    "Resumir con **SUMAR.SI.CONJUNTO**, **CONTAR.SI.CONJUNTO** y una **tabla dinámica**."
+   "idea": "La sesión de cierre une todo: planean el viaje familiar y resumen los gastos para tomar decisiones.",
+   "hacen": [
+    "Registran los gastos del viaje por categoría y medio de pago.",
+    "Suman con condiciones: cuánto se fue en comida pagada en efectivo.",
+    "Resumen todo en una tabla dinámica."
    ],
-   "datoTitulo": "Para tu clase",
-   "dato": "El reto sigue las etapas del Design Thinking: de Empatizar a Testear, en 11 pasos."
+   "herramientas": [
+    "`=SUMAR.SI.CONJUNTO(…)`",
+    "`=CONTAR.SI.CONJUNTO(…)`",
+    "Tabla dinámica"
+   ],
+   "error": "Cambian el orden en SUMAR.SI.CONJUNTO: primero va el rango que se suma.",
+   "dato": "El reto recorre las etapas del Design Thinking en 11 pasos: pide que digan en cuál están."
   }
  ],
- "conexion": "Cada lámina es una sesión. Fíjate en la nota «Para tu clase»: es lo que más sirve el día de la clase.",
+ "conexion": "Cada sesión con lo que hacen tus estudiantes, el error frecuente y una idea para tu clase.",
+ "profundo": true,
+ "herrTitulo": "En Excel",
+ "totalSesiones": 5,
  "recurso": 3,
  "total": 17
 }
 </script>
-<script src="../../assets/teacher-training.js?v=c952b2bd"></script>
+<script src="../../assets/teacher-training.js?v=8eebc398"></script>
 </body>
 </html>

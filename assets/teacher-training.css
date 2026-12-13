@@ -1081,6 +1081,49 @@ a.tt-btn{text-decoration:none}
 @media (max-width:980px){.tt-ce__der .tt-ce__fuente{display:none}.tt-ce__ses{gap:5px}}
 .tt-ce__mod span,.tt-ce__l>div>span,.tt-ce__o>span:last-child{display:block}
 
+/* Sesiones en profundidad */
+.tt-carp{gap:12px}
+.tt-carp__grid{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:18px;flex:1;min-height:0}
+.tt-carp__izq{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tt-carp__ilus{height:120px;border-radius:14px;background:var(--curso-claro,#e7edf8);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.tt-carp__ilus .tt-ilus{max-height:100%;max-width:100%;width:auto;height:100%;object-fit:contain}
+.tt-carp__nav{display:flex;flex-direction:column;gap:5px}
+.tt-carp__nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid #dce3ee;border-radius:10px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#2b3550}
+.tt-carp__nav button b{flex:none;width:30px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--curso-claro,#e7edf8);color:var(--curso-oscuro,#0f1e3d);font-size:12.5px}
+.tt-carp__nav button span{flex:1;font-size:13.5px;line-height:1.25}
+.tt-carp__nav button i{width:7px;height:7px;border-radius:50%}
+.tt-carp__nav button.visto i{background:var(--curso,#3557a8)}
+.tt-carp__nav button[aria-selected="true"]{border-color:var(--curso,#3557a8);box-shadow:inset 3px 0 0 var(--curso,#3557a8);background:var(--curso-claro,#e7edf8);font-weight:700}
+.tt-carp__nav button[aria-selected="true"] b{background:var(--curso,#3557a8);color:#fff}
+.tt-carp__nav button:focus-visible{outline:3px solid var(--curso,#3557a8);outline-offset:2px}
+.tt-carp__pan{background:#fff;border:1px solid #dce3ee;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.tt-carp__t{margin:0;font-size:20px;line-height:1.2;color:var(--curso-oscuro,#0f1e3d)}
+.tt-carp__idea{margin:0;font-size:15px;line-height:1.45;color:#2b3550}
+.tt-carp__dos{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.tt-carp__et{margin:0 0 5px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--curso-oscuro,#0f1e3d)}
+.tt-carp__pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.38;color:#2b3550}
+.tt-carp__fichas{display:flex;flex-wrap:wrap;gap:6px}
+.tt-carp__fichas span{font-size:13.5px;border:1.5px solid var(--curso,#3557a8);border-radius:8px;padding:4px 9px;color:var(--curso-oscuro,#0f1e3d);background:#fff}
+.tt-carp__notas{grid-template-columns:1fr 1fr;margin-top:auto}
+.tt-carp__notas>div{border-radius:12px;padding:10px 12px}
+.tt-carp__notas p:last-child{margin:0;font-size:13.5px;line-height:1.4;color:#2b3550}
+.tt-carp__err{background:#fdf0ee}.tt-carp__err .tt-carp__et{color:#a8321c}
+.tt-carp__dato{background:var(--curso-claro,#e7edf8)}
+@media (max-width:980px){.tt-carp__grid{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px}.tt-carp__ilus{height:84px}.tt-carp__nav button{min-height:40px;padding:4px 8px}.tt-carp__nav button span{font-size:12.5px}.tt-carp__idea{font-size:14px}.tt-carp__pasos,.tt-carp__fichas span,.tt-carp__notas p:last-child{font-size:12.5px}.tt-carp__dos{grid-template-columns:1fr;gap:8px}.tt-carp__pan{padding:12px 14px;gap:7px}}
+
+/* Acordeón: la ilustración con más peso (como la hoja de ruta) y el contenido abierto */
+.tt-aco__arte{padding:22px;display:flex;align-items:stretch;justify-content:stretch}
+.tt-aco__carta{position:relative;flex:1;background:#fff;border-radius:18px;box-shadow:0 14px 30px rgba(15,30,61,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 18px 52px;gap:10px;min-height:0;overflow:hidden}
+.tt-aco__ilu{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.tt-aco__arte .tt-aco__ilu .tt-ilus{width:100%;height:100%;max-height:none;object-fit:contain;animation:none}
+.tt-aco__fv{width:100%}.tt-aco__fv .tt-fichas{justify-content:center}
+.tt-aco__chip{position:absolute;left:14px;bottom:14px;background:var(--curso-oscuro,#0f1e3d);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.tt-aco__pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.38;color:#2b3550}
+@media (max-width:980px){.tt-aco__arte{padding:12px}.tt-aco__carta{padding:10px 10px 44px}.tt-aco__pts{font-size:12.5px}}
+@media (max-width:980px){.tt-carp__ilus{height:58px}.tt-carp__nav{gap:4px}.tt-carp__nav button{min-height:38px}}
+@media (max-width:980px){.tt-carp__dos{grid-template-columns:1.2fr 1fr;gap:12px}.tt-carp__notas{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.tt-aco__pts{font-size:12px;line-height:1.3;gap:1px}.tt-aco__c{gap:3px;padding-bottom:6px}.tt-aco__lista{gap:3px}.tt-aco__b{min-height:38px}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
