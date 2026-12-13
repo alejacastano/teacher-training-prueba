@@ -1044,8 +1044,11 @@
     }
     var titulo = cap ? esc(d.titulo || (diag ? '¿Qué sabes ya de mBlock?' : 'Comprueba lo que aprendiste')) : esc(d.titulo || 'Demuestra que sabes guiar');
     root.innerHTML = head(cap ? { cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre } : { cursoNombre: d.cursoNombre }, diag ? 'Antes de empezar' : cap ? 'Quiz del capítulo' : 'Quiz final') +
-      '<div class="tt-body tt-qi"><div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:38px;line-height:44px">' + titulo + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
-      '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'El quiz está justo debajo de este recuadro.</p></div>' +
+      '<div class="tt-body tt-qi"><div class="tt-col tt-qi__izq">' +
+      '<div class="tt-qi__marca"><img src="' + (TT.base || '../../assets/') + 'img/logo.png" alt="Arukay AI Campus"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div></div>' +
+      '<h2 class="tt-cover-h1" style="font-size:38px;line-height:44px;margin:0">' + titulo + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<div class="tt-qi__fila"><div class="tt-qi__ilus" aria-hidden="true">' + TT_ILUS(d.ilus || (diag ? 'thinking-mode' : cap ? 'target' : 'winners')) + '</div>' +
+      '<p class="tt-qi__baja">' + ico('arrow_downward', 'font-size:20px') + '<span>El quiz está justo <b>debajo de este recuadro</b>.</span></p></div></div>' +
       '<div class="tt-card tt-qi__card"><div class="tt-card__top" style="background:var(--curso,var(--' + (diag ? 'entender' : cap ? 'fijar' : 'entender') + '))"></div><div class="tt-card__body tt-qi__body">' +
       '<ul class="tt-qi__meta">' + meta.map(function (x) { return '<li>' + ico(x[0], 'font-size:19px') + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul>' +
       (bloque[1].length ? '<p class="tt-eyebrow tt-qi__et">' + bloque[0] + '</p><ul class="tt-qi__lista' + (diag ? ' tt-qi__lectura' : '') + '">' + bloque[1].join('') + '</ul>' : '') +
