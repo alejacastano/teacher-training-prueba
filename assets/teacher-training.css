@@ -62,7 +62,7 @@ body { margin: 0; font-family: var(--font-body); color: var(--ink); background: 
 .tt-ruta__seg[data-m="fijar"]:not(.is-done) { background: var(--fijar-tint); color: var(--fijar-ink); }
 .tt-ruta__seg[data-m="practicar"]:not(.is-done) { background: var(--practicar-tint); color: var(--practicar-ink); }
 .tt-ruta__seg[data-m="mediar"]:not(.is-done) { background: var(--mediar-tint); color: var(--marino); }
-.tt-ruta__seg.is-done::after { content: 'check_circle'; font-family: 'Material Symbols Outlined'; position: absolute; top: 6px; right: 6px; font-size: 16px; }
+.tt-ruta__seg.is-done::after { content: '\f0be'; font-family: 'Material Symbols Outlined'; position: absolute; top: 6px; right: 6px; font-size: 16px; }
 .tt-progreso { height: 8px; background: var(--surface-sunken); border-radius: var(--radius-pill); overflow: hidden; }
 .tt-progreso > div { height: 100%; background: var(--success); border-radius: var(--radius-pill); transition: width .3s; }
 
@@ -1136,6 +1136,11 @@ a.tt-btn{text-decoration:none}
 @media (max-width:760px){html:not(.tt-es-movil) .tt-frame{height:auto;min-height:540px;overflow:visible}html:not(.tt-es-movil) .tt-body{flex:none}}
 
 .tt-meto__enf{margin:2px 0 0;display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--curso-oscuro,#0f1e3d);background:var(--curso-claro,#e7edf8);border-radius:999px;padding:3px 10px}
+
+/* Botón para copiar una solicitud a Tutor Kay: ícono dibujado (no depende de la fuente de íconos) y texto visible */
+.tt-hr__prompt{padding-right:96px}
+.tt-hr__cp{width:auto;height:30px;padding:0 10px;gap:5px;display:inline-flex;align-items:center;font:inherit;font-size:12.5px;font-weight:700;color:var(--curso-oscuro,#0f1e3d);border:1px solid #cfe0c6;white-space:nowrap}
+.tt-hr__cp.ok{color:#2f6b1e;border-color:#8cc084}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
