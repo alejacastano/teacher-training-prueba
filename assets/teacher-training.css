@@ -123,7 +123,7 @@ html,body{margin:0;background:var(--surface)}
 .tt-sr{position:absolute;left:-9999px}
 /* Aviso para celulares */
 .tt-movil{display:none;box-sizing:border-box;height:540px;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;font-family:var(--font-body);color:var(--ink)}
-@media (max-width:767px){.tt-frame{display:none}.tt-movil{display:flex}}
+html.tt-es-movil .tt-frame{display:none}html.tt-es-movil .tt-movil{display:flex}
 /* Tablet vertical */
 @media (max-width:1023px){.tt-frame{padding:20px 22px;gap:12px}.tt-title{font-size:20px;line-height:27px}.tt-text{font-size:15px;line-height:23px}}
 
@@ -1123,6 +1123,17 @@ a.tt-btn{text-decoration:none}
 @media (max-width:980px){.tt-carp__ilus{height:58px}.tt-carp__nav{gap:4px}.tt-carp__nav button{min-height:38px}}
 @media (max-width:980px){.tt-carp__dos{grid-template-columns:1.2fr 1fr;gap:12px}.tt-carp__notas{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.tt-aco__pts{font-size:12px;line-height:1.3;gap:1px}.tt-aco__c{gap:3px;padding-bottom:6px}.tt-aco__lista{gap:3px}.tt-aco__b{min-height:38px}}
+
+/* Barra Anterior / Siguiente: nunca se corta en marcos angostos (iPad) */
+.tt-nav{container-type:inline-size}
+.tt-nav .tt-btn{white-space:nowrap;flex:none}
+@container (max-width:480px){.tt-nav .tt-dots{display:none}.tt-nav .tt-btn{padding-left:14px;padding-right:14px}}
+/* Acordeón: la etiqueta del tema va debajo de las fichas, sin superponerse */
+.tt-aco__carta{padding:18px}
+.tt-aco__chip{position:static;align-self:flex-start;flex:none}
+@container (max-width:380px){.tt-nav #ant{font-size:0;gap:0;padding-left:12px;padding-right:12px}.tt-nav #ant .tt-icon{font-size:20px}.tt-nav .tt-btn{padding-left:12px;padding-right:12px}}
+/* Marcos angostos (iPad vertical): el recurso crece hacia abajo y se desplaza, en lugar de cortarse */
+@media (max-width:760px){html:not(.tt-es-movil) .tt-frame{height:auto;min-height:540px;overflow:visible}html:not(.tt-es-movil) .tt-body{flex:none}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */

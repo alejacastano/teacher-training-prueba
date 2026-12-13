@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=8eebc398"><style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=9bd4e587"><style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
 .cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
@@ -77,6 +77,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc.plegado .cc__btn{flex:0 0 44px;width:44px;min-height:44px;padding:0}
 .cc.plegado #sigtxt{display:none}
 .cc__aviso{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;margin:0;display:flex;align-items:center;gap:10px;max-width:min(560px,90%);padding:12px 18px;border-radius:14px;background:var(--marino);color:#fff;font:600 14.5px/20px var(--font-body);box-shadow:0 8px 24px rgba(15,30,61,.25)}.cc__aviso .tt-icon{color:var(--dt-prototipar);font-size:22px}.cc__aviso[hidden]{display:none}
+@media (max-width:1000px){.cc{position:relative}.cc__vista{grid-column:2}.cc,.cc.plegado{grid-template-columns:64px minmax(0,1fr)!important}.cc:not(.plegado) .cc__lado{position:absolute;top:0;left:0;bottom:0;width:270px;z-index:30;box-shadow:10px 0 30px rgba(15,30,61,.3)}.cc:not(.plegado) .cc__nota{display:block}}
 </style>
 </head>
 <body>
@@ -126,12 +127,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   var actual = -1;
   /* Ruta plegable: se oculta sola al empezar el capítulo; el docente puede abrirla o cerrarla cuando quiera */
   var PL = 'tt:' + D.curso + ':ruta', manual = null; try { manual = localStorage.getItem(PL); } catch (e) {}
+  /* En pantallas angostas (iPad vertical) la ruta empieza plegada y, al abrirla, se superpone al contenido sin achicarlo */
+  function estrecho() { return window.innerWidth <= 1000; }
   function plegar(si, recordar) {
     document.querySelector('.cc').classList.toggle('plegado', si);
     $('pliega').setAttribute('aria-expanded', si ? 'false' : 'true');
     $('pliega').title = si ? 'Mostrar la ruta del capítulo' : 'Ocultar la ruta';
     $('pliega').querySelector('.tt-icon').textContent = si ? 'left_panel_open' : 'left_panel_close';
-    if (recordar) { manual = si ? 'oculta' : 'visible'; try { localStorage.setItem(PL, manual); } catch (e) {} }
+    if (recordar && !estrecho()) { manual = si ? 'oculta' : 'visible'; try { localStorage.setItem(PL, manual); } catch (e) {} }
   }
   $('pliega').addEventListener('click', function () { plegar(!document.querySelector('.cc').classList.contains('plegado'), true); });
   function mini() {
@@ -150,7 +153,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
-    if (manual === null) plegar(i > 0, false); else plegar(manual === 'oculta', false);
+    if (estrecho()) plegar(true, false); else if (manual === null) plegar(i > 0, false); else plegar(manual === 'oculta', false);
     pintar(); mini();
   }
   /* La ruta dentro de la portada también navega: sus recursos se vuelven clicables */

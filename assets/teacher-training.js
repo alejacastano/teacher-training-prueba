@@ -27,6 +27,8 @@
   }
 
   function mobileNotice() {
+    /* El aviso depende del dispositivo (pantalla del teléfono), no del ancho del iframe: en un iPad el marco puede ser angosto */
+    try { var lado = Math.min(screen.width, screen.height); if (lado && lado < 600) document.documentElement.classList.add('tt-es-movil'); } catch (e) {}
     if (document.querySelector('.tt-movil')) return;
     var m = document.createElement('div');
     m.className = 'tt-movil';
@@ -592,7 +594,7 @@
         '<div class="tt-cad__fila">' + d.eslabones.map(function (e, k) {
           var dado = c.dados[k], h = c.huecos.filter(function (x) { return x.pos === k; })[0];
           return (k ? '<span class="tt-cad__fl" aria-hidden="true">' + ico('arrow_forward') + '</span>' : '') + '<div class="tt-cad__es"><span class="tt-cad__et">' + esc(e) + '</span>' +
-            (dado != null ? '<div class="tt-cad__dado">' + rt(dado) + '</div>' : '<button type="button" class="tt-cad__hueco" data-k="' + k + '" aria-label="Espacio para ' + esc(e) + '"><span class="tt-small">Arrastra o toca una pieza</span></button>') + '</div>';
+            (dado != null ? '<div class="tt-cad__dado">' + rt(dado) + '</div>' : '<button type="button" class="tt-cad__hueco" data-k="' + k + '" aria-label="Espacio para ' + esc(e) + '"><span class="tt-small">Toca una pieza</span></button>') + '</div>';
         }).join('') + '</div>' +
         '<div class="tt-cad__banco" id="banco">' + piezas.map(function (p, n) { return '<button type="button" draggable="true" class="tt-cad__pz" data-v="' + esc(p) + '">' + ico('drag_indicator', 'font-size:16px') + '<span>' + rt(p) + '</span></button>'; }).join('') + '</div>' +
         '<div id="cf" class="tt-feedback" hidden aria-live="polite"></div>' +
@@ -605,7 +607,7 @@
         pz.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', pz.dataset.v); sel = pz; });
         pz.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (pz.parentNode.classList.contains('tt-cad__hueco')) { var h = pz.parentNode; $('#banco').appendChild(pz); h.classList.remove('lleno'); h.innerHTML = '<span class="tt-small">Arrastra o toca una pieza</span>'; return; }
+          if (pz.parentNode.classList.contains('tt-cad__hueco')) { var h = pz.parentNode; $('#banco').appendChild(pz); h.classList.remove('lleno'); h.innerHTML = '<span class="tt-small">Toca una pieza</span>'; return; }
           root.querySelectorAll('.tt-cad__pz').forEach(function (o) { o.classList.toggle('sel', o === pz && !pz.classList.contains('sel')); });
           sel = pz.classList.contains('sel') ? pz : null;
           var vacio = root.querySelector('.tt-cad__hueco:not(.lleno)'); if (sel && vacio && root.querySelectorAll('.tt-cad__hueco').length === 1) poner(vacio, sel);
@@ -643,7 +645,7 @@
     var cuenta = cats.map(function () { return 0; }); if (cats.length > 2) $('.tt-cla__cats').style.gridTemplateColumns = 'repeat(' + cats.length + ',1fr)';
     function pinta() {
       $('#ccu').textContent = 'Afirmación ' + (i + 1) + ' de ' + a.length; $('#lf').hidden = true; $('#ln').hidden = true;
-      $('#carta').className = 'tt-cla__carta'; $('#carta').innerHTML = '<p>' + rt(a[i].texto) + '</p><span class="tt-small">' + ico('drag_indicator', 'font-size:16px') + 'Arrástrala o toca una categoría</span>';
+      $('#carta').className = 'tt-cla__carta'; $('#carta').innerHTML = '<p>' + rt(a[i].texto) + '</p><span class="tt-small">' + ico('drag_indicator', 'font-size:16px') + 'Toca una categoría</span>';
     }
     function decide(k) {
       if (!$('#ln').hidden) return;
