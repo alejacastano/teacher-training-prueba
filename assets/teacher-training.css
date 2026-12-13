@@ -1142,6 +1142,24 @@ a.tt-btn{text-decoration:none}
 .tt-hr__cp{width:auto;height:30px;padding:0 10px;gap:5px;display:inline-flex;align-items:center;font:inherit;font-size:12.5px;font-weight:700;color:var(--curso-oscuro,#0f1e3d);border:1px solid #cfe0c6;white-space:nowrap}
 .tt-hr__cp.ok{color:#2f6b1e;border-color:#8cc084}
 
+/* Introducción a un quiz: la tarjeta de la derecha se llena con lo que mide o cómo leer el resultado */
+.tt-qi{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.tt-qi__card{align-self:center}
+.tt-qi__body{display:flex;flex-direction:column;gap:12px}
+.tt-qi__meta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tt-qi__meta li{display:flex;align-items:center;gap:8px;background:var(--curso-claro,#e7edf8);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--curso-oscuro,#0f1e3d);line-height:1.25}
+.tt-qi__meta .tt-icon{color:var(--curso,#3557a8)}
+.tt-qi__et{margin:4px 0 0}
+.tt-qi__lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tt-qi__eje{display:flex;gap:12px;align-items:flex-start;border:1px solid #dce3ee;border-radius:12px;padding:10px 12px}
+.tt-qi__eje>.tt-icon{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--curso-claro,#e7edf8);color:var(--curso,#3557a8);font-size:21px}
+.tt-qi__eje b{display:block;font-size:15px;color:var(--curso-oscuro,#0f1e3d)}.tt-qi__eje span{font-size:13.5px;color:#3a4560;line-height:1.38}
+.tt-qi__tema{display:flex;gap:8px;align-items:center;font-size:15px;color:#2b3550}.tt-qi__tema .tt-icon{color:var(--curso,#3557a8)}
+.tt-qi__lectura li{display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--curso,#3557a8);background:#fafbfd;border-radius:0 10px 10px 0;padding:8px 12px}
+.tt-qi__lectura b{font-size:14.5px;color:var(--curso-oscuro,#0f1e3d)}.tt-qi__lectura span{font-size:13.5px;color:#3a4560;line-height:1.38}
+@media (max-width:980px){.tt-qi{gap:16px}.tt-qi .tt-cover-h1{font-size:30px!important;line-height:36px!important}.tt-qi__meta li{font-size:12.5px;padding:6px 8px}.tt-qi__eje{padding:8px 10px}.tt-qi__eje>.tt-icon{width:30px;height:30px}}
+@media (max-width:760px){.tt-qi{grid-template-columns:1fr}}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

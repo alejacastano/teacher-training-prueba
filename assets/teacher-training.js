@@ -1027,22 +1027,29 @@
     if (g.s) guardar();
   };
 
+  /* Introducción a un quiz nativo de Arukay: condiciones arriba y, debajo, qué mide o cómo leer el resultado */
   P.quizintro = function (d, root) {
-    if (d.tipo === 'capitulo' || d.tipo === 'diagnostico') {
-      var diag = d.tipo === 'diagnostico';
-      root.innerHTML = head({ cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre }, diag ? 'Antes de empezar' : 'Quiz del capítulo') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">' +
-        '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:38px;line-height:44px">' + esc(d.titulo || (diag ? '¿Qué sabes ya de mBlock?' : 'Comprueba lo que aprendiste')) + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
-        '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'El quiz está justo debajo de este recuadro.</p></div>' +
-        '<div class="tt-card"><div class="tt-card__top" style="background:var(--' + (diag ? 'entender' : 'fijar') + ')"></div><div class="tt-card__body"><ul class="tt-lista">' +
-        [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite'], [diag ? 'explore' : 'fact_check', diag ? 'No tiene nota: te muestra por dónde empezar' : 'De práctica: el quiz que certifica está en el último capítulo'], ['replay', 'Ves por qué cada respuesta es correcta y puedes repetirlo']].map(function (x) { return '<li>' + ico(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') +
-        '</ul></div></div></div>';
-      return;
+    var diag = d.tipo === 'diagnostico', cap = d.tipo === 'capitulo' || diag;
+    var meta = cap ? [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite'], [diag ? 'explore' : 'fact_check', diag ? 'Sin nota: te orienta' : 'De práctica, sin nota'], ['replay', 'Puedes repetirlo']]
+      : [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite'], ['percent', 'Apruebas con ' + d.aprobacion + ' %'], ['workspace_premium', 'Activa tu certificado']];
+    var bloque;
+    if (diag) {
+      bloque = ['Cómo leer tu resultado', (d.lectura || [['0 a 2 correctas', 'Empieza por el capítulo 1 y recórrelo completo.'], ['3 o 4 correctas', 'Empieza por el capítulo 1 y detente en los temas que fallaste.'], ['5 correctas', 'Ya manejas lo básico: avanza al capítulo que más necesites.']]).map(function (x) {
+        return '<li><b>' + esc(x[0]) + '</b><span>' + rt(x[1]) + '</span></li>'; })];
+    } else if (cap) {
+      bloque = ['Qué vas a comprobar', (d.temas || []).map(function (t) { return '<li class="tt-qi__tema">' + ico('check_circle', 'font-size:18px') + '<span>' + rt(t) + '</span></li>'; })];
+    } else {
+      bloque = ['Qué mide', (d.mide || [['school', 'Dominar el tema', 'Predecir qué hace un programa o una fórmula.'], ['menu_book', 'Conocer el curso', 'Usar la guía docente y Tutor Kay.'], ['forum', 'Guiar sin dar la respuesta', 'Elegir la pregunta que ayuda al estudiante.']]).map(function (x) {
+        return '<li class="tt-qi__eje">' + ico(x[0]) + '<span><b>' + esc(x[1]) + '</b>' + rt(x[2]) + '</span></li>'; })];
     }
-    root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Quiz final') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">' +
-      '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Demuestra que sabes guiar</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
+    var titulo = cap ? esc(d.titulo || (diag ? '¿Qué sabes ya de mBlock?' : 'Comprueba lo que aprendiste')) : esc(d.titulo || 'Demuestra que sabes guiar');
+    root.innerHTML = head(cap ? { cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre } : { cursoNombre: d.cursoNombre }, diag ? 'Antes de empezar' : cap ? 'Quiz del capítulo' : 'Quiz final') +
+      '<div class="tt-body tt-qi"><div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:38px;line-height:44px">' + titulo + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
       '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_downward', 'font-size:18px') + 'El quiz está justo debajo de este recuadro.</p></div>' +
-      '<div class="tt-card"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body"><ul class="tt-lista">' +
-      [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite: piénsalo con calma'], ['percent', 'Apruebas con ' + d.aprobacion + ' %'], ['replay', 'Si te equivocas, ves por qué y puedes repetirlo'], ['workspace_premium', 'Al aprobar, se activa tu certificado']].map(function (x) { return '<li>' + ico(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul></div></div></div>';
+      '<div class="tt-card tt-qi__card"><div class="tt-card__top" style="background:var(--curso,var(--' + (diag ? 'entender' : cap ? 'fijar' : 'entender') + '))"></div><div class="tt-card__body tt-qi__body">' +
+      '<ul class="tt-qi__meta">' + meta.map(function (x) { return '<li>' + ico(x[0], 'font-size:19px') + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul>' +
+      (bloque[1].length ? '<p class="tt-eyebrow tt-qi__et">' + bloque[0] + '</p><ul class="tt-qi__lista' + (diag ? ' tt-qi__lectura' : '') + '">' + bloque[1].join('') + '</ul>' : '') +
+      '</div></div></div>';
   };
   P.fin = function (d, root) {
     if (d.sesion) {
