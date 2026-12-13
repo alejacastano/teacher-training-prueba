@@ -1486,3 +1486,4 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 @media (max-width:860px){.tt-arb2{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto;gap:14px}.tt-arb2__raiz{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;padding:10px 14px}.tt-arb2__raiz::after{display:none}.tt-arb2__arte{grid-row:1/4;min-height:0;height:100px}.tt-arb2__det{min-height:220px}}
 .tt-arb2__arte{overflow:visible}
 @media (max-width:860px){.tt-arb2__arte{height:auto;min-height:0;max-height:none;padding:8px}.tt-arb2__arte .tt-ilus{max-height:96px}.tt-arb2__arte .tt-arb__ico{width:64px;height:64px}.tt-arb2__arte .tt-arb__ico .tt-icon{font-size:36px}}
+/* publicación 202612131805 */
