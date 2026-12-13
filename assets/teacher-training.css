@@ -1487,3 +1487,16 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-arb2__arte{overflow:visible}
 @media (max-width:860px){.tt-arb2__arte{height:auto;min-height:0;max-height:none;padding:8px}.tt-arb2__arte .tt-ilus{max-height:96px}.tt-arb2__arte .tt-arb__ico{width:64px;height:64px}.tt-arb2__arte .tt-arb__ico .tt-icon{font-size:36px}}
 /* publicación 202612131805 */
+/* Hoja dentro de una columna (caso de aula, ejemplo): nunca más ancha que su columna */
+.tt-col > .tt-hoja,.tt-vis .tt-hoja{table-layout:fixed;width:100%;max-width:100%}
+.tt-col > .tt-hoja td span{overflow-wrap:anywhere}
+.tt-col > .tt-hoja td.num span{font-size:13px;line-height:18px}
+.tt-col > .tt-hoja th.fila{width:32px}
+.tt-fx{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;font:500 13px/18px var(--font-body);color:var(--ink-muted)}
+.tt-fx b{font:italic 700 14px/18px var(--font-body);color:var(--curso-oscuro,var(--marino))}
+.tt-fx__c{padding:1px 8px;border-radius:6px;background:var(--surface-sunken,#eef2f7);font-family:var(--font-mono)}
+.tt-fx code{font:500 13.5px/18px var(--font-mono);color:var(--ink);overflow-wrap:anywhere}
+.tt-fx + .tt-hoja{border-top-left-radius:0}
+.tt-hojafx{display:flex;flex-direction:column;min-width:0}
+.tt-hojafx .tt-hoja{table-layout:fixed;width:100%;max-width:100%}
+.tt-hojafx .tt-hoja td.num span{font-size:13px;line-height:18px}

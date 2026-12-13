@@ -393,13 +393,13 @@
     }).join('') + '</div>';
   }
   function hojaEstatica(t) {
-    var cols = t.filas[0].length, h = '<table class="tt-hoja"><tr><th class="fila"></th>';
+    var cols = t.filas[0].length, h = (t.fx ? '<div class="tt-hojafx"><div class="tt-fx"><b>fx</b><span class="tt-fx__c">' + esc(t.fx.celda) + '</span><code>' + esc(t.fx.formula) + '</code></div>' : '') + '<table class="tt-hoja"><tr><th class="fila"></th>';
     for (var c = 0; c < cols; c++) h += '<th>' + String.fromCharCode(65 + c) + '</th>';
     h += '</tr>';
     t.filas.forEach(function (f, i) {
       h += '<tr><th class="fila">' + (i + 1) + '</th>' + f.map(function (v) { return '<td class="' + (typeof v === 'number' || /^=/.test(v) ? 'num' : '') + '"><span>' + esc(typeof v === 'number' ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : v) + '</span></td>'; }).join('') + '</tr>';
     });
-    return h + '</table>';
+    return h + '</table>' + (t.fx ? '</div>' : '');
   }
   /* Un "visual" sirve en infografía, ejemplo resuelto y caso de aula, en cualquier línea. */
   function visual(v) {
