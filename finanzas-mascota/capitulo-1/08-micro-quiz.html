@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=61f0229e">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=85fc5b85">
 <style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
 </head>
 <body>
@@ -36,7 +36,38 @@
     "Formato de moneda"
    ],
    "correcta": 2,
-   "porque": "Sin **=** Excel lo toma como texto, no como fórmula."
+   "porque": "Sin **=** Excel lo toma como texto, no como fórmula.",
+   "visual": {
+    "etiqueta": "Presupuesto de Leo",
+    "hoja": {
+     "filas": [
+      [
+       "Concepto",
+       "Valor"
+      ],
+      [
+       "Mesada",
+       200000
+      ],
+      [
+       "Transporte",
+       45000
+      ],
+      [
+       "Salidas",
+       60000
+      ],
+      [
+       "Ahorro",
+       50000
+      ],
+      [
+       "Total",
+       "SUMA(B2:B5)"
+      ]
+     ]
+    }
+   }
   },
   {
    "enunciado": "Leo cuenta cuántas veces pagó en efectivo con `=CONTAR.SI.CONJUNTO(A2:A4;\"Efectivo\")`. ¿Qué devuelve?",
@@ -80,10 +111,33 @@
     "Ahorrar $300.000 para el viaje antes del 15 de diciembre"
    ],
    "correcta": 3,
-   "porque": "Tiene cifra, propósito y **fecha**: se puede medir y seguir."
+   "porque": "Tiene cifra, propósito y **fecha**: se puede medir y seguir.",
+   "visual": {
+    "etiqueta": "Lo que sabe Leo",
+    "hoja": {
+     "filas": [
+      [
+       "Dato",
+       "Valor"
+      ],
+      [
+       "Fecha del viaje familiar",
+       "20 de diciembre"
+      ],
+      [
+       "Aporte que le piden",
+       "$300.000"
+      ],
+      [
+       "Lo que puede ahorrar",
+       "$50.000 al mes"
+      ]
+     ]
+    }
+   }
   },
   {
-   "enunciado": "Leo suma lo que pagó con tarjeta con `=SUMAR.SI.CONJUNTO(D2:D9;C2:C9;\"Tarjeta\")`. ¿Qué es D2:D9?",
+   "enunciado": "Leo suma lo que pagó con tarjeta con `=SUMAR.SI.CONJUNTO(D2:D6;C2:C6;\"Tarjeta\")`. ¿Qué es D2:D6?",
    "opciones": [
     "El rango del criterio",
     "El rango que se suma",
@@ -91,7 +145,51 @@
     "El total"
    ],
    "correcta": 1,
-   "porque": "En SUMAR.SI.CONJUNTO **el rango que se suma va primero**; después, los pares de rango y criterio."
+   "porque": "En SUMAR.SI.CONJUNTO **el rango que se suma va primero**; después, los pares de rango y criterio.",
+   "visual": {
+    "etiqueta": "Gastos de Leo",
+    "hoja": {
+     "filas": [
+      [
+       "Fecha",
+       "Concepto",
+       "Medio",
+       "Valor"
+      ],
+      [
+       "02/11",
+       "Bus",
+       "Efectivo",
+       3000
+      ],
+      [
+       "04/11",
+       "Cine",
+       "Tarjeta",
+       18000
+      ],
+      [
+       "07/11",
+       "Almuerzo",
+       "Efectivo",
+       12000
+      ],
+      [
+       "10/11",
+       "Libro",
+       "Tarjeta",
+       35000
+      ],
+      [
+       "18/11",
+       "Regalo",
+       "Tarjeta",
+       25000
+      ]
+     ]
+    }
+   },
+   "_id": "Leo suma lo que pagó con tarjeta"
   },
   {
    "enunciado": "La familia de Leo quiere ver cuánto gastó cada persona con cada medio de pago. ¿Qué herramienta lo muestra de una vez?",
@@ -102,7 +200,39 @@
     "La función PROMEDIO"
    ],
    "correcta": 0,
-   "porque": "La **tabla dinámica** cruza personas y medios de pago sin escribir una fórmula por casilla."
+   "porque": "La **tabla dinámica** cruza personas y medios de pago sin escribir una fórmula por casilla.",
+   "visual": {
+    "etiqueta": "Gastos de la familia (primeras filas)",
+    "hoja": {
+     "filas": [
+      [
+       "Persona",
+       "Medio",
+       "Valor"
+      ],
+      [
+       "Leo",
+       "Efectivo",
+       15000
+      ],
+      [
+       "Mamá",
+       "Tarjeta",
+       120000
+      ],
+      [
+       "Papá",
+       "Efectivo",
+       40000
+      ],
+      [
+       "Leo",
+       "Tarjeta",
+       25000
+      ]
+     ]
+    }
+   }
   }
  ],
  "conexion": "Sin reloj y sin nota. Si fallas alguna, lee el porqué: son las mismas dificultades de tus estudiantes.",
@@ -110,6 +240,6 @@
  "total": 17
 }
 </script>
-<script src="../../assets/teacher-training.js?v=61f0229e"></script>
+<script src="../../assets/teacher-training.js?v=85fc5b85"></script>
 </body>
 </html>

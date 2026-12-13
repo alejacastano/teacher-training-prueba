@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=61f0229e">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=85fc5b85">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
@@ -48,12 +48,12 @@
     ]
    },
    "opciones": [
-    "Debería ser «cambiar x en -10»",
     "Falta un ciclo «por siempre»",
     "Debería cambiar y",
+    "Debería ser «cambiar x en -10»",
     "Falta una variable"
    ],
-   "correcta": 0,
+   "correcta": 2,
    "porque": "Para ir a la izquierda, x debe **disminuir**: «cambiar x en -10»."
   },
   {
@@ -92,13 +92,34 @@
   {
    "enunciado": "¿Cuál de estos datos conviene guardar como constante en la fábrica?",
    "opciones": [
-    "La meta de piezas del día",
     "Las piezas producidas",
     "Los defectos encontrados",
-    "La posición de la pieza"
+    "La posición de la pieza",
+    "La meta de piezas del día"
    ],
-   "correcta": 0,
-   "porque": "La meta **no cambia** mientras corre el programa; las demás sí."
+   "correcta": 3,
+   "porque": "La meta **no cambia** mientras corre el programa; las demás sí.",
+   "visual": {
+    "etiqueta": "Datos del programa de la fábrica a media mañana",
+    "cajas": [
+     [
+      "meta",
+      "120"
+     ],
+     [
+      "piezas",
+      "37"
+     ],
+     [
+      "defectos",
+      "2"
+     ],
+     [
+      "posición x",
+      "-85"
+     ]
+    ]
+   }
   },
   {
    "enunciado": "Con piezas = 12 y defectos = 4, ¿qué dice el programa?",
@@ -125,16 +146,16 @@
     ]
    },
    "opciones": [
-    "Revisar lote",
     "Lote aprobado",
+    "Revisar lote",
     "Nada",
     "Las dos frases"
    ],
-   "correcta": 0,
+   "correcta": 1,
    "porque": "Con «y» deben cumplirse **las dos**; defectos < 3 es falso."
   },
   {
-   "enunciado": "Si demanda = 30, ¿cuánto vale velocidad con «dar a velocidad el valor (demanda / 5)»?",
+   "enunciado": "Con este programa, ¿cuánto vale velocidad?",
    "opciones": [
     "6",
     "35",
@@ -142,13 +163,35 @@
     "150"
    ],
    "correcta": 0,
-   "porque": "30 ÷ 5 = 6."
+   "porque": "30 ÷ 5 = 6.",
+   "_id": "Si demanda = 30",
+   "visual": {
+    "etiqueta": "Programa de la banda transportadora",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al hacer clic en la bandera verde"
+     },
+     {
+      "cat": "variable",
+      "texto": "dar a demanda el valor 30"
+     },
+     {
+      "cat": "variable",
+      "texto": "dar a velocidad el valor (demanda / 5)"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mover (velocidad) pasos"
+     }
+    ]
+   }
   }
  ],
  "recurso": 5,
  "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=61f0229e"></script>
+<script src="../../assets/teacher-training.js?v=85fc5b85"></script>
 </body>
 </html>

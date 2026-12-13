@@ -397,13 +397,15 @@
     for (var c = 0; c < cols; c++) h += '<th>' + String.fromCharCode(65 + c) + '</th>';
     h += '</tr>';
     t.filas.forEach(function (f, i) {
-      h += '<tr><th class="fila">' + (i + 1) + '</th>' + f.map(function (v) { return '<td class="' + (typeof v === 'number' || /^=/.test(v) ? 'num' : '') + '"><span>' + esc(v) + '</span></td>'; }).join('') + '</tr>';
+      h += '<tr><th class="fila">' + (i + 1) + '</th>' + f.map(function (v) { return '<td class="' + (typeof v === 'number' || /^=/.test(v) ? 'num' : '') + '"><span>' + esc(typeof v === 'number' ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : v) + '</span></td>'; }).join('') + '</tr>';
     });
     return h + '</table>';
   }
   /* Un "visual" sirve en infografía, ejemplo resuelto y caso de aula, en cualquier línea. */
   function visual(v) {
     if (!v) return '';
+    if (Array.isArray(v)) return '<div class="tt-visuales">' + v.map(visual).join('') + '</div>';
+    if (v.etiqueta) { var w = Object.assign({}, v); delete w.etiqueta; return '<div class="tt-vis"><p class="tt-vis__et">' + esc(v.etiqueta) + '</p>' + visual(w) + '</div>'; }
     if (v.cajas) return '<div class="tt-cajas">' + v.cajas.map(function (c, i) { return '<div class="tt-caja c-' + 'edipv'[i % 5] + '"><span class="tt-caja__val">' + rt(c[1]) + '</span><span class="tt-caja__nom">' + esc(c[0]) + '</span></div>'; }).join('') + '</div>' + (v.codigoCajas ? codigo(v.codigoCajas) : '');
     if (v.codigo) return codigo(v.codigo, v.marcar);
     if (v.bloques) return bloques(v.bloques);
