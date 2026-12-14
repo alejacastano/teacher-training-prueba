@@ -1501,6 +1501,5 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-hojafx .tt-hoja{table-layout:fixed;width:100%;max-width:100%}
 .tt-hojafx .tt-hoja td.num span{font-size:13px;line-height:18px}
 
-/* Portada: el globo de Aru no invade el panel de la ruta */
-.tt-introx .tt-aruf--suelto .tt-aruf__globo{width:340px;max-width:340px}
-@media (max-width:1000px){.tt-introx .tt-aruf--suelto .tt-aruf__globo{width:270px;max-width:270px}}
+/* Texto de conexión en la portada: una línea de texto, sin Aru */
+.tt-conexion{margin:0;max-width:460px;padding-left:12px;border-left:3px solid var(--line-strong,#c5cfdf);font:500 15px/22px var(--font-body);color:var(--ink-muted)}
