@@ -156,7 +156,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   function guia(t) {
     clearTimeout(tGuia); var g = $('guia');
     if (!t) { g.hidden = true; return; }
-    $('guiat').textContent = t; g.hidden = false; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+    $('guiat').textContent = t; g.hidden = false;
+    var h = $('vista').clientHeight; g.style.bottom = Math.max(20, h - 540 + 20) + 'px'; /* junto a Aru aunque la ventana sea más alta que el recurso */ g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
     tGuia = setTimeout(function () { g.hidden = true; }, Math.max(9000, t.split(' ').length * 420));
   }
   document.addEventListener('click', function (e) { if (e.target.id === 'guiax') { clearTimeout(tGuia); $('guia').hidden = true; } });
