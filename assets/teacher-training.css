@@ -1500,3 +1500,7 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-hojafx{display:flex;flex-direction:column;min-width:0}
 .tt-hojafx .tt-hoja{table-layout:fixed;width:100%;max-width:100%}
 .tt-hojafx .tt-hoja td.num span{font-size:13px;line-height:18px}
+
+/* Portada: el globo de Aru no invade el panel de la ruta */
+.tt-introx .tt-aruf--suelto .tt-aruf__globo{width:340px;max-width:340px}
+@media (max-width:1000px){.tt-introx .tt-aruf--suelto .tt-aruf__globo{width:270px;max-width:270px}}
