@@ -1503,3 +1503,8 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 
 /* Texto de conexión en la portada: una línea de texto, sin Aru */
 .tt-conexion{margin:0;max-width:460px;padding-left:12px;border-left:3px solid var(--line-strong,#c5cfdf);font:500 15px/22px var(--font-body);color:var(--ink-muted)}
+.tt-head > .tt-conexion--cab{flex:1 1 auto;min-width:0;margin:0 18px;padding-left:12px;max-width:none;border-left:3px solid var(--line-strong,#c5cfdf);font:500 14px/19px var(--font-body);color:var(--ink-muted);text-align:left;align-self:center}
+.tt-head.con-conexion > :first-child{flex-shrink:0;white-space:nowrap}
+.tt-head.con-conexion > .tt-where{flex:0 1 auto;max-width:300px}
+@media (max-width:1000px){.tt-head.con-conexion > :first-child{flex-shrink:1;white-space:normal}}
+@media (max-width:1000px){.tt-head > .tt-conexion--cab{font-size:13px;line-height:18px;margin:0 12px}.tt-head.con-conexion > .tt-where{font-size:0;flex:0 0 auto}.tt-head.con-conexion > .tt-where .tt-done{font-size:20px}}
