@@ -154,7 +154,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   }
   var actual = -1;
   /* Ruta plegable: se oculta sola al empezar el capítulo; el docente puede abrirla o cerrarla cuando quiera */
-  var PL = 'tt:' + D.curso + ':ruta', manual = null; try { manual = localStorage.getItem(PL); } catch (e) {}
+  var PL = 'tt:' + D.curso + ':ruta'; try { localStorage.removeItem(PL); } catch (e) {} /* ya no se recuerda: la barra se oculta sola en cada pantalla */
   /* En pantallas angostas (iPad vertical) la ruta empieza plegada y, al abrirla, se superpone al contenido sin achicarlo */
   function estrecho() { return window.innerWidth <= 1000; }
   function plegar(si, recordar) {
@@ -162,7 +162,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('pliega').setAttribute('aria-expanded', si ? 'false' : 'true');
     $('pliega').title = si ? 'Mostrar la ruta del capítulo' : 'Ocultar la ruta';
     $('pliega').querySelector('.tt-icon').textContent = si ? 'left_panel_open' : 'left_panel_close';
-    if (recordar && !estrecho()) { manual = si ? 'oculta' : 'visible'; try { localStorage.setItem(PL, manual); } catch (e) {} }
   }
   $('pliega').addEventListener('click', function () { plegar(!document.querySelector('.cc').classList.contains('plegado'), true); });
   function mini() {
@@ -193,7 +192,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
     guia(P[i].t);
-    if (estrecho()) plegar(true, false); else if (manual === null) plegar(i > 0, false); else plegar(manual === 'oculta', false);
+    plegar(estrecho() || i > 0, false); /* portada con la ruta abierta; cada pantalla, con la ruta oculta y los botones laterales */
     pintar(); mini();
   }
   /* La ruta dentro de la portada también navega: sus recursos se vuelven clicables */
