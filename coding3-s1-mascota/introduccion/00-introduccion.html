@@ -44,6 +44,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc__vista{position:relative;min-width:0;background:var(--surface)}
 .cc__vista iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1;transition:opacity .25s}
 .cc__vista iframe.sale{opacity:0}
+.cc__guia{position:absolute;left:104px;bottom:20px;z-index:4;max-width:min(520px,calc(100% - 150px));background:#fff;border:1px solid var(--line);border-left:4px solid var(--curso,var(--entender));border-radius:14px;padding:10px 36px 11px 14px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:ccGuia .35s cubic-bezier(.2,.8,.2,1) both}
+.cc__guia b{display:block;font:700 11px/15px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--curso-oscuro,var(--entender-ink));margin-bottom:3px}
+.cc__guia p{margin:0;font:500 14.5px/21px var(--font-body);color:var(--ink)}
+.cc__guia::before{content:"";position:absolute;left:-11px;bottom:22px;width:14px;height:14px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.cc__guiax{all:unset;cursor:pointer;position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 18px/1 var(--font-body);color:var(--ink-muted)}
+.cc__guiax:hover{background:var(--surface-sunken,#eef2f7)}
+.cc__guiax:focus-visible{outline:2px solid var(--marino)}
+@keyframes ccGuia{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.cc__guia{left:84px;bottom:14px;max-width:calc(100% - 100px)}.cc__guia p{font-size:13.5px;line-height:19px}}
 .cc__pie{position:absolute;right:16px;bottom:12px;z-index:3;display:none}
 /* Pantallas más angostas: barra lateral compacta */
 @media (max-width:1180px){.cc{grid-template-columns:240px minmax(0,1fr)}.cc__tit{font-size:18px;line-height:22px}.cc__item{font-size:12.5px}.cc__nota{font-size:12px;line-height:17px;max-height:110px}}
@@ -89,7 +98,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
    <button class="cc__btn cc__btn--sig" id="sig" type="button"><span id="sigtxt">Siguiente</span><span class="tt-icon" aria-hidden="true">arrow_forward</span></button></div>
  </nav>
- <main class="cc__vista" id="vista"><p class="cc__aviso" id="aviso" role="status" hidden></p><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe></main>
+ <main class="cc__vista" id="vista"><p class="cc__aviso" id="aviso" role="status" hidden></p><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe><div class="cc__guia" id="guia" role="status" aria-live="polite" hidden><button type="button" class="cc__guiax" id="guiax" aria-label="Cerrar la nota">×</button><b>Nota de Aru</b><p id="guiat"></p></div></main>
 </div>
 <script type="application/json" id="cc-datos">{"curso": "coding3-s1-mascota", "cursoNombre": "Arukay Coding 3", "capitulo": 0, "nombre": "Introducción", "fase": "1 · Empatizar y 2 · Definir", "pregunta": "", "stem": false, "pasos": [{"f": "01-portada.html", "n": "Inicio", "m": "empatizar", "t": ""}, {"f": "02-capacidades.html", "n": "Lo que lograrás", "m": "definir", "t": ""}, {"f": "03-tu-reto.html", "n": "Tu reto en una frase", "m": "definir", "t": ""}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "idear": ["3 · Idear", "lightbulb"], "prototipar": ["4 · Prototipar", "construction"], "evaluar": ["5 · Evaluar", "task_alt"]}, "sinNumero": true, "alTerminar": "¡Listo! Ahora abre la pestaña **Video Intro**, en la barra de arriba."}</script>
 <script>
@@ -142,6 +151,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('mini').innerHTML = (actual === 0 && !D.sinNumero ? '<span class="tt-icon" style="font-size:20px">flag</span>' : n) + '<small>de ' + total + '</small><i><b style="height:' + Math.round(h / Math.max(1, total) * 100) + '%"></b></i>';
   }
 
+  /* Nota de Aru: el texto de conexión que guía cada pantalla. Aparece al entrar y se cierra sola o con la ×. */
+  var tGuia = null;
+  function guia(t) {
+    clearTimeout(tGuia); var g = $('guia');
+    if (!t) { g.hidden = true; return; }
+    $('guiat').textContent = t; g.hidden = false; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+    tGuia = setTimeout(function () { g.hidden = true; }, Math.max(9000, t.split(' ').length * 420));
+  }
+  document.addEventListener('click', function (e) { if (e.target.id === 'guiax') { clearTimeout(tGuia); $('guia').hidden = true; } });
   function ir(i, foco) {
     i = Math.max(0, Math.min(P.length - 1, i)); if (i === actual) return; actual = i;
     var m = $('marco'); m.classList.add('sale');
@@ -153,6 +171,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
+    guia(P[i].t);
     if (estrecho()) plegar(true, false); else if (manual === null) plegar(i > 0, false); else plegar(manual === 'oculta', false);
     pintar(); mini();
   }
