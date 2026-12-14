@@ -90,22 +90,40 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 /* Menú contraído: botones laterales grandes dentro del curso (no se confunden con las flechas de Arukay) */
 .cc__lat{display:none}
 .cc.plegado .cc__nav{display:none}
-.cc.plegado .cc__vista iframe{left:var(--lat);width:calc(100% - var(--lat)*2)}
+.cc .cc__vista iframe{left:var(--lat);width:calc(100% - var(--lat)*2)}
 .cc{--lat:68px}
-.cc.plegado .cc__lat{all:unset;box-sizing:border-box;position:absolute;top:0;bottom:0;width:var(--lat);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:#edf1f7;color:var(--marino);font:700 12px/15px var(--font-body);text-align:center;transition:background .2s}
-.cc.plegado .cc__lat--ant{left:0;border-right:1px solid var(--line)}
-.cc.plegado .cc__lat--sig{right:0;border-left:1px solid var(--line)}
-.cc.plegado .cc__lat:hover{background:#e1e8f2}
-.cc.plegado .cc__lat:focus-visible{outline:3px solid var(--marino);outline-offset:-3px}
-.cc.plegado .cc__lat[disabled]{opacity:.35;pointer-events:none}
+.cc .cc__lat{all:unset;box-sizing:border-box;position:absolute;top:0;bottom:0;width:var(--lat);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:#edf1f7;color:var(--marino);font:700 12px/15px var(--font-body);text-align:center;transition:background .2s}
+.cc .cc__lat--ant{left:0;border-right:1px solid var(--line)}
+.cc .cc__lat--sig{right:0;border-left:1px solid var(--line)}
+.cc .cc__lat:hover{background:#e1e8f2}
+.cc .cc__lat:focus-visible{outline:3px solid var(--marino);outline-offset:-3px}
+.cc .cc__lat[disabled]{opacity:.35;pointer-events:none}
 .cc__lat i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;font-style:normal;transition:transform .2s}
 .cc__lat--ant i{border:2px solid var(--marino);background:#fff}
 .cc__lat--sig i{background:var(--practicar);color:#fff;box-shadow:0 6px 16px rgba(240,83,45,.3)}
 .cc__lat .tt-icon{font-size:28px}
-.cc.plegado .cc__lat--ant:hover i{transform:translateX(-3px)}
-.cc.plegado .cc__lat--sig:hover i{transform:translateX(3px)}
-.cc.plegado .cc__guia{left:calc(var(--lat) + 104px);max-width:min(520px,calc(100% - var(--lat)*2 - 150px))}
-@media (max-width:1000px){.cc{--lat:52px}.cc__lat i{width:42px;height:42px}.cc__lat .tt-icon{font-size:24px}.cc.plegado .cc__lat{font-size:11px;line-height:13px}.cc.plegado .cc__guia{left:calc(var(--lat) + 84px)}}
+.cc .cc__lat--ant:hover i{transform:translateX(-3px)}
+.cc .cc__lat--sig:hover i{transform:translateX(3px)}
+.cc .cc__guia{left:calc(var(--lat) + 104px);max-width:min(520px,calc(100% - var(--lat)*2 - 150px))}
+@media (max-width:1000px){.cc{--lat:52px}.cc__lat i{width:42px;height:42px}.cc__lat .tt-icon{font-size:24px}.cc .cc__lat{font-size:11px;line-height:13px}.cc .cc__guia{left:calc(var(--lat) + 84px)}}
+/* En las pantallas del capítulo (no en la portada) la ruta se abre ENCIMA del contenido: el recurso no se mueve */
+.cc.navlat{grid-template-columns:64px minmax(0,1fr)!important}
+.cc.navlat .cc__vista{grid-column:2}
+.cc.navlat:not(.plegado) .cc__lado{position:absolute;top:0;left:0;bottom:0;width:300px;z-index:30;box-shadow:10px 0 30px rgba(15,30,61,.3)}
+.cc.navlat:not(.plegado) .cc__nota{display:block}
+.cc__velo{display:none}
+.cc.navlat:not(.plegado) .cc__velo{display:block;position:absolute;inset:0;z-index:20;background:rgba(15,30,61,.25);border:0;padding:0;cursor:pointer}
+/* Aviso: qué flechas mueven el curso y cuáles mueven Arukay */
+.cc__tip{position:absolute;right:calc(var(--lat) + 14px);top:50%;transform:translateY(-50%);z-index:6;width:min(300px,calc(100% - var(--lat)*2 - 40px));background:var(--marino);color:#fff;border-radius:14px;padding:12px 38px 13px 16px;font:500 14px/20px var(--font-body);box-shadow:0 12px 32px rgba(15,30,61,.28);animation:ccGuia .35s cubic-bezier(.2,.8,.2,1) both}
+.cc__tip b{display:block;font:700 11px/15px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--dt-evaluar,#7cc8f0);margin-bottom:4px}
+.cc__tip::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;background:var(--marino);transform:translateY(-50%) rotate(45deg)}
+.cc__tip[hidden]{display:none}
+.cc__tipx{all:unset;cursor:pointer;position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 18px/1 var(--font-body);color:#c9d6ee}
+.cc__tipx:hover{background:rgba(255,255,255,.12)}
+.cc__tipx:focus-visible{outline:2px solid #fff}
+.cc:not(.navlat) .cc__tip{display:none}
+/* La navegación entre pantallas es solo con los botones laterales */
+.cc__nav{display:none!important}
 </style>
 </head>
 <body>
@@ -117,7 +135,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   <div class="cc__nav"><button class="cc__btn cc__btn--ant" id="ant" type="button" aria-label="Recurso anterior"><span class="tt-icon" aria-hidden="true">arrow_back</span></button>
    <button class="cc__btn cc__btn--sig" id="sig" type="button"><span id="sigtxt">Siguiente</span><span class="tt-icon" aria-hidden="true">arrow_forward</span></button></div>
  </nav>
- <main class="cc__vista" id="vista"><p class="cc__aviso" id="aviso" role="status" hidden></p><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe><button type="button" class="cc__lat cc__lat--ant" id="lant" aria-label="Pantalla anterior del curso"><i><span class="tt-icon" aria-hidden="true">arrow_back</span></i><span>Pantalla<br>anterior</span></button><button type="button" class="cc__lat cc__lat--sig" id="lsig" aria-label="Siguiente pantalla del curso"><i><span class="tt-icon" aria-hidden="true">arrow_forward</span></i><span id="lsigtxt">Siguiente<br>pantalla</span></button><div class="cc__guia" id="guia" role="status" aria-live="polite" hidden><button type="button" class="cc__guiax" id="guiax" aria-label="Cerrar la nota">×</button><b>Nota de Aru</b><p id="guiat"></p></div></main>
+ <main class="cc__vista" id="vista"><p class="cc__aviso" id="aviso" role="status" hidden></p><iframe id="marco" title="Recurso del capítulo" allow="fullscreen" allowfullscreen></iframe><button type="button" class="cc__lat cc__lat--ant" id="lant" aria-label="Pantalla anterior del curso"><i><span class="tt-icon" aria-hidden="true">arrow_back</span></i><span>Pantalla<br>anterior</span></button><button type="button" class="cc__lat cc__lat--sig" id="lsig" aria-label="Siguiente pantalla del curso"><i><span class="tt-icon" aria-hidden="true">arrow_forward</span></i><span id="lsigtxt">Siguiente<br>pantalla</span></button><button type="button" class="cc__velo" id="velo" aria-label="Cerrar la ruta del capítulo" tabindex="-1"></button><div class="cc__tip" id="tip" role="note" hidden><button type="button" class="cc__tipx" id="tipx" aria-label="Cerrar el aviso">×</button><b>Para avanzar en el curso</b>Usa las flechas de los lados para pasar las pantallas de este capítulo. Las flechas de Arukay, abajo, cambian de sección.</div><div class="cc__guia" id="guia" role="status" aria-live="polite" hidden><button type="button" class="cc__guiax" id="guiax" aria-label="Cerrar la nota">×</button><b>Nota de Aru</b><p id="guiat"></p></div></main>
 </div>
 <script type="application/json" id="cc-datos">{"curso": "coding3-s1-mascota", "cursoNombre": "Arukay Coding 3", "capitulo": 1, "nombre": "Programar paso a paso", "fase": "3 · Idear", "pregunta": "", "stem": false, "pasos": [{"f": "01-introduccion.html", "n": "Bienvenida", "m": "inicio", "t": "Te damos la bienvenida al primer capítulo. Vas a conocer a Max y a su profesora Nora, que te acompañarán todo el curso, y a Burbujitas, un pez que vive en una pecera llena de basura."}, {"f": "02-video.html", "n": "Video", "m": "entender", "t": "Antes de tocar un bloque, mira cómo arranca todo. En pocos minutos verás la pecera contaminada que tus estudiantes encuentran en la sesión 1 y el primer programa que empieza a cambiarla."}, {"f": "03-carrusel.html", "n": "Carrusel", "m": "entender", "t": "Cinco sesiones, cinco ideas que se suman. Nora las presenta una por una: pasa las láminas con calma y fíjate en la pista para tu clase."}, {"f": "04-mapa.html", "n": "Mapa de conceptos", "m": "entender", "t": "Ahora junta las piezas. El mapa muestra cómo se conectan secuencias, ciclos, eventos, condicionales y variables; toca cada rama y verás los bloques que tus estudiantes usan."}, {"f": "05-tarjetas.html", "n": "Tarjetas de memoria", "m": "fijar", "t": "Es momento de fijar lo que viste. Antes de voltear cada tarjeta, intenta responder en voz alta: así sabrás qué tienes claro y qué conviene mirar otra vez."}, {"f": "06-micro-quiz.html", "n": "Micro-quiz", "m": "fijar", "t": "Cinco preguntas cortas para comprobar cómo vas, sin tiempo y con la explicación de cada respuesta. Si alguna te hace dudar, esa duda también aparecerá en tu salón."}, {"f": "07-ejemplo-resuelto.html", "n": "Ejemplo resuelto", "m": "practicar", "t": "Llegó el momento de practicar. Antes de llevar el reto a tu grupo, sigue paso a paso cómo se resuelve el contador de residuos de la sesión 4 y fíjate dónde suele estar el error."}, {"f": "08-reto.html", "n": "Reto del curso", "m": "practicar", "t": "Ahora te toca a ti. Es el reto de la sesión 2: ordena los bloques para que Burbujitas nade sin detenerse. Si te equivocas, mucho mejor: sabrás qué preguntarles a tus estudiantes."}, {"f": "09-caso-de-aula.html", "n": "Caso de aula", "m": "mediar", "t": "Max se acerca a Nora seguro de que su programa funciona, pero el pez cambia de color una sola vez. ¿Qué le preguntarías para que descubra el error por su cuenta?"}, {"f": "10-comunidad.html", "n": "Comunidad", "m": "mediar", "t": "Otros docentes ya llevaron este módulo al aula. Lee lo que les funcionó y deja tu propia idea: una estrategia compartida le ahorra tiempo a alguien más."}, {"f": "11-para-tu-clase.html", "n": "Para tu clase", "m": "mediar", "t": "Guarda esta ficha antes de seguir. Reúne los errores más comunes del módulo y las preguntas que ayudan a guiarlos; tenla a mano el día de la clase."}, {"f": "12-reto-integrador.html", "n": "Reto integrador", "m": "practicar", "t": "El último reto une todo el capítulo: Burbujitas limpia la pecera, cuenta lo que recoge y celebra al terminar. Es el mismo cierre que viven tus estudiantes en la sesión 5.", "g": "Reto integrador"}, {"f": "13-cierre.html", "n": "Cierre del capítulo", "m": "kay", "t": "Terminaste el primer capítulo. Mira todo lo que ya sabes guiar; en el siguiente, los programas empiezan a tomar decisiones por su cuenta.", "g": "Cierre"}], "momentos": {"entender": ["Entender", "lightbulb"], "fijar": ["Fijar", "style"], "practicar": ["Practicar", "code"], "mediar": ["Mediar", "forum"], "kay": ["Tutor Kay", "smart_toy"], "empatizar": ["1 · Empatizar", "hearing"], "definir": ["2 · Definir", "edit_note"], "idear": ["3 · Idear", "lightbulb"], "prototipar": ["4 · Prototipar", "construction"], "evaluar": ["5 · Evaluar", "task_alt"]}, "alTerminar": "¡Capítulo terminado! Para elegir otro, vuelve a la página 1 de Capítulos con los números de arriba."}</script>
 <script>
@@ -183,7 +201,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     i = Math.max(0, Math.min(P.length - 1, i)); if (i === actual) return; actual = i;
     var m = $('marco'); m.classList.add('sale');
     setTimeout(function () { m.src = P[i].f; }, 150);
-    m.onload = function () { m.classList.remove('sale'); escucharRuta(); };
+    m.onload = function () { m.classList.remove('sale'); escucharRuta(); atajosEnRecurso(); };
     botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     botones[i].scrollIntoView({ block: 'nearest' });
     $('ant').disabled = i === 0; $('sig').disabled = false;
@@ -192,7 +210,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
     guia(P[i].t);
-    plegar(estrecho() || i > 0, false); /* portada con la ruta abierta; cada pantalla, con la ruta oculta y los botones laterales */
+    document.querySelector('.cc').classList.toggle('navlat', estrecho() || i > 0); plegar(estrecho() || i > 0, false); if (i > 0) avisoFlechas(); /* portada con la ruta abierta; cada pantalla, con la ruta oculta y los botones laterales */
     pintar(); mini();
   }
   /* La ruta dentro de la portada también navega: sus recursos se vuelven clicables */
@@ -208,10 +226,44 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
       });
     } catch (e) {}
   }
-  botones.forEach(function (b, i) { b.addEventListener('click', function () { ir(i); }); });
+  botones.forEach(function (b, i) { b.addEventListener('click', function () { if (i === actual && document.querySelector('.cc').classList.contains('navlat')) plegar(true, false); ir(i); }); });
   $('ant').addEventListener('click', function () { ir(actual - 1); });
-  $('lant').addEventListener('click', function () { $('ant').click(); });
-  $('lsig').addEventListener('click', function () { $('sig').click(); });
+
+  /* Aviso de las flechas: una vez por capítulo y navegador; se cierra solo, con la × o al usar una flecha */
+  var TIP = 'tt:' + D.curso + ':aviso-flechas', tTip = null;
+  function avisoFlechas() {
+    try { if (localStorage.getItem(TIP)) return; localStorage.setItem(TIP, '1'); } catch (e) {}
+    $('tip').hidden = false; clearTimeout(tTip); tTip = setTimeout(cerrarTip, 12000);
+  }
+  function cerrarTip() { clearTimeout(tTip); $('tip').hidden = true; }
+  $('tipx').addEventListener('click', cerrarTip);
+  $('velo').addEventListener('click', function () { plegar(true, false); });
+  /* Atajos: flechas del teclado y deslizar el dedo, también desde dentro del recurso */
+  function editable(t) {
+    if (!t || !t.closest) return false;
+    return !!t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"],[role=tablist],[role=slider],[role=radiogroup],[role=listbox],[role=menu],.tt-code,.cm-editor,video,audio');
+  }
+  function teclas(e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || editable(e.target)) return;
+    if (e.key === 'Escape' && !document.querySelector('.cc').classList.contains('plegado') && document.querySelector('.cc').classList.contains('navlat')) { plegar(true, false); return; }
+    if (e.key === 'ArrowRight' && actual < P.length - 1) { e.preventDefault(); cerrarTip(); $('sig').click(); }
+    else if (e.key === 'ArrowLeft' && actual > 0) { e.preventDefault(); cerrarTip(); $('ant').click(); }
+  }
+  function deslizar(doc) {
+    var x0 = 0, y0 = 0, t0 = 0, ok = false;
+    doc.addEventListener('touchstart', function (e) { if (e.touches.length !== 1 || editable(e.target)) { ok = false; return; } ok = true; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+    doc.addEventListener('touchend', function (e) {
+      if (!ok) return; ok = false;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Date.now() - t0 > 700 || Math.abs(dx) < 90 || Math.abs(dy) > Math.abs(dx) * 0.5) return;
+      cerrarTip(); if (dx < 0 && actual < P.length - 1) $('sig').click(); else if (dx > 0 && actual > 0) $('ant').click();
+    }, { passive: true });
+  }
+  document.addEventListener('keydown', teclas);
+  deslizar(document);
+  function atajosEnRecurso() { try { var d = $('marco').contentDocument; if (d && !d._ttAtajos) { d._ttAtajos = 1; d.addEventListener('keydown', teclas); deslizar(d); } } catch (e) {} }
+  $('lant').addEventListener('click', function () { cerrarTip(); $('ant').click(); });
+  $('lsig').addEventListener('click', function () { cerrarTip(); $('sig').click(); });
   function avisar() {
     var a = $('aviso'); a.innerHTML = '<span class="tt-icon" aria-hidden="true">task_alt</span><span>' + esc(D.alTerminar || '¡Listo! Sigue con la siguiente pestaña o página de Arukay, en la barra de arriba.').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') + '</span>';
     a.hidden = false; clearTimeout(a._t); a._t = setTimeout(function () { a.hidden = true; }, 7000);
