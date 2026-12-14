@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
 .cc__vista{position:relative;min-width:0;background:var(--surface)}
 .cc__vista iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1;transition:opacity .25s}
 .cc__vista iframe.sale{opacity:0}
-.cc__guia{position:absolute;left:104px;bottom:20px;z-index:4;max-width:min(520px,calc(100% - 150px));background:#fff;border:1px solid var(--line);border-left:4px solid var(--curso,var(--entender));border-radius:14px;padding:10px 36px 11px 14px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:ccGuia .35s cubic-bezier(.2,.8,.2,1) both}
+.cc__guia{position:absolute;left:104px;bottom:16px;z-index:4;max-width:min(520px,calc(100% - 150px));background:#fff;border:1px solid var(--line);border-left:4px solid var(--curso,var(--entender));border-radius:14px;padding:10px 36px 11px 14px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:ccGuia .35s cubic-bezier(.2,.8,.2,1) both}
 .cc__guia b{display:block;font:700 11px/15px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--curso-oscuro,var(--entender-ink));margin-bottom:3px}
 .cc__guia p{margin:0;font:500 14.5px/21px var(--font-body);color:var(--ink)}
 .cc__guia::before{content:"";position:absolute;left:-11px;bottom:22px;width:14px;height:14px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
@@ -157,7 +157,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     clearTimeout(tGuia); var g = $('guia');
     if (!t) { g.hidden = true; return; }
     $('guiat').textContent = t; g.hidden = false;
-    var h = $('vista').clientHeight; g.style.bottom = Math.max(20, h - 540 + 20) + 'px'; /* junto a Aru aunque la ventana sea más alta que el recurso */ g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+    g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
     tGuia = setTimeout(function () { g.hidden = true; }, Math.max(9000, t.split(' ').length * 420));
   }
   document.addEventListener('click', function (e) { if (e.target.id === 'guiax') { clearTimeout(tGuia); $('guia').hidden = true; } });
