@@ -188,7 +188,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   }
 
   /* Nota de Aru: el texto de conexión que guía cada pantalla. Aparece al entrar y se cierra sola o con la ×. */
-  var tGuia = null;
+  var tGuia = null, pendienteGuia = null;
+  function aruAbajo() { try { var d = $('marco').contentDocument, a = d && d.querySelector('.tt-aruf--cab'); return !!a && d.defaultView.getComputedStyle(a).position === 'fixed'; } catch (e) { return false; } }
   function guia(t) {
     clearTimeout(tGuia); var g = $('guia');
     if (!t) { g.hidden = true; return; }
@@ -201,7 +202,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     i = Math.max(0, Math.min(P.length - 1, i)); if (i === actual) return; actual = i;
     var m = $('marco'); m.classList.add('sale');
     setTimeout(function () { m.src = P[i].f; }, 150);
-    m.onload = function () { m.classList.remove('sale'); escucharRuta(); atajosEnRecurso(); };
+    m.onload = function () { m.classList.remove('sale'); escucharRuta(); atajosEnRecurso(); var t = pendienteGuia, n = 0; pendienteGuia = null; if (!t) return; (function prueba() { if (aruAbajo()) guia(t); else if (++n < 15) setTimeout(prueba, 150); })(); };
     botones.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     botones[i].scrollIntoView({ block: 'nearest' });
     $('ant').disabled = i === 0; $('sig').disabled = false;
@@ -209,7 +210,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
     $('sigtxt').textContent = i === 0 ? 'Empezar' : (i === P.length - 1 ? (SHELL ? 'Volver al menú' : (D.sinNumero ? 'Listo' : 'Fin del capítulo')) : 'Siguiente');
     try { localStorage.setItem(POS, i); history.replaceState(null, '', '#r' + i); } catch (e) {}
     if (foco) botones[i].focus();
-    guia(P[i].t);
+    guia(null); pendienteGuia = P[i].t; /* se muestra cuando carga el recurso, solo si Aru está abajo a la izquierda */
     document.querySelector('.cc').classList.toggle('navlat', estrecho() || i > 0); plegar(estrecho() || i > 0, false); if (i > 0) avisoFlechas(); /* portada con la ruta abierta; cada pantalla, con la ruta oculta y los botones laterales */
     pintar(); mini();
   }
