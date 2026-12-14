@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulación: Arukay escucha el avance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --marino:#0f1e3d; --linea:#dce3ee; --texto:#16213a; --suave:#556079; --fondo:#f5f7fb; --ok:#217346; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Google Sans', system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
+  header { background: var(--marino); color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: #c9d6ee; font-size: 15px; }
+  .franja { display: flex; height: 5px; } .franja i { flex: 1; }
+  main { max-width: 1140px; margin: 0 auto; padding: 18px 20px 40px; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .barra span { font-weight: 700; font-size: 14px; color: var(--suave); margin-right: 4px; }
+  .barra button { font: 500 15px 'Google Sans', sans-serif; border: 2px solid var(--linea); background: #fff; color: var(--texto); border-radius: 999px; padding: 9px 16px; cursor: pointer; min-height: 44px; }
+  .barra button[aria-pressed="true"] { background: var(--marino); border-color: var(--marino); color: #fff; }
+  iframe { display: block; width: 100%; height: 540px; border: 1px solid var(--linea); border-radius: 14px; background: #fff; }
+  .panel { margin-top: 16px; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 16px 20px; }
+  .panel h2 { margin: 0 0 4px; font-size: 18px; }
+  .panel > p { margin: 0 0 12px; color: var(--suave); font-size: 14.5px; }
+  .vacio { color: var(--suave); font-size: 15px; padding: 10px 0; }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  li { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; border-left: 4px solid var(--ok); background: #eef7f1; border-radius: 10px; padding: 10px 14px; animation: llega .4s ease both; }
+  li b { font-size: 15.5px; } li time { color: var(--suave); font-size: 13.5px; }
+  li code { grid-column: 2; font: 12.5px/1.45 'JetBrains Mono', monospace; color: #3d4760; white-space: pre-wrap; word-break: break-all; }
+  li .hora { grid-row: span 2; font: 700 13px 'JetBrains Mono', monospace; color: var(--ok); padding-top: 2px; }
+  @keyframes llega { from { opacity: 0; transform: translateY(-6px); } }
+  .nota { margin-top: 14px; font-size: 13.5px; color: var(--suave); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Simulación: así recibiría Arukay el avance del docente</h1>
+  <p>Esta página hace el papel de Arukay. Recorre el curso de arriba: cada vez que termines un recurso, aparece abajo el aviso que llega.</p>
+</header>
+<div class="franja" aria-hidden="true"><i style="background:#ee3b3b"></i><i style="background:#f7a35c"></i><i style="background:#f5ce3e"></i><i style="background:#8cc084"></i><i style="background:#7cc8f0"></i></div>
+<main>
+  <div class="barra" role="group" aria-label="Curso">
+    <span>Curso:</span>
+    <button type="button" data-src="finanzas-mascota/capitulo-1/00-capitulo.html" aria-pressed="true">Finanzas Personales · Capítulo 1</button>
+    <button type="button" data-src="python1-mascota/capitulo-1/00-capitulo.html" aria-pressed="false">Python Nivel 1 · Capítulo 1</button>
+    <button type="button" data-src="coding3-s1-mascota/capitulo-1/00-capitulo.html" aria-pressed="false">Arukay Coding 3 · Capítulo 1</button>
+  </div>
+  <iframe id="curso" title="Curso dentro de la simulación de Arukay" src="finanzas-mascota/capitulo-1/00-capitulo.html" allow="fullscreen"></iframe>
+  <section class="panel" aria-live="polite">
+    <h2>Avisos recibidos</h2>
+    <p>Lo que Arukay guardaría en su base de datos, en la cuenta del docente.</p>
+    <ol id="lista"></ol>
+    <p class="vacio" id="vacio">Todavía no llega ningún aviso. Termina un recurso del curso: por ejemplo, voltea todas las tarjetas o responde el quiz rápido.</p>
+  </section>
+  <p class="nota">Si ya habías terminado un recurso en este navegador, no se vuelve a avisar. Para empezar de cero, abre esta página en una ventana de incógnito.</p>
+</main>
+<script>
+  var ORIGEN = location.origin, lista = document.getElementById('lista'), vacio = document.getElementById('vacio');
+  var NOMBRES = { finanzas: 'Finanzas Personales', python1: 'Python Nivel 1', coding3: 'Arukay Coding 3' };
+  function nombre(c) { c = String(c || ''); for (var k in NOMBRES) if (c.indexOf(k) === 0) return NOMBRES[k]; return c; }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.origin !== ORIGEN || !d || d.tipo !== 'tt-terminado') return; /* Arukay solo aceptaría avisos de nuestro sitio */
+    vacio.hidden = true;
+    var li = document.createElement('li'), h = new Date(d.fecha || Date.now());
+    var b = document.createElement('b'); b.textContent = nombre(d.curso) + ' · capítulo ' + (d.capitulo || '—') + ' · recurso ' + d.recurso + ' terminado';
+    var hora = document.createElement('span'); hora.className = 'hora'; hora.textContent = h.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    var t = document.createElement('time'); t.textContent = (d.titulo || '') + ' · ' + d.hechos + (d.hechos === 1 ? ' recurso terminado' : ' recursos terminados') + ' en este capítulo';
+    var code = document.createElement('code'); code.textContent = JSON.stringify(d);
+    li.append(hora, b, t, code); lista.prepend(li);
+  });
+  document.querySelectorAll('.barra button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.barra button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      document.getElementById('curso').src = b.dataset.src;
+    });
+  });
+</script>
+</body>
+</html>

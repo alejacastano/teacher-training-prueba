@@ -59,10 +59,22 @@
   TT.complete = function () {
     if (!cfg || !cfg.recurso) { TT._pendiente = true; return; } /* se llamó antes de init: se guarda al iniciar */
     var s = load(cfg);
-    if (s.done.indexOf(cfg.recurso) < 0) s.done.push(cfg.recurso);
+    var nuevo = s.done.indexOf(cfg.recurso) < 0;
+    if (nuevo) s.done.push(cfg.recurso);
     save(cfg, s);
     paintDone();
+    if (nuevo) avisarPlataforma(s);
   };
+
+  /* Aviso para la plataforma (Arukay): el docente terminó este recurso. Va a la ventana de más arriba;
+     si nadie lo escucha, no pasa nada. Es orientación, no evidencia: el certificado sigue dependiendo del quiz nativo. */
+  function avisarPlataforma(s) {
+    try {
+      if (window.top === window) return;
+      window.top.postMessage({ tipo: 'tt-terminado', version: 1, curso: cfg.curso, capitulo: cfg.capitulo || null,
+        recurso: cfg.recurso, titulo: document.title, hechos: s.done.length, fecha: new Date().toISOString() }, '*');
+    } catch (e) {}
+  }
 
   /* Avance del capítulo: { hechos, total, siguiente } para la portada y el menú. */
   TT.progress = function (c, nombres) {
