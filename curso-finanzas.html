@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Training · Finanzas Personales con Excel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --marino:#0f1e3d; --verde:#217346; --verde-oscuro:#0f3d26; --linea:#dce3ee; --texto:#16213a; --suave:#556079; --fondo:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Google Sans', system-ui, sans-serif; color: var(--texto); background: #fff; }
+  header { background: var(--verde-oscuro); color: #fff; padding: 16px 28px 0; }
+  .marca { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 22px; }
+  header .sub { color: #c4e3cf; font-size: 14px; }
+  .franja { display: flex; height: 4px; margin-top: 14px; } .franja i { flex: 1; }
+  nav { display: flex; gap: 4px; overflow-x: auto; padding-top: 12px; }
+  nav button { font: 500 15px 'Google Sans', sans-serif; border: 0; background: transparent; color: #d9eee1; padding: 10px 18px 12px; border-radius: 10px 10px 0 0; cursor: pointer; white-space: nowrap; min-height: 44px; }
+  nav button:hover { background: rgba(255,255,255,.08); }
+  nav button[aria-selected="true"] { background: #fff; color: var(--verde-oscuro); font-weight: 700; }
+  nav button:focus-visible { outline: 3px solid #f5ce3e; outline-offset: -3px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 30px; }
+  h2 { margin: 0 0 14px; font-size: 30px; }
+  iframe { display: block; width: 100%; height: 540px; border: 0; background: var(--fondo); }
+  .pie { display: flex; justify-content: center; gap: 18px; margin-top: 22px; }
+  .pie button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #3557a8; background: #fff; color: #3557a8; cursor: pointer; display: grid; place-items: center; }
+  .pie button:disabled { opacity: .35; cursor: default; }
+  .pie button:focus-visible { outline: 3px solid var(--marino); outline-offset: 2px; }
+  .nota { margin: 26px auto 0; max-width: 760px; text-align: center; color: var(--suave); font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><h1>Finanzas Personales con Excel</h1><span class="sub">Teacher Training · Arukay AI Campus · vista previa del curso completo</span></div>
+  <div class="franja" aria-hidden="true"><i style="background:#ee3b3b"></i><i style="background:#f7a35c"></i><i style="background:#f5ce3e"></i><i style="background:#8cc084"></i><i style="background:#7cc8f0"></i></div>
+  <nav role="tablist" aria-label="Componentes del curso" id="pestanas"></nav>
+</header>
+<main>
+  <h2 id="titulo">Introducción</h2>
+  <iframe id="marco" title="Curso Finanzas Personales con Excel" allow="fullscreen; clipboard-write"></iframe>
+  <div class="pie">
+    <button type="button" id="ant" aria-label="Componente anterior"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" id="sig" aria-label="Componente siguiente"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <p class="nota">Esta página reproduce cómo se ve el curso dentro de Arukay: arriba, las pestañas de la plataforma; abajo, las flechas para pasar de un componente a otro. El avance se guarda en este navegador. Funciona mejor en computador o tablet.</p>
+</main>
+<script>
+  var BASE = 'finanzas-mascota/';
+  var PESTANAS = [
+    { id: 'introduccion', nombre: 'Introducción', src: 'introduccion/00-introduccion.html' },
+    { id: 'video-intro', nombre: 'Video Intro', src: 'video-intro/01-video.html' },
+    { id: 'capitulos', nombre: 'Capítulos', src: 'capitulos/00-capitulos.html' },
+    { id: 'quiz', nombre: 'Quiz', src: 'quiz/00-quiz.html' },
+    { id: 'fin', nombre: 'Fin de sesión', src: 'fin/01-cierre.html' }
+  ];
+  var nav = document.getElementById('pestanas'), marco = document.getElementById('marco'), actual = -1;
+  PESTANAS.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.role = 'tab'; b.id = 'tab-' + p.id; b.textContent = p.nombre;
+    b.setAttribute('aria-controls', 'marco');
+    b.addEventListener('click', function () { ir(i); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(Math.min(i + 1, PESTANAS.length - 1), true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(Math.max(i - 1, 0), true); }
+    });
+    nav.appendChild(b);
+  });
+  function ir(i, foco) {
+    if (i === actual) return;
+    actual = i;
+    var p = PESTANAS[i];
+    nav.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    if (foco) nav.children[i].focus();
+    document.getElementById('titulo').textContent = p.nombre;
+    marco.src = BASE + p.src;
+    document.getElementById('ant').disabled = i === 0;
+    document.getElementById('sig').disabled = i === PESTANAS.length - 1;
+    if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
+  }
+  document.getElementById('ant').addEventListener('click', function () { if (actual > 0) ir(actual - 1); });
+  document.getElementById('sig').addEventListener('click', function () { if (actual < PESTANAS.length - 1) ir(actual + 1); });
+  var inicio = PESTANAS.findIndex(function (p) { return '#' + p.id === location.hash; });
+  ir(inicio < 0 ? 0 : inicio);
+</script>
+</body>
+</html>
