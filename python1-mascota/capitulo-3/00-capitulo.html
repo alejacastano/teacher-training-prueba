@@ -279,7 +279,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   $('lant').addEventListener('click', function () { cerrarTip(); $('ant').click(); });
   $('lsig').addEventListener('click', function () { cerrarTip(); $('sig').click(); });
   function avisar() {
-    var a = $('aviso'); a.innerHTML = '<span class="tt-icon" aria-hidden="true">task_alt</span><span>' + esc(D.alTerminar || '¡Listo! Sigue con la siguiente pestaña o página de Arukay, en la barra de arriba.').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') + '</span>';
+    var a = $('aviso'); a.innerHTML = '<span class="tt-icon" aria-hidden="true">task_alt</span><span>' + esc(D.alTerminar || '¡Listo! Sigue con la siguiente pestaña de Arukay, en la barra de arriba, o avanza con las flechas de abajo.').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') + '</span>';
     a.hidden = false; clearTimeout(a._t); a._t = setTimeout(function () { a.hidden = true; }, 7000);
   }
   $('sig').addEventListener('click', function () { if (actual === P.length - 1) { if (SHELL) SHELL.menu(); else avisar(); } else ir(actual + 1); });
