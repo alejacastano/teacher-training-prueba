@@ -1052,6 +1052,7 @@
   P.quizintro = function (d, root) {
     var diag = d.tipo === 'diagnostico', cap = d.tipo === 'capitulo' || diag;
     var meta = cap ? [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite'], [diag ? 'explore' : 'fact_check', diag ? 'Sin nota: te orienta' : 'De práctica, sin nota'], ['replay', 'Puedes repetirlo']]
+      : d.segundoIntento ? [['quiz', d.preguntas + ' preguntas (10\u00a0+\u00a010)'], ['replay', d.segundoIntento], ['percent', 'Apruebas con ' + d.aprobacion + ' %'], ['workspace_premium', 'Activa tu certificado']]
       : [['quiz', d.preguntas + ' preguntas'], ['timer_off', 'Sin tiempo límite'], ['percent', 'Apruebas con ' + d.aprobacion + ' %'], ['workspace_premium', 'Activa tu certificado']];
     var bloque;
     if (diag) {
