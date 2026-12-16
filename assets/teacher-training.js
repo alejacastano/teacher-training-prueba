@@ -524,7 +524,7 @@
     if (d.conceptos) [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-k'), on = !!k && b.getAttribute('aria-pressed') !== 'true';
-        /* «Todos» (o tocar otra vez el concepto activo) vuelve al menú completo */
+        /* «Todos» (o seleccionar otra vez el concepto activo) vuelve al menú completo */
         [].forEach.call(root.querySelectorAll('.tt-menu2__chip'), function (x) { x.setAttribute('aria-pressed', (on ? x === b : !x.getAttribute('data-k')) ? 'true' : 'false'); });
         root.classList.toggle('con-on', on);
         [].forEach.call(root.querySelectorAll('[data-cap]'), function (el) {
@@ -542,7 +542,7 @@
         var cap = +el.getAttribute('data-cap'), pag = +el.getAttribute('data-pag');
         if (enCapitulos) { try { window.parent.TT_CAPITULOS.abrir(cap); } catch (e) {} return; }
         try { parent.postMessage({ tipo: 'tt-ir-capitulo', curso: d.curso, capitulo: cap, pagina: pag }, '*'); } catch (e) {}
-        var m = $('#mprueba'); if (m) m.textContent = 'Modo prueba · tocaste el capítulo ' + cap + (el.tagName === 'A' ? ': abriendo la página ' + pag + ' de Arukay…' : ': aviso enviado; si no cambia, toca el número ' + pag + ' arriba.');
+        var m = $('#mprueba'); if (m) m.textContent = 'Modo prueba · seleccionaste el capítulo ' + cap + (el.tagName === 'A' ? ': abriendo la página ' + pag + ' de Arukay…' : ': aviso enviado; si no cambia, selecciona el número ' + pag + ' arriba.');
         if (el.tagName !== 'A' && ev.type === 'keydown') ev.preventDefault();
       }
       el.addEventListener('click', ir);
@@ -605,7 +605,7 @@
         var p = d.puntos.filter(function (x) { return x.linea === n + 1; });
         return '<span class="tt-mapc__l"><i>' + (n + 1) + '</i><code>' + esc(l) + '</code>' + p.map(function (x) { var k = d.puntos.indexOf(x); return '<button type="button" class="tt-mapc__pt" data-k="' + k + '" aria-label="Punto ' + (k + 1) + '"><span>' + (k + 1) + '</span></button>'; }).join('') + '</span>';
       }).join('') + '</pre></div></div>' +
-      '<div class="tt-mapc__der" id="mdet" aria-live="polite"><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('touch_app', 'font-size:18px') + 'Toca cada punto del código.</p><p class="tt-mapc__cuenta">0 de ' + d.puntos.length + ' puntos</p></div></div>';
+      '<div class="tt-mapc__der" id="mdet" aria-live="polite"><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('touch_app', 'font-size:18px') + 'Selecciona cada punto del código.</p><p class="tt-mapc__cuenta">0 de ' + d.puntos.length + ' puntos</p></div></div>';
     root.querySelectorAll('.tt-mapc__pt').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = +b.dataset.k, p = d.puntos[k]; vistos[k] = 1;
@@ -620,7 +620,7 @@
     });
   };
 
-  /* Fijar · Cadena: arrastrar (o tocar) la pieza correcta a cada eslabón, con distractores */
+  /* Fijar · Cadena: arrastrar (o seleccionar) la pieza correcta a cada eslabón, con distractores */
   P.cadena = function (d, root) {
     var s = d.cadenas, i = 0, sel = null;
     root.innerHTML = head(d, d.nombre || 'Completa la cadena') + '<div class="tt-body tt-cad" id="cad"></div>';
@@ -631,7 +631,7 @@
         '<div class="tt-cad__fila">' + d.eslabones.map(function (e, k) {
           var dado = c.dados[k], h = c.huecos.filter(function (x) { return x.pos === k; })[0];
           return (k ? '<span class="tt-cad__fl" aria-hidden="true">' + ico('arrow_forward') + '</span>' : '') + '<div class="tt-cad__es"><span class="tt-cad__et">' + esc(e) + '</span>' +
-            (dado != null ? '<div class="tt-cad__dado">' + rt(dado) + '</div>' : '<button type="button" class="tt-cad__hueco" data-k="' + k + '" aria-label="Espacio para ' + esc(e) + '"><span class="tt-small">Toca una pieza</span></button>') + '</div>';
+            (dado != null ? '<div class="tt-cad__dado">' + rt(dado) + '</div>' : '<button type="button" class="tt-cad__hueco" data-k="' + k + '" aria-label="Espacio para ' + esc(e) + '"><span class="tt-small">Selecciona una pieza</span></button>') + '</div>';
         }).join('') + '</div>' +
         '<div class="tt-cad__banco" id="banco">' + piezas.map(function (p, n) { return '<button type="button" draggable="true" class="tt-cad__pz" data-v="' + esc(p) + '">' + ico('drag_indicator', 'font-size:16px') + '<span>' + rt(p) + '</span></button>'; }).join('') + '</div>' +
         '<div id="cf" class="tt-feedback" hidden aria-live="polite"></div>' +
@@ -644,7 +644,7 @@
         pz.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', pz.dataset.v); sel = pz; });
         pz.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (pz.parentNode.classList.contains('tt-cad__hueco')) { var h = pz.parentNode; $('#banco').appendChild(pz); h.classList.remove('lleno'); h.innerHTML = '<span class="tt-small">Toca una pieza</span>'; return; }
+          if (pz.parentNode.classList.contains('tt-cad__hueco')) { var h = pz.parentNode; $('#banco').appendChild(pz); h.classList.remove('lleno'); h.innerHTML = '<span class="tt-small">Selecciona una pieza</span>'; return; }
           root.querySelectorAll('.tt-cad__pz').forEach(function (o) { o.classList.toggle('sel', o === pz && !pz.classList.contains('sel')); });
           sel = pz.classList.contains('sel') ? pz : null;
           var vacio = root.querySelector('.tt-cad__hueco:not(.lleno)'); if (sel && vacio && root.querySelectorAll('.tt-cad__hueco').length === 1) poner(vacio, sel);
@@ -672,7 +672,7 @@
     pinta();
   };
 
-  /* Fijar · Verdadero o falso: arrastrar (o tocar) cada afirmación a su categoría */
+  /* Fijar · Verdadero o falso: arrastrar (o seleccionar) cada afirmación a su categoría */
   P.clasificar = function (d, root) {
     var a = d.afirmaciones, i = 0, ok = 0, cats = d.categorias || ['Falso', 'Verdadero'];
     root.innerHTML = head(d, d.nombre || 'Verdadero o falso') + '<div class="tt-body tt-cla"><div class="tt-row" style="justify-content:space-between;align-items:baseline"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><span class="tt-eyebrow" style="margin:0" id="ccu"></span></div>' +
@@ -682,7 +682,7 @@
     var cuenta = cats.map(function () { return 0; }); if (cats.length > 2) $('.tt-cla__cats').style.gridTemplateColumns = 'repeat(' + cats.length + ',1fr)';
     function pinta() {
       $('#ccu').textContent = 'Afirmación ' + (i + 1) + ' de ' + a.length; $('#lf').hidden = true; $('#ln').hidden = true;
-      $('#carta').className = 'tt-cla__carta'; $('#carta').innerHTML = '<p>' + rt(a[i].texto) + '</p><span class="tt-small">' + ico('drag_indicator', 'font-size:16px') + 'Toca una categoría</span>';
+      $('#carta').className = 'tt-cla__carta'; $('#carta').innerHTML = '<p>' + rt(a[i].texto) + '</p><span class="tt-small">' + ico('drag_indicator', 'font-size:16px') + 'Selecciona una categoría</span>';
     }
     function decide(k) {
       if (!$('#ln').hidden) return;
@@ -851,7 +851,7 @@
     TT.complete();
   };
 
-  /* Semáforo: clasificar fragmentos en tres categorías (arrastrar o tocar) */
+  /* Semáforo: clasificar fragmentos en tres categorías (arrastrar o seleccionar) */
   P.semaforo = function (d, root) {
     var ok = 0, mal = 0, sel = null, quedan = d.fragmentos.length;
     root.innerHTML = head(d, d.nombre || 'Semáforo') + '<div class="tt-body tt-sem">' +
@@ -993,7 +993,7 @@
       '<div class="tt-arb2__raiz"><div class="tt-arb2__arte">' + (d.icono ? '<span class="tt-arb__ico">' + ico(d.icono) + '</span>' : TT_ILUS(d.ilus || 'idea')) + '</div>' +
       '<p class="tt-arb2__eti">Mapa de conceptos</p><h2 class="tt-arb2__centro">' + rt(d.centro) + '</h2><p class="tt-arb2__intro">' + rt(d.intro || '') + '</p></div>' +
       '<ol class="tt-arb2__ramas" style="--n:' + n + '">' + d.ramas.map(function (r, k) { return '<li><button type="button" class="tt-arb2__r" data-k="' + k + '" aria-pressed="false"><span class="tt-arb2__n">' + (k + 1) + '</span><b>' + rt(r.titulo) + '</b>' + ico('chevron_right') + '</button></li>'; }).join('') + '</ol>' +
-      '<div class="tt-arb2__det" id="adet" aria-live="polite"><div class="tt-arb2__vacio">' + ico('touch_app') + '<p>Toca una rama para ver qué es y las piezas que tus estudiantes usan.</p><p class="tt-small">' + n + ' ramas</p></div></div></div>';
+      '<div class="tt-arb2__det" id="adet" aria-live="polite"><div class="tt-arb2__vacio">' + ico('touch_app') + '<p>Selecciona una rama para ver qué es y las piezas que tus estudiantes usan.</p><p class="tt-small">' + n + ' ramas</p></div></div></div>';
     root.querySelectorAll('.tt-arb2__r').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = +b.dataset.k, r = d.ramas[k]; vistos[k] = 1;
@@ -1014,7 +1014,7 @@
       '<div class="tt-body tt-reco2"><div class="tt-reco2__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
       '<div class="tt-reco2__guia" role="group" aria-label="Menú de la guía"><div class="tt-reco2__cab"><span>' + esc(d.sesion) + '</span><b>¿Qué harás hoy?</b></div><div class="tt-reco2__grid">' +
       d.partes.map(function (p, i) { return '<button type="button" class="tt-reco2__p" data-i="' + i + '" aria-pressed="false"><span class="tt-reco2__n">' + (i + 1) + '</span>' + ico(p.icono) + '<span>' + esc(p.titulo) + '</span></button>'; }).join('') +
-      '</div></div></div><div class="tt-reco2__der" id="rdet" aria-live="polite"><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('touch_app', 'font-size:18px') + 'Toca una parte de la guía para ver qué trae.</p></div></div>';
+      '</div></div></div><div class="tt-reco2__der" id="rdet" aria-live="polite"><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('touch_app', 'font-size:18px') + 'Selecciona una parte de la guía para ver qué trae.</p></div></div>';
     var vistos = {};
     root.querySelectorAll('.tt-reco2__p').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1081,7 +1081,7 @@
       var bot = enlace(d.menuUrl, 'Volver al menú', 'grid_view', !d.siguienteUrl) + enlace(d.siguienteUrl, 'Ir a ' + esc(d.siguienteNombre || 'el siguiente capítulo'), 'arrow_forward', true);
       root.innerHTML = head({ cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre }, 'Fin de sesión') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px">' +
         '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:38px;line-height:44px">' + esc(d.titulo) + '</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
-        '<div class="tt-row" style="gap:12px;flex-wrap:wrap">' + (bot || '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_upward', 'font-size:18px') + 'Toca <strong>Sesiones</strong>, arriba, y elige el capítulo que sigue.</p>') + '</div></div>' +
+        '<div class="tt-row" style="gap:12px;flex-wrap:wrap">' + (bot || '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico('arrow_upward', 'font-size:18px') + 'Selecciona <strong>Sesiones</strong>, arriba, y elige el capítulo que sigue.</p>') + '</div></div>' +
         '<div class="tt-card"><div class="tt-card__top" style="background:var(--curso,var(--marino))"></div><div class="tt-card__body"><p class="tt-eyebrow" style="margin:0 0 8px">Lo que sigue</p><ul class="tt-lista">' +
         d.siguientes.map(function (x) { return '<li>' + ico(x.icono) + '<span>' + rt(x.texto) + '</span></li>'; }).join('') + '</ul></div></div></div>';
       if (d.capitulo) TT.complete();
@@ -1159,7 +1159,7 @@
     if (p.hechos > 0 && p.siguiente) $('#continua').innerHTML = ico('play_circle', 'font-size:18px;color:var(--entender)') + '<span><strong>Continúa donde ibas:</strong> recurso ' + p.siguiente.n + ', ' + esc(p.siguiente.nombre) + '.</span>';
     else if (p.total && p.hechos >= p.total) $('#continua').innerHTML = ico('check_circle', 'font-size:18px;color:var(--success)') + '<span><strong>Completaste el capítulo.</strong> Puedes volver a cualquier recurso para profundizar cuando quieras.</span>';
     var enCapitulo = false; try { enCapitulo = window.parent !== window && !!window.parent.document.querySelector('.cc'); } catch (e) {}
-    if (enCapitulo && !(p.hechos > 0)) $('#continua').innerHTML = ico('touch_app', 'font-size:18px') + 'Toca un recurso de la ruta o usa el botón Empezar.';
+    if (enCapitulo && !(p.hechos > 0)) $('#continua').innerHTML = ico('touch_app', 'font-size:18px') + 'Selecciona un recurso de la ruta o usa el botón Empezar.';
   };
 
   /* Entender · Video o podcast */
@@ -1181,7 +1181,7 @@
   P.infografia = function (d, root) {
     var p = d.pasos;
     root.innerHTML = head(d, 'Infografía') +
-      '<div class="tt-row" style="justify-content:space-between;align-items:flex-end"><h2 class="tt-title">' + rt(d.titulo || d.capituloNombre) + '</h2><p class="tt-small" id="ig-hint">' + ico('touch_app', 'font-size:18px') + ' Toca cada parte para ver el detalle</p></div>' +
+      '<div class="tt-row" style="justify-content:space-between;align-items:flex-end"><h2 class="tt-title">' + rt(d.titulo || d.capituloNombre) + '</h2><p class="tt-small" id="ig-hint">' + ico('touch_app', 'font-size:18px') + ' Selecciona cada parte para ver el detalle</p></div>' +
       '<div class="tt-body tt-ig" style="--n:' + p.length + '">' + p.map(function (x, i) {
         return '<button type="button" class="tt-ig__p" data-i="' + i + '" aria-expanded="false" style="--d:' + (i * 0.12) + 's">' +
           '<span class="tt-ig__top"><span class="tt-ig__n">' + (i + 1) + '</span><span class="tt-ig__k">' + esc(x.titulo) + '</span>' + (x.icono ? ico(x.icono, 'margin-left:auto') : '') + '</span>' +
@@ -1247,7 +1247,7 @@
       '<div class="tt-mm" id="mm"><svg class="tt-mm__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="mms"></svg>' +
       '<div class="tt-mm__c">' + rt(d.centro) + '</div></div>' +
       '<div class="tt-card" style="display:flex;flex-direction:column"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body tt-col" id="det" aria-live="polite" style="gap:10px;padding:18px 20px">' +
-      '<p class="tt-eyebrow" style="margin:0">' + n + ' ramas</p><h2 class="tt-title">' + rt(d.centro) + '</h2><p class="tt-text">' + rt(d.intro || 'Toca cada rama para ver qué contiene y cómo se conecta con las demás.') + '</p><p class="tt-small" id="mmc">0 de ' + n + ' ramas exploradas</p></div></div></div>';
+      '<p class="tt-eyebrow" style="margin:0">' + n + ' ramas</p><h2 class="tt-title">' + rt(d.centro) + '</h2><p class="tt-text">' + rt(d.intro || 'Selecciona cada rama para ver qué contiene y cómo se conecta con las demás.') + '</p><p class="tt-small" id="mmc">0 de ' + n + ' ramas exploradas</p></div></div></div>';
     var mm = $('#mm'), svg = $('#mms'), paths = '', nodes = '';
     r.forEach(function (x, i) {
       var ang = -Math.PI / 2 + i * 2 * Math.PI / n, cx = 50 + Math.cos(ang) * 37, cy = 50 + Math.sin(ang) * 36;
@@ -1274,7 +1274,7 @@
     var t = d.tarjetas, i = 0, giradas = {};
     root.innerHTML = head(d, 'Tarjetas de memoria') + '<div class="tt-body tt-tarj">' +
       '<div class="tt-col"><h2 class="tt-title">Primero responde en tu cabeza. Después gira la tarjeta.</h2><p class="tt-text tt-muted">Recordar una respuesta la fija más que releerla. Sin nota: úsalas las veces que quieras.</p><div class="tt-dots" id="dots"></div>' + pausa() + '</div>' +
-      '<div class="tt-col tt-tarj__der"><button type="button" class="tt-flash tt-tarj__fl" id="fl" aria-live="polite"><div class="tt-flash__inner"><div class="tt-flash__face tt-flash__front"><p class="tt-flash__q" id="fq"></p><span class="tt-flash__hint">' + ico('touch_app', 'font-size:16px') + 'Toca para girar</span></div><div class="tt-flash__face tt-flash__back"><div class="tt-tarj__resp"><p class="tt-text" id="fa"></p><span class="tt-tarj__ico" id="fi" hidden></span></div><div class="tt-tarj__vis" id="fv" hidden></div><span class="tt-flash__hint" id="fn"></span></div></div></button>' +
+      '<div class="tt-col tt-tarj__der"><button type="button" class="tt-flash tt-tarj__fl" id="fl" aria-live="polite"><div class="tt-flash__inner"><div class="tt-flash__face tt-flash__front"><p class="tt-flash__q" id="fq"></p><span class="tt-flash__hint">' + ico('touch_app', 'font-size:16px') + 'Selecciona para girar</span></div><div class="tt-flash__face tt-flash__back"><div class="tt-tarj__resp"><p class="tt-text" id="fa"></p><span class="tt-tarj__ico" id="fi" hidden></span></div><div class="tt-tarj__vis" id="fv" hidden></div><span class="tt-flash__hint" id="fn"></span></div></div></button>' +
       '<div class="tt-row" style="gap:10px"><button type="button" class="tt-btn tt-btn--secondary" id="ant">' + ico('arrow_back') + 'Anterior</button><span class="tt-small" id="cnt" style="min-width:90px;text-align:center"></span><button type="button" class="tt-btn tt-btn--primary" id="sig">Siguiente' + ico('arrow_forward') + '</button></div></div></div>';
     function pinta() {
       var fl = $('#fl'); fl.classList.remove('is-flipped');
@@ -1348,7 +1348,7 @@
   /* Script · Python real (Pyodide). Para JavaScript o HTML se agrega un motor hermano. */
   MOTORES.python = function (d, el, exito) {
     el.innerHTML = '<div class="tt-code" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="tt-code__head"><span class="tt-code__file">' + ico('description', 'font-size:18px') + esc(d.nombreArchivo || 'reto.py') + '</span><button type="button" class="tt-btn tt-btn--run" id="run">' + ico('play_arrow') + 'Ejecutar</button></div>' +
-      '<textarea spellcheck="false" aria-label="Código del reto" style="flex:1;min-height:0;resize:none">' + esc(d.codigo) + '</textarea><div class="tt-console" style="min-height:78px"><div class="tt-console__label">Consola</div><div id="out" aria-live="polite">Toca Ejecutar para ver el resultado.</div></div></div>';
+      '<textarea spellcheck="false" aria-label="Código del reto" style="flex:1;min-height:0;resize:none">' + esc(d.codigo) + '</textarea><div class="tt-console" style="min-height:78px"><div class="tt-console__label">Consola</div><div id="out" aria-live="polite">Selecciona Ejecutar para ver el resultado.</div></div></div>';
     $('#run', el).addEventListener('click', function () {
       var out = $('#out', el); out.textContent = 'Ejecutando… (la primera vez tarda unos segundos)';
       TT.runPython($('textarea', el).value).then(function (r) {
@@ -1358,15 +1358,15 @@
       }, function () { out.textContent = 'No se pudo cargar Python. Revisa la conexión.'; });
     });
   };
-  /* Bloques + Robótica · Ordenar bloques: toca los bloques en el orden correcto. */
+  /* Bloques + Robótica · Ordenar bloques: selecciona los bloques en el orden correcto. */
   MOTORES.bloques = function (d, el, exito) {
     var pool = d.bloques.map(function (b, i) { return { b: b, i: i }; }).sort(function (a, b) { return ((a.i * 7) % 5) - ((b.i * 7) % 5) || a.i - b.i; }), prog = [];
     el.innerHTML = '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1;min-height:0"><div class="tt-col"><p class="tt-eyebrow" style="margin:0">Bloques disponibles</p><div class="tt-bloques" id="pool"></div></div>' +
-      '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Tu programa</p><div class="tt-zona"><div class="tt-bloques" id="prog"><p class="tt-small" id="vacio">Toca los bloques en el orden en que deben ejecutarse.</p></div></div></div></div>' +
+      '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Tu programa</p><div class="tt-zona"><div class="tt-bloques" id="prog"><p class="tt-small" id="vacio">Selecciona los bloques en el orden en que deben ejecutarse.</p></div></div></div></div>' +
       '<div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--secondary" id="lim">' + ico('restart_alt') + 'Empezar de nuevo</button><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('play_arrow') + 'Probar programa</button></div>';
     function blk(x, enProg) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && (x.b.dentro || x.b.nivel) ? ' dentro' : '') + (enProg && x.b.nivel === 2 ? ' dentro2' : ''); b.dataset.cat = x.b.cat; b.textContent = x.b.texto; return b; }
     function pinta() {
-      var po = $('#pool', el), pr = $('#prog', el); po.innerHTML = ''; pr.innerHTML = prog.length ? '' : '<p class="tt-small">Toca los bloques en el orden en que deben ejecutarse.</p>';
+      var po = $('#pool', el), pr = $('#prog', el); po.innerHTML = ''; pr.innerHTML = prog.length ? '' : '<p class="tt-small">Selecciona los bloques en el orden en que deben ejecutarse.</p>';
       pool.forEach(function (x) { if (prog.indexOf(x) < 0) { var b = blk(x); b.addEventListener('click', function () { prog.push(x); pinta(); }); po.appendChild(b); } });
       prog.forEach(function (x, k) { var b = blk(x, true); b.setAttribute('aria-label', x.b.texto + ', quitar'); b.addEventListener('click', function () { prog.splice(k, 1); pinta(); }); pr.appendChild(b); });
     }
@@ -1403,7 +1403,7 @@
     });
     mover(d.inicio);
   };
-  /* Diseño · Hotspots sobre una captura: toca dónde se hace la acción. */
+  /* Diseño · Hotspots sobre una captura: selecciona dónde se hace la acción. */
   MOTORES.hotspots = function (d, el, exito) {
     var mock = d.imagen ? '<img src="' + esc(img(d.imagen)) + '" alt="' + esc(d.alt || 'Captura de la herramienta') + '">' :
       (d.maqueta || []).map(function (z) { return '<div class="tt-zona-mock" style="left:' + z[0] + '%;top:' + z[1] + '%;width:' + z[2] + '%;height:' + z[3] + '%">' + esc(z[4] || '') + '</div>'; }).join('');
@@ -1498,7 +1498,7 @@
         b.addEventListener('click', function () { sel = sel === b.dataset.c ? null : b.dataset.c; chips(); });
         b.addEventListener('dragstart', function (e) { sel = b.dataset.c; e.dataTransfer.setData('text/plain', sel); });
       });
-      Object.keys(z).forEach(function (k) { $('#z-' + k).innerHTML = z[k] ? '<b>' + esc(z[k]) + '</b>' + ico('close', 'font-size:15px') : '<i>' + (sel ? 'Toca para poner aquí' : 'Vacío') + '</i>'; });
+      Object.keys(z).forEach(function (k) { $('#z-' + k).innerHTML = z[k] ? '<b>' + esc(z[k]) + '</b>' + ico('close', 'font-size:15px') : '<i>' + (sel ? 'Selecciona para poner aquí' : 'Vacío') + '</i>'; });
     }
     function fmt(v) { return calculo === 'cuenta' ? String(v) : '$' + Math.round(v).toLocaleString('es-CO'); }
     function tabla() {
@@ -1719,7 +1719,7 @@
     portada: 'En este capítulo aprendes el tema y cómo guiarlo. Yo te voy diciendo qué mirar.',
     medio: 'Mira con una pregunta en mente: ¿dónde se equivocaría un estudiante?',
     infografia: 'Recorre los pasos en orden. El último es el error que más vas a ver en clase.',
-    mapa: 'Toca cada rama: así se conectan las piezas que tus estudiantes usan juntas.',
+    mapa: 'Selecciona cada rama: así se conectan las piezas que tus estudiantes usan juntas.',
     tarjetas: 'Intenta responder antes de girar. Equivocarte aquí no cuenta.',
     quiz: 'Sin prisa y sin nota: tres preguntas para ver qué quedó claro.',
     ejemplo: 'Avanza paso a paso y fíjate en la línea marcada.',
