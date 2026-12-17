@@ -23,7 +23,7 @@
  "nombre": "Vuelta por vuelta",
  "titulo": "Sigue el ciclo vuelta por vuelta",
  "texto": "Elena sigue el ciclo de Sofía en el tablero, vuelta por vuelta. Presiona **Siguiente paso** y mira qué línea se ejecuta y cómo cambian las variables.",
- "codigo": "notas = [4.0, 3.5, 4.5, 3.0, 5.0]\nsuma = 0\nfor nota in notas:\n    suma = suma + nota\npromedio = suma / 5",
+ "codigo": "notas = [4.0, 3.5, 4.5, 3.0, 5.0]\nsuma = 0\nfor nota in notas:\n    suma = suma + nota\npromedio = suma / len(notas)",
  "variables": {
   "nota": "la nota de esta vuelta",
   "suma": "el acumulador",
@@ -153,7 +153,7 @@
     "suma": 20.0,
     "promedio": 4.0
    },
-   "explica": "El ciclo terminó. Sin sangría, esta línea se ejecuta **una sola vez**: 20.0 / 5 = 4.0.",
+   "explica": "El ciclo terminó. Sin sangría, esta línea se ejecuta **una sola vez**: `len(notas)` es 5, así que 20.0 / 5 = 4.0.",
    "cambia": "promedio"
   }
  ],
