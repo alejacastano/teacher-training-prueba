@@ -752,7 +752,7 @@
       root.querySelectorAll('.tt-car__dots button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
       $('#cpan').innerHTML = '<p class="tt-eyebrow" style="margin:0">' + (i + 1) + ' de ' + s.length + '</p><h3 class="tt-reco2__t" style="font-size:20px">' + rt(x.titulo) + '</h3>' +
         '<ul class="tt-car__lista">' + x.puntos.map(function (p) { return '<li>' + rt(p) + '</li>'; }).join('') + '</ul>' +
-        (x.prompt ? '<div class="tt-car__prompt"><b>' + ico('smart_toy', 'font-size:16px') + 'Prompt sugerido para Tutor Kay</b><p id="ptx">' + rt(x.prompt) + '</p><button type="button" class="tt-btn tt-btn--ghost" id="cop">' + ico('content_copy') + 'Copiar prompt</button></div>' : '') +
+        (x.prompt ? '<div class="tt-car__prompt"><b>' + ico('smart_toy', 'font-size:16px') + 'Solicitud sugerida para Tutor Kay</b><p id="ptx">' + rt(x.prompt) + '</p><button type="button" class="tt-btn tt-btn--ghost" id="cop">' + ico('content_copy') + 'Copiar solicitud</button></div>' : '') +
         (x.dato ? '<div class="tt-car__prompt tt-car__prompt--dato"><b>' + ico('lightbulb', 'font-size:16px') + esc(x.datoTitulo || 'Para tu clase') + '</b><p>' + rt(x.dato) + '</p></div>' : '');
       if ($('#cop')) $('#cop').addEventListener('click', function () {
         var t = x.prompt.replace(/`/g, '').replace(/\*\*/g, ''), b = $('#cop');
@@ -1170,7 +1170,7 @@
     root.innerHTML = head(d, 'Video') + '<div class="tt-body tt-ed">' +
       '<div class="tt-ed__izq"><div class="tt-ce__tabs tt-ed__tabs" role="tablist">' + v.map(function (x, i) {
         return '<button type="button" role="tab" class="tt-ce__tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + ico(x.icono || 'play_circle') + esc(x.titulo) + '</button>';
-      }).join('') + '</div><div class="tt-ed__pantalla"><video controls preload="metadata" playsinline id="ed-v"></video><button class="tt-play tt-ed__play" type="button" id="ed-p" aria-label="Reproducir video">' + ico('play_arrow', 'font-size:40px') + '</button></div>' +
+      }).join('') + '</div><div class="tt-ed__pantalla"><video preload="none" playsinline id="ed-v"></video><button class="tt-play tt-ed__play" type="button" id="ed-p" aria-label="Reproducir video">' + ico('play_arrow', 'font-size:40px') + '</button></div>' +
       '<p class="tt-small tt-ed__nota" id="ed-n" aria-live="polite"></p></div>' +
       '<div class="tt-card tt-ed__der"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body tt-col" style="gap:10px;padding:16px 18px">' +
       '<h2 class="tt-title" style="font-size:21px;margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
@@ -1178,16 +1178,26 @@
         return '<li><button type="button" class="tt-ed__chk" data-i="' + i + '" aria-pressed="false">' + ico('check_box_outline_blank') + '<span>' + rt(x) + '</span></button></li>';
       }).join('') + '</ul>' + pausa() + '</div></div></div>';
     var tabs = $$('.tt-ce__tab', root), vid = $('#ed-v', root), visto = {}, marcadas = {};
+    var cual = 0;
     function ver(i) {
+      cual = i;
       tabs.forEach(function (b) { b.setAttribute('aria-selected', +b.dataset.i === i); });
-      vid.src = v[i].src; $('#ed-n', root).innerHTML = rt(v[i].nota || '');
+      vid.pause(); vid.removeAttribute('src'); vid.removeAttribute('controls'); vid.load();
+      if (v[i].poster) vid.poster = img(v[i].poster);
+      $('#ed-n', root).innerHTML = rt(v[i].nota || '');
     }
     function revisar() { if (Object.keys(visto).length === v.length || Object.keys(marcadas).length === d.lista.length) terminar(true); }
     var bp = $('#ed-p', root);
-    bp.addEventListener('click', function () { vid.play(); });
+    bp.addEventListener('click', function () {
+      if (!vid.getAttribute('src')) { vid.src = v[cual].src; vid.setAttribute('controls', ''); }
+      var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
     vid.addEventListener('pause', function () { bp.hidden = false; });
     vid.addEventListener('playing', function () { bp.hidden = true; });
-    tabs.forEach(function (b) { b.addEventListener('click', function () { ver(+b.dataset.i); bp.hidden = false; }); });
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () { ver(+b.dataset.i); bp.hidden = false; });
+      b.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = (+b.dataset.i + (e.key === 'ArrowRight' ? 1 : v.length - 1)) % v.length; tabs[n].focus(); tabs[n].click(); } });
+    });
     vid.addEventListener('play', function () { tabs.forEach(function (b) { if (b.getAttribute('aria-selected') === 'true') { visto[b.dataset.i] = 1; b.classList.add('is-visto'); } }); revisar(); });
     $$('.tt-ed__chk', root).forEach(function (b) { b.addEventListener('click', function () {
       var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
@@ -1832,7 +1842,7 @@
   function mascota(v, d, root, el, dice) {
     var MS = window.TT_MASCOTAS || {}, m = MS[d.linea] || MS.script, L = LINEAS[d.linea] || LINEAS.script;
     if (!m) return;
-    if (d.plantilla === 'introduccion') dice = 'Soy **' + m.nombre + '**, tu compañero de navegación. Te dejaré notas útiles para avanzar. Si tienes preguntas, usa **Tutor Kay**.';
+    if (d.plantilla === 'introduccion') dice = 'Soy **' + m.nombre + '**, tu mentor en este curso. No soy un chat: te dejo una nota útil en cada pantalla. Si tienes preguntas, usa **Tutor Kay**.';
     var quien = ico('sticky_note_2') + 'Nota de ' + esc(m.nombre);
     root.classList.add('clara--' + v);
     var estado = { tarjetas: 'piensa', quiz: 'piensa', caso: 'piensa', quizintro: 'piensa', fase: 'piensa', medio: 'senala', infografia: 'senala', mapa: 'senala', ejemplo: 'senala', reto: 'senala', menu: 'senala', introduccion: 'saluda', portada: 'saluda', videointro: 'saluda', fin: 'celebra' }[d.plantilla] || '';
@@ -1917,4 +1927,44 @@
   }
   TT.plantillas = Object.keys(P); TT.motores = Object.keys(MOTORES);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TT.montar); else TT.montar();
+})();
+
+/* Encajar: si un recurso no cabe en los 540 px del marco (por ejemplo, dentro del reproductor en una tablet),
+   se reduce un poco todo el recurso en vez de cortarlo. No toca los recursos que ya caben. */
+(function () {
+  var MIN = 0.7, t = null, marcando = false;
+  function encajar() {
+    if (marcando) return; marcando = true;
+    var h = document.documentElement, f = document.querySelector('.tt-frame');
+    h.style.zoom = ''; h.classList.remove('tt-encajado'); if (f) { f.style.minHeight = ''; f.style.height = ''; }
+    /* alto visible: los navegadores nuevos ya entregan scrollHeight con el zoom aplicado; los antiguos no */
+    function visible(z) {
+      if (z === 1) return h.scrollHeight;
+      var p = document.createElement('div'); p.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100px;visibility:hidden';
+      document.body.appendChild(p); var r = p.getBoundingClientRect().height; p.remove();
+      return h.scrollHeight * (Math.abs(r - 100 * z) < 2 ? 1 : z);
+    }
+    var z = 1;
+    for (var k = 0; k < 4; k++) {
+      var alto = visible(z);
+      if (alto <= 541) break;
+      if (z === MIN) break;
+      z = Math.max(MIN, z * 540 / alto);
+      h.style.zoom = z; if (f) f.style.minHeight = Math.floor(540 / z) + 'px';
+    }
+    if (z < 1 && visible(z) > 541 && f) {
+      /* aun reducido no cabe: se vuelve al marco de alto fijo, donde las zonas largas (transcripción, paneles) se desplazan por dentro */
+      h.classList.add('tt-encajado'); f.style.minHeight = ''; f.style.height = Math.floor(540 / z) + 'px';
+    }
+    marcando = false;
+  }
+  function pronto() { clearTimeout(t); t = setTimeout(encajar, 120); }
+  window.TT_ENCAJAR = encajar;
+  window.addEventListener('load', pronto);
+  window.addEventListener('resize', pronto);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pronto);
+  document.addEventListener('DOMContentLoaded', function () {
+    pronto();
+    try { new MutationObserver(function () { if (!marcando) pronto(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  });
 })();

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=fe360fe0">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=f48e1312">
 </head>
 <body>
 <main class="tt-frame tt-root" id="tt" aria-label="Podcast · Capítulo 2, Condicionales · Python"></main>
@@ -23,38 +23,94 @@
  "tipo": "podcast",
  "momento": "entender",
  "nombre": "Podcast",
- "duracion": "3 min",
+ "duracion": "4 min",
  "foto": "docente-audifonos-notas.jpg",
- "titulo": "El caso de Sofía: el siete que no responde",
+ "titulo": "El error del signo igual en Python",
  "puntos": [],
  "transcripcion": [
   [
-   "Narradora",
-   "Sesión 7. Sofía quiere que su programa diga “siete” cuando escribe el número 7."
+   "Locutor 1",
+   "Pensemos en el código de seguridad de nuestros celulares: si la clave es correcta, entras, y si no, rebotas."
   ],
   [
-   "Sofía",
-   "Profe, escribí `if numero = 7:` y Python me dice invalid syntax. ¡Pero si está bien escrito!"
+   "Locutor 2",
+   "Es algo muy cotidiano."
   ],
   [
-   "Docente",
-   "Mira tu primera línea: ahí también usaste un igual. ¿Qué hace ese igual?"
+   "Locutor 1",
+   "Es una lógica condicional básica que damos por sentada. Hoy usaremos estudios de caso para explorar cómo enseñar esta mecánica de toma de decisiones en Python a los estudiantes de 13 y 14 años, una edad clave para aprenderlo."
   ],
   [
-   "Sofía",
-   "Guarda el número en la variable…"
+   "Locutor 2",
+   "Hay un salto conceptual gigantesco entre hacer que una máquina se limite a seguir instrucciones paso a paso y lograr que evalúe escenarios de forma autónoma."
   ],
   [
-   "Docente",
-   "¿Y en el `if` quieres guardar algo, o preguntar algo?"
+   "Locutor 1",
+   "Ese salto es justo donde la teoría choca con la psicología en el grupo, pues aunque como adultos ya lo entendemos, pedirle a un adolescente que deje de dar órdenes y empiece a estructurar preguntas supone un cambio de paradigma bastante brusco."
   ],
   [
-   "Narradora",
-   "Sofía se queda pensando. Ese silencio es justo el momento en que está aprendiendo."
+   "Locutor 2",
+   "En el caso de Sofía, ella escribe su código esperando que reaccione al número siete y teclea el condicional if con un solo signo de igual. El sistema arroja un error de sintaxis, pero lo que sorprende es su reacción: en lugar de revisar su código, voltea y dice con total seguridad: «Profe, Python está mal»."
   ],
   [
-   "Narradora",
-   "En este capítulo vas a entender cómo decide un programa, y qué preguntar cuando un estudiante confunde guardar con comparar."
+   "Locutor 1",
+   "¿Por qué esa certeza tan ciega contra la máquina si a esa edad ya están despejando la X en álgebra?"
+  ],
+  [
+   "Locutor 2",
+   "Precisamente esa clase de álgebra sabotea su intuición en programación, porque en matemáticas el signo de igual representa una verdad absoluta, un hecho. Sofía no duda porque siente que está declarando un hecho indiscutible. A nivel cognitivo, esto es lo que llamamos el error del signo igual: la estudiante confunde la acción de guardar un valor en una variable con la acción de comparar."
+  ],
+  [
+   "Locutor 1",
+   "Usar un solo igual es como meter un objeto en una caja, mientras que usar el doble igual es asomarse a preguntar qué hay adentro."
+  ],
+  [
+   "Locutor 2",
+   "Son dos acciones totalmente distintas."
+  ],
+  [
+   "Locutor 1",
+   "Sabiendo esto, el instinto natural de quien enseña sería señalar la pantalla y decirle: «Te falta un igual, ponlo y ya»."
+  ],
+  [
+   "Locutor 2",
+   "Aunque es muy tentador, resolverle el problema de sintaxis es como arruinar el final de una película justo en el clímax, ya que le quita toda la emoción de descubrirlo. Si dictas la respuesta, generas dependencia técnica inmediata y los estudiantes no aprenden a depurar su propio proceso de pensamiento; el desafío es guiarlos por esa frustración sin regalarles el atajo."
+  ],
+  [
+   "Locutor 1",
+   "Esto aplica fuera del aula también, porque quienes lideran equipos saben lo difícil que es morderse la lengua para no corregir un error básico al instante. Volviendo al caso, ¿cómo desactiva la profesora esta situación con Sofía sin darle la respuesta?"
+  ],
+  [
+   "Locutor 2",
+   "Aplica una intervención socrática: en lugar de enfocarse en la línea del error, señala una línea anterior donde Sofía sí usó el signo de igual correctamente para declarar una variable y le pregunta qué hace ese símbolo allí. Al analizarlo, Sofía responde que sirve para guardar el dato."
+  ],
+  [
+   "Locutor 1",
+   "La hace reconocer la regla por sí misma usando su propio código."
+  ],
+  [
+   "Locutor 2",
+   "Una vez que establecen esa base, la profesora lanza la pregunta clave: «¿Y en el if, quieres guardar algo o quieres preguntar algo?»."
+  ],
+  [
+   "Locutor 1",
+   "Obligarla a verbalizar esa diferencia rompe inmediatamente cualquier postura defensiva."
+  ],
+  [
+   "Locutor 2",
+   "A partir de ahí, el aprendizaje real ocurre en el silencio reflexivo que sigue a esa pregunta, ese silencio donde se ven los engranajes girando en su cabeza. Es un espacio crítico donde logran deducir su propia lógica de forma manual y dejan de pelear ciegamente con las reglas de Python."
+  ],
+  [
+   "Locutor 1",
+   "Están reestructurando cómo formulan condiciones en sus propias mentes, pasando de dar órdenes a diseñar caminos lógicos."
+  ],
+  [
+   "Locutor 2",
+   "Considerando la complejidad de este salto cognitivo, esto nos deja una pregunta provocadora para pensar hoy: ¿qué otras decisiones invisibles o rutinas damos por sentadas a diario que, si tuviéramos que automatizarlas hoy mismo, nos obligarían a trazar reglas y caminos que nunca antes habíamos notado?"
+  ],
+  [
+   "Locutor 1",
+   "La invitación queda abierta a seguir con el capítulo."
   ]
  ],
  "cierraMomento": false,
@@ -64,6 +120,6 @@
  "total": 13
 }
 </script>
-<script src="../../assets/teacher-training.js?v=fe360fe0"></script>
+<script src="../../assets/teacher-training.js?v=f48e1312"></script>
 </body>
 </html>
