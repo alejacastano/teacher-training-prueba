@@ -1189,6 +1189,8 @@ a.tt-btn{text-decoration:none}
 .tt-ed__chk .tt-icon{color:var(--entender,#3557a8);font-size:21px}
 .tt-ed__chk[aria-pressed="true"]{background:var(--entender-tinte,#e7edf8);border-color:var(--entender,#3557a8)}
 .tt-ed__chk:focus-visible{outline:3px solid var(--entender,#3557a8);outline-offset:2px}
+.tt-ed__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;box-shadow:0 8px 24px rgba(15,30,61,.35)}
+.tt-ed__play[hidden]{display:none}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */

@@ -1169,8 +1169,8 @@
     var v = d.videos;
     root.innerHTML = head(d, 'Video') + '<div class="tt-body tt-ed">' +
       '<div class="tt-ed__izq"><div class="tt-ce__tabs tt-ed__tabs" role="tablist">' + v.map(function (x, i) {
-        return '<button type="button" role="tab" class="tt-ce__tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + ico(x.icono || 'play_circle') + esc(x.titulo) + ' <small>' + esc(x.duracion) + '</small></button>';
-      }).join('') + '</div><div class="tt-ed__pantalla"><video controls preload="metadata" playsinline id="ed-v"></video></div>' +
+        return '<button type="button" role="tab" class="tt-ce__tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + ico(x.icono || 'play_circle') + esc(x.titulo) + '</button>';
+      }).join('') + '</div><div class="tt-ed__pantalla"><video controls preload="metadata" playsinline id="ed-v"></video><button class="tt-play tt-ed__play" type="button" id="ed-p" aria-label="Reproducir video">' + ico('play_arrow', 'font-size:40px') + '</button></div>' +
       '<p class="tt-small tt-ed__nota" id="ed-n" aria-live="polite"></p></div>' +
       '<div class="tt-card tt-ed__der"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body tt-col" style="gap:10px;padding:16px 18px">' +
       '<h2 class="tt-title" style="font-size:21px;margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
@@ -1183,7 +1183,11 @@
       vid.src = v[i].src; $('#ed-n', root).innerHTML = rt(v[i].nota || '');
     }
     function revisar() { if (Object.keys(visto).length === v.length || Object.keys(marcadas).length === d.lista.length) terminar(true); }
-    tabs.forEach(function (b) { b.addEventListener('click', function () { ver(+b.dataset.i); }); });
+    var bp = $('#ed-p', root);
+    bp.addEventListener('click', function () { vid.play(); });
+    vid.addEventListener('pause', function () { bp.hidden = false; });
+    vid.addEventListener('playing', function () { bp.hidden = true; });
+    tabs.forEach(function (b) { b.addEventListener('click', function () { ver(+b.dataset.i); bp.hidden = false; }); });
     vid.addEventListener('play', function () { tabs.forEach(function (b) { if (b.getAttribute('aria-selected') === 'true') { visto[b.dataset.i] = 1; b.classList.add('is-visto'); } }); revisar(); });
     $$('.tt-ed__chk', root).forEach(function (b) { b.addEventListener('click', function () {
       var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
