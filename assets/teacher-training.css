@@ -1176,6 +1176,20 @@ a.tt-btn{text-decoration:none}
 @media (max-width:980px){.tt-qi__ilus{width:130px;height:96px}.tt-qi__baja{font-size:13px}.tt-qi__marca img{width:38px;height:35px}}
 .tt-qi__ilus .tt-ilus{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}.tt-qi__baja span{line-height:1.35}
 
+/* Prepara tu editor */
+.tt-ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;min-height:0}
+.tt-ed__izq{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #dce3ee;border-radius:16px;overflow:hidden}
+.tt-ed__tabs .tt-ce__tab{font-size:14px;min-height:44px}.tt-ed__tabs small{font-weight:500;color:#6b7590;margin-left:4px}
+.tt-ed__pantalla{flex:1;min-height:0;background:#0f1e3d;display:grid}
+.tt-ed__pantalla video{width:100%;height:100%;object-fit:contain;background:#0f1e3d}
+.tt-ed__nota{margin:0;padding:8px 14px;min-height:20px}
+.tt-ed__der{display:flex;flex-direction:column;min-height:0}
+.tt-ed__lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tt-ed__chk{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid #dce3ee;border-radius:12px;background:#fff;padding:6px 10px;font:inherit;font-size:13.5px;line-height:1.35;color:#16213a;cursor:pointer}
+.tt-ed__chk .tt-icon{color:var(--entender,#3557a8);font-size:21px}
+.tt-ed__chk[aria-pressed="true"]{background:var(--entender-tinte,#e7edf8);border-color:var(--entender,#3557a8)}
+.tt-ed__chk:focus-visible{outline:3px solid var(--entender,#3557a8);outline-offset:2px}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

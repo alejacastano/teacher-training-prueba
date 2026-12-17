@@ -1164,6 +1164,35 @@
   };
 
   /* Entender · Video o podcast */
+  /* Entender · Prepara tu editor: videos del curso estudiante (pestañas) + lista para el aula */
+  P.editor = function (d, root) {
+    var v = d.videos;
+    root.innerHTML = head(d, 'Video') + '<div class="tt-body tt-ed">' +
+      '<div class="tt-ed__izq"><div class="tt-ce__tabs tt-ed__tabs" role="tablist">' + v.map(function (x, i) {
+        return '<button type="button" role="tab" class="tt-ce__tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + ico(x.icono || 'play_circle') + esc(x.titulo) + ' <small>' + esc(x.duracion) + '</small></button>';
+      }).join('') + '</div><div class="tt-ed__pantalla"><video controls preload="metadata" playsinline id="ed-v"></video></div>' +
+      '<p class="tt-small tt-ed__nota" id="ed-n" aria-live="polite"></p></div>' +
+      '<div class="tt-card tt-ed__der"><div class="tt-card__top" style="background:var(--entender)"></div><div class="tt-card__body tt-col" style="gap:10px;padding:16px 18px">' +
+      '<h2 class="tt-title" style="font-size:21px;margin:0">' + rt(d.titulo) + '</h2><p class="tt-small" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<p class="tt-eyebrow" style="margin:4px 0 0">' + esc(d.listaTitulo || 'Para tu aula') + '</p><ul class="tt-ed__lista">' + d.lista.map(function (x, i) {
+        return '<li><button type="button" class="tt-ed__chk" data-i="' + i + '" aria-pressed="false">' + ico('check_box_outline_blank') + '<span>' + rt(x) + '</span></button></li>';
+      }).join('') + '</ul>' + pausa() + '</div></div></div>';
+    var tabs = $$('.tt-ce__tab', root), vid = $('#ed-v', root), visto = {}, marcadas = {};
+    function ver(i) {
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', +b.dataset.i === i); });
+      vid.src = v[i].src; $('#ed-n', root).innerHTML = rt(v[i].nota || '');
+    }
+    function revisar() { if (Object.keys(visto).length === v.length || Object.keys(marcadas).length === d.lista.length) terminar(true); }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { ver(+b.dataset.i); }); });
+    vid.addEventListener('play', function () { tabs.forEach(function (b) { if (b.getAttribute('aria-selected') === 'true') { visto[b.dataset.i] = 1; b.classList.add('is-visto'); } }); revisar(); });
+    $$('.tt-ed__chk', root).forEach(function (b) { b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+      b.querySelector('.tt-icon').textContent = on ? 'check_box' : 'check_box_outline_blank';
+      if (on) marcadas[b.dataset.i] = 1; else delete marcadas[b.dataset.i]; revisar();
+    }); });
+    ver(0);
+  };
+
   P.medio = function (d, root) {
     var audio = d.tipo === 'podcast', onda = '';
     if (audio) { onda = '<div class="tt-onda" aria-hidden="true">'; for (var i = 0; i < 48; i++) onda += '<span style="height:' + (18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 38)) + 'px"></span>'; onda += '</div>'; }
