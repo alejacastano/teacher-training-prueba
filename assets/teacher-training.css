@@ -1180,8 +1180,8 @@ a.tt-btn{text-decoration:none}
 .tt-ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;min-height:0}
 .tt-ed__izq{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #dce3ee;border-radius:16px;overflow:hidden}
 .tt-ed__tabs .tt-ce__tab{font-size:14px;min-height:44px}.tt-ed__tabs small{font-weight:500;color:#6b7590;margin-left:4px}
-.tt-ed__pantalla{flex:1;min-height:0;background:#0f1e3d;display:grid}
-.tt-ed__pantalla video{width:100%;height:100%;object-fit:contain;background:#0f1e3d}
+.tt-ed__pantalla{flex:1;min-height:0;background:#0f1e3d;position:relative;overflow:hidden}
+.tt-ed__pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0f1e3d}
 .tt-ed__nota{margin:0;padding:8px 14px;min-height:20px}
 .tt-ed__der{display:flex;flex-direction:column;min-height:0}
 .tt-ed__lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
