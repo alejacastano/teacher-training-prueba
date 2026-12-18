@@ -33,7 +33,7 @@
     var m = document.createElement('div');
     m.className = 'tt-movil';
     m.innerHTML =
-      '<img src="' + BASE + 'img/logo.png" alt="Arukay AI Campus" style="height:72px">' +
+      '<img src="' + BASE + 'img/logo.webp" alt="Arukay AI Campus" style="height:72px">' +
       '<div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
       '<p style="font:600 18px/26px var(--font-display);margin:0">Este curso está pensado para tablet o computador.</p>' +
       '<p style="color:var(--ink-muted);margin:0">Ábrelo en uno de ellos para aprovechar todos los recursos.</p>';
@@ -449,7 +449,7 @@
     root.classList.add('es-intro');
     root.innerHTML = '<div class="tt-body tt-bleed tt-capx tt-introx">' +
       '<div class="tt-capx__izq">' +
-      '<div class="tt-row" style="justify-content:space-between;align-items:center"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><img src="' + TT.base + 'img/logo.png" alt="Arukay AI Campus" style="height:40px"></div>' +
+      '<div class="tt-row" style="justify-content:space-between;align-items:center"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><img src="' + TT.base + 'img/logo.webp" alt="Arukay AI Campus" style="height:40px"></div>' +
       '<p class="tt-eyebrow" style="margin:0">Teacher Training · Línea ' + esc(L.nombre) + '</p>' +
       '<h1 class="tt-introx__h1">' + esc(d.cursoNombre) + '</h1>' +
       '<p class="tt-capx__res">' + rt(d.promesa) + '</p>' +
@@ -459,7 +459,7 @@
       }).join('') + '</div>' +
       '<div class="tt-introx__meta">' + '<span>' + ico('schedule') + '5 horas</span><span>' + ico('workspace_premium') + 'Certificado individual</span><span>' + ico('devices') + 'Computador o tablet</span></div>' +
       '<div class="tt-nota-slot"></div></div>' +
-      '<div class="tt-capx__der"><div class="tt-introx__foto"><img src="' + esc(img(d.foto || 'intro-docente-tablero.jpg')) + '" alt=""></div></div></div>';
+      '<div class="tt-capx__der"><div class="tt-introx__foto"><img src="' + esc(img(d.foto || 'intro-docente-tablero.webp')) + '" alt=""></div></div></div>';
   };
   /* Introducción · Capacidades: qué podrá hacer el docente al terminar (una por eje del curso). */
   P.capacidades = function (d, root) {
@@ -474,7 +474,7 @@
       '<p class="tt-capx__cap">' + ico('menu_book') + '<b>' + n + ' capítulos</b>' + esc(d.detalleCapitulos || ((n - 1) + ' de conceptos + Proyecto STEM')) + '<span class="tt-capx__puntos" aria-hidden="true">' + puntos + '</span></p>' +
       (d.metodologia ? '<p class="tt-capx__cap tt-capx__met">' + ico('neurology') + '<b>Metodología</b>' + esc(d.metodologia) + '</p>' : '') +
       '<div class="tt-nota-slot"></div></div>' +
-      '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || 'docente-escribe.jpg')) + '" alt=""></div>' +
+      '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || 'docente-escribe.webp')) + '" alt=""></div>' +
       '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
       '<p class="tt-capx__ptit">Al terminar serás capaz de:</p><ul class="tt-capx__lista">' +
       d.capacidades.map(function (c, i) { var e = EJES[i] || EJES[0]; return '<li><span class="tt-capx__chip tt-capx__chip--' + e[2] + '">' + ico(e[0]) + '</span><span><strong>' + e[1] + '</strong>' + rt(c) + '</span></li>'; }).join('') +
@@ -482,7 +482,7 @@
   };
   P.videointro = function (d, root) {
     root.innerHTML = head(d, 'Video de bienvenida') + '<div class="tt-body tt-medio">' +
-      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? '<video controls preload="none" src="' + esc(d.src) + '"></video>' : '<img src="' + esc(img(d.foto || 'video-docente-tiza.jpg')) + '" alt=""><button class="tt-play" type="button" aria-label="Reproducir video">' + ico('play_arrow', 'font-size:40px') + '</button>') + '<span class="tt-medio__dur">' + esc(d.duracion || '1 min') + '</span></div>' +
+      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? '<video controls preload="none" src="' + esc(d.src) + '"></video>' : '<img src="' + esc(img(d.foto || 'video-docente-tiza.webp')) + '" alt=""><button class="tt-play" type="button" aria-label="Reproducir video">' + ico('play_arrow', 'font-size:40px') + '</button>') + '<span class="tt-medio__dur">' + esc(d.duracion || '1 min') + '</span></div>' +
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small">Lo que encontrarás en este curso:</p><ul class="tt-lista">' +
       d.puntos.map(function (p) { return '<li>' + ico(p.icono || 'check') + '<span>' + rt(p.texto) + '</span></li>'; }).join('') + '</ul></div></div>';
     var b = $('.tt-play', root); if (b) b.addEventListener('click', function () { terminar(); });
@@ -1067,7 +1067,7 @@
     var titulo = cap ? esc(d.titulo || (diag ? '¿Qué sabes ya de mBlock?' : 'Comprueba lo que aprendiste')) : esc(d.titulo || 'Demuestra que sabes guiar');
     root.innerHTML = head(cap ? { cursoNombre: d.cursoNombre, capitulo: d.capitulo, capituloNombre: d.capituloNombre } : { cursoNombre: d.cursoNombre }, diag ? 'Antes de empezar' : cap ? 'Quiz del capítulo' : 'Quiz final') +
       '<div class="tt-body tt-qi"><div class="tt-col tt-qi__izq">' +
-      '<div class="tt-qi__marca"><img src="' + (TT.base || '../../assets/') + 'img/logo.png" alt="Arukay AI Campus"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div></div>' +
+      '<div class="tt-qi__marca"><img src="' + (TT.base || '../../assets/') + 'img/logo.webp" alt="Arukay AI Campus"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div></div>' +
       '<h2 class="tt-cover-h1" style="font-size:38px;line-height:44px;margin:0">' + titulo + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
       '<div class="tt-qi__fila"><div class="tt-qi__ilus" aria-hidden="true">' + TT_ILUS(d.ilus || (diag ? 'thinking-mode' : cap ? 'target' : 'winners')) + '</div>' +
       '<p class="tt-qi__baja">' + ico('arrow_downward', 'font-size:20px') + '<span>El quiz está justo <b>debajo de este recuadro</b>.</span></p></div></div>' +
@@ -1091,7 +1091,7 @@
     root.innerHTML = head({ cursoNombre: d.cursoNombre }, 'Fin de sesión') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px">' +
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-cover-h1" style="font-size:40px;line-height:46px">Terminaste el curso</h2><p class="tt-text">' + rt(d.texto) + '</p>' +
       '<ul class="tt-lista">' + d.siguientes.map(function (s) { return '<li>' + ico(s.icono) + '<span>' + rt(s.texto) + '</span></li>'; }).join('') + '</ul></div>' +
-      '<div class="tt-cert"><div class="tt-row" style="justify-content:space-between;margin-top:6px"><span class="tt-eyebrow" style="margin:0">Certificado de formación docente</span><img src="' + TT.base + 'img/logo.png" alt="Arukay AI Campus" style="height:48px"></div>' +
+      '<div class="tt-cert"><div class="tt-row" style="justify-content:space-between;margin-top:6px"><span class="tt-eyebrow" style="margin:0">Certificado de formación docente</span><img src="' + TT.base + 'img/logo.webp" alt="Arukay AI Campus" style="height:48px"></div>' +
       '<p class="tt-small">Se certifica que</p><p style="font:700 28px/34px var(--font-display);margin:0;border-bottom:1.5px solid var(--line);padding-bottom:8px">[Nombre del docente]</p>' +
       '<p class="tt-text">completó el Teacher Training</p><p style="font:700 26px/32px var(--font-display);margin:0">' + esc(d.cursoNombre) + '</p>' +
       '<div class="tt-row" style="margin-top:auto;justify-content:space-between"><span class="tt-linea">' + ico('schedule') + '5 horas</span><span class="tt-linea">' + ico('calendar_month') + '[Fecha]</span></div></div></div>';
@@ -1653,7 +1653,7 @@
     var k = 'tt:' + d.curso + ':c' + d.capitulo + ':comunidad';
     root.innerHTML = head(d, 'Comunidad') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">' +
       '<div class="tt-col"><h2 class="tt-title">' + rt(d.pregunta) + '</h2><label class="tt-small" for="tx">Tu respuesta (otros docentes del curso la verán)</label><textarea id="tx" class="tt-input" rows="5" maxlength="500" placeholder="' + esc(d.ayuda || 'Cuéntalo como se lo contarías a un colega.') + '"></textarea><div class="tt-row"><button type="button" class="tt-btn tt-btn--primary" id="pub">' + ico('send') + 'Compartir</button></div>' + pausa() + '</div>' +
-      '<div class="tt-card tt-col tt-com" style="padding:18px;gap:10px;overflow:hidden"><div class="tt-com__caras" aria-hidden="true">' + CARAS.slice(d.capitulo % 2, (d.capitulo % 2) + 6).map(function (c, i) { return '<img src="' + esc(img('caras/' + c + '.jpg')) + '" alt="" style="z-index:' + (10 - i) + '" class="c-' + 'edipv'[i % 5] + '">'; }).join('') + '</div><p class="tt-com__sub">Docentes que enseñan este curso comparten aquí cómo lo explican en su aula.</p><p class="tt-eyebrow" style="margin:6px 0 0">Lo que dicen otros docentes</p><div id="lst" class="tt-col" style="gap:10px"></div></div></div>';
+      '<div class="tt-card tt-col tt-com" style="padding:18px;gap:10px;overflow:hidden"><div class="tt-com__caras" aria-hidden="true">' + CARAS.slice(d.capitulo % 2, (d.capitulo % 2) + 6).map(function (c, i) { return '<img src="' + esc(img('caras/' + c + '.webp')) + '" alt="" style="z-index:' + (10 - i) + '" class="c-' + 'edipv'[i % 5] + '">'; }).join('') + '</div><p class="tt-com__sub">Docentes que enseñan este curso comparten aquí cómo lo explican en su aula.</p><p class="tt-eyebrow" style="margin:6px 0 0">Lo que dicen otros docentes</p><div id="lst" class="tt-col" style="gap:10px"></div></div></div>';
     function lista() { var l = []; try { l = JSON.parse(localStorage.getItem(k)) || []; } catch (e) {}
       $('#lst').innerHTML = l.length ? l.slice(-3).reverse().map(function (x) { return '<div class="tt-caso__student" style="padding:12px 14px"><div class="tt-caso__avatar" style="width:36px;height:36px;font-size:14px" aria-hidden="true">Tú</div><p class="tt-small" style="color:var(--ink)">' + esc(x) + '</p></div>'; }).join('') : '<p class="tt-small">' + ico('forum', 'font-size:18px') + ' Todavía no hay respuestas. Comparte la primera respuesta.</p>'; return l; }
     $('#pub').addEventListener('click', function () { var t = $('#tx').value.trim(); if (!t) return; var l = lista(); l.push(t); try { localStorage.setItem(k, JSON.stringify(l)); } catch (e) {} $('#tx').value = ''; lista(); terminar(true); });
@@ -1714,7 +1714,7 @@
         '<div class="tt-frase__act">' + act + '</div><div class="tt-nota-slot"></div></div>' +
         (d.actividad === 'frase' ? '<div class="tt-capx__der tt-meto"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div><p class="tt-meto__eti">Metodología del curso</p><p class="tt-meto__tit">Aprendizaje basado en proyectos <span>+</span> Design Thinking</p><p class="tt-meto__enf">Enfoque STEM</p><p class="tt-meto__txt">Tu frase es el reto real que orienta todo el curso. Lo resuelves en cinco etapas, las mismas que luego guiarás con tus estudiantes.</p><ol class="tt-meto__ruta">' + RECO.map(function (f, k) {
           return '<li class="dt-' + ({ empatizar: 'e', definir: 'd', idear: 'i', prototipar: 'p', evaluar: 'v' })[f[0]] + (f[0] === aqui ? ' on' : '') + '"' + (f[0] === aqui ? ' aria-current="step"' : '') + '><span class="tt-meto__n">' + (k + 1) + '</span><b>' + f[1] + '</b><small>' + f[2] + '</small>' + (f[0] === aqui ? '<em>Estás aquí</em>' : '') + '</li>'; }).join('') + '</ol></div></div>' :
-        '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || (d.actividad === 'frase' ? 'docente-pensativa.jpg' : 'mesa-cuaderno.jpg'))) + '" alt=""></div>' +
+        '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto || (d.actividad === 'frase' ? 'docente-pensativa.webp' : 'mesa-cuaderno.webp'))) + '" alt=""></div>' +
         '<div class="tt-capx__panel"><div class="tt-franja" aria-hidden="true"><span class="e"></span><span class="d"></span><span class="i"></span><span class="p"></span><span class="v"></span></div>' +
         '<p class="tt-capx__ptit">Tu recorrido en el curso</p><ol class="tt-reco">' + RECO.map(function (f, k) {
           return '<li class="' + (f[0] === aqui ? 'on' : '') + '"' + (f[0] === aqui ? ' aria-current="step"' : '') + '><span class="tt-reco__n" style="background:var(--dt-' + f[0] + ')">' + (k + 1) + '</span><span><b>' + f[1] + '</b>' + f[2] + '</span>' + (f[0] === aqui ? '<em>Estás aquí</em>' : '') + '</li>';
