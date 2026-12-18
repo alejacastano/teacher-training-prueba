@@ -1673,12 +1673,14 @@
   /* Mediar · Ficha "Para tu clase" (descargable con Imprimir → PDF) */
   P.ficha = function (d, root) {
     root.innerHTML = head(d, d.nombre || 'Para tu clase') + '<div class="tt-body" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px">' +
-      '<div class="tt-col"><div class="tt-errores"><p class="tt-eyebrow" style="margin:0">' + esc((d.cols || [])[0] || 'Si tu estudiante…') + '</p><span></span><p class="tt-eyebrow" style="margin:0">' + esc((d.cols || [])[1] || '…pregúntale') + '</p>' +
+      '<div class="tt-col"><div class="tt-errores' + (d.neutra ? ' tt-errores--neutra' : '') + '"><p class="tt-eyebrow" style="margin:0">' + esc((d.cols || [])[0] || 'Si tu estudiante…') + '</p><span></span><p class="tt-eyebrow" style="margin:0">' + esc((d.cols || [])[1] || '…pregúntale') + '</p>' +
       d.errores.map(function (x) { return '<div class="er">' + rt(x.error) + '</div><div class="fl">' + ico('arrow_forward') + '</div><div class="pr">' + rt(x.pregunta) + '</div>'; }).join('') + '</div></div>' +
       '<div class="tt-card" style="display:flex;flex-direction:column"><div class="tt-card__top" style="background:var(--marino)"></div><div class="tt-card__body tt-col" style="flex:1"><h2 class="tt-title">' + esc(d.tituloFicha || 'Llévala a tu clase') + '</h2><p class="tt-text">' + rt(d.texto) + '</p><ul class="tt-lista">' +
       (d.incluye || []).map(function (x) { return '<li>' + ico('check') + '<span>' + rt(x) + '</span></li>'; }).join('') + '</ul>' +
-      '<button type="button" class="tt-btn tt-btn--primary tt-noprint" id="dl" style="margin-top:auto;align-self:flex-start">' + ico('download') + 'Descargar ficha (PDF)</button></div></div></div>';
+      (d.pdf ? '<a class="tt-btn tt-btn--primary tt-noprint" id="dl" href="' + esc(d.pdf) + '" download target="_blank" rel="noopener" style="margin-top:auto;align-self:flex-start;text-decoration:none">' + ico('download') + 'Descargar ficha (PDF)</a>' :
+      '<button type="button" class="tt-btn tt-btn--primary tt-noprint" id="dl" style="margin-top:auto;align-self:flex-start">' + ico('download') + 'Descargar ficha (PDF)</button>') + '</div></div></div>';
     /* La ficha se abre como página propia, lista para imprimir o guardar en PDF (window.print dentro de varios iframes no siempre funciona) */
+    if (d.pdf) { $('#dl').addEventListener('click', function () { terminar(); }); return; }
     $('#dl').addEventListener('click', function () {
       terminar();
       var cols = d.cols || ['Si tu estudiante…', '…pregúntale'], tit = d.tituloFicha || 'Para tu clase', color = getComputedStyle(document.documentElement).getPropertyValue('--curso').trim() || '#0f1e3d';
@@ -1688,7 +1690,7 @@
         '<style>@page{size:letter;margin:18mm}body{font-family:"Google Sans",Arial,sans-serif;color:#16213a;margin:0;padding:24px;max-width:800px;margin-inline:auto}' +
         '.franja{display:flex;height:6px;width:180px;margin-bottom:14px}.franja i{flex:1}h1{font-size:26px;margin:0 0 4px;color:' + color + '}' +
         'p.sub{margin:0 0 18px;color:#556079;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;background:' + color + ';color:#fff;padding:10px 12px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}' +
-        'td{padding:12px;border-bottom:1px solid #dce3ee;vertical-align:top;line-height:1.45}td:first-child{width:45%;color:#7a1f16;background:#fdf0ee}td:last-child{background:#f5f7fb;font-weight:700}' +
+        'td{padding:12px;border-bottom:1px solid #dce3ee;vertical-align:top;line-height:1.45}td:first-child{width:45%;' + (d.neutra ? 'color:#16213a;background:#fff' : 'color:#7a1f16;background:#fdf0ee') + '}td:last-child{background:#f5f7fb;font-weight:700}' +
         'code{font-family:monospace;background:#eef2f8;padding:1px 4px;border-radius:4px}.pie{margin-top:22px;font-size:12px;color:#556079;display:flex;justify-content:space-between}' +
         '.bar{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:#eef6ea;font-size:13px}@media print{.bar{display:none}body{padding:0}}</style></head><body>' +
         '<p class="bar">Para guardarla en PDF, elige <b>Guardar como PDF</b> en el destino de la impresión.</p>' +
