@@ -376,7 +376,12 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* Texto enriquecido mínimo para el equipo de contenido: `código` y **negrita**. */
   function rt(s) { return esc(s).replace(/`([^`]+)`/g, '<code class="tt-c">$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>'); }
-  function ico(n, st) { return '<span class="tt-icon" aria-hidden="true"' + (st ? ' style="' + st + '"' : '') + '>' + n + '</span>'; }
+  /* Tutor Kay usa su propio búho (logo de la plataforma), dibujado como SVG del color del texto */
+  var KAY_SVG = '<svg viewBox="-3 -3 66 86" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M0 0 C2 7 5 11 7 14 C4 19 3.5 25 4 31 C5 45 13 66 30 80 C47 66 55 45 56 31 C56.5 25 56 19 53 14 C55 11 58 7 60 0"/><path d="M0 0 C3 4 6 6 9 7.5"/><path d="M60 0 C57 4 54 6 51 7.5"/><path d="M13 9.5 C20 9.5 26 12 30 18 C34 12 40 9.5 47 9.5"/><path d="M8 15 C15 16.5 22 21 27.5 31"/><path d="M5 27 C5.5 34 10.5 38.5 17.5 38.5 C21 38.5 24 37 26 35"/><path d="M52 15 C45 16.5 38 21 32.5 31"/><path d="M55 27 C54.5 34 49.5 38.5 42.5 38.5 C39 38.5 36 37 34 35"/><circle cx="18.5" cy="28" r="3.3"/><circle cx="41.5" cy="28" r="3.3"/><path d="M26 35 L30 31.5 L34 35 L30 41.5 Z"/><path d="M6.5 44 C16 44 25 50 28.5 63"/><path d="M53.5 44 C48 44 43 46.5 40 49.5"/><path d="M36 53 C32.5 56 30 60 30 65 L30 80"/></svg>';
+  function ico(n, st) {
+    if (n === 'smart_toy' || n === 'tutor_kay') return '<span class="tt-icon tt-icon--kay" data-ico="smart_toy" aria-hidden="true"' + (st ? ' style="' + st + '"' : '') + '>' + KAY_SVG + '</span>';
+    return '<span class="tt-icon" aria-hidden="true"' + (st ? ' style="' + st + '"' : '') + '>' + n + '</span>';
+  }
   function img(src) { return /^(https?:|\/|\.)/.test(src) ? src : TT.base + 'img/' + src; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -1783,7 +1788,7 @@
   function guia(d, root) {
     var dice = d.clara || DICE[d.plantilla] || '', head = root.querySelector('.tt-head');
     var etiqueta = head && head.firstElementChild ? head.firstElementChild.textContent.replace(/^(lightbulb|style|code|forum|rocket_launch|smart_toy|hearing|edit_note|construction|task_alt|emoji_events)/, '') : '';
-    var ico0 = head && head.querySelector('.tt-momento .tt-icon') ? head.querySelector('.tt-momento .tt-icon').textContent : 'school';
+    var ico0 = head && head.querySelector('.tt-momento .tt-icon') ? (head.querySelector('.tt-momento .tt-icon').getAttribute('data-ico') || head.querySelector('.tt-momento .tt-icon').textContent) : 'school';
     var html = '<span class="tt-guia__ava">' + CLARA + '</span><div class="tt-guia__globo"><span class="tt-guia__quien">' +
       ico('sticky_note_2') + 'Nota de Clara' + (etiqueta ? '<span class="tt-guia__mom">' + ico(ico0) + esc(etiqueta) + '</span>' : '') + '</span><p class="tt-guia__dice">' + rt(dice) + '</p></div>';
     var el = document.createElement('div'); el.innerHTML = html; el.setAttribute('role', 'note'); el.setAttribute('aria-label', 'Nota de Clara, docente mentora');

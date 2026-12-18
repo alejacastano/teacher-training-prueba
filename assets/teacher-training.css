@@ -1196,6 +1196,7 @@ html.tt-encajado .tt-frame{min-height:0!important;overflow:hidden!important}html
 html.tt-encajado .tt-car__panel{overflow-y:auto!important}
 
 .tt-medio__audio{position:absolute;left:16px;right:16px;bottom:44px;width:calc(100% - 32px);z-index:3}
+.tt-icon--kay{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:1}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
