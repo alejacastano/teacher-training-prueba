@@ -1211,14 +1211,19 @@
     var audio = d.tipo === 'podcast', onda = '';
     if (audio) { onda = '<div class="tt-onda" aria-hidden="true">'; for (var i = 0; i < 48; i++) onda += '<span style="height:' + (18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 38)) + 'px"></span>'; onda += '</div>'; }
     root.innerHTML = head(d, audio ? 'Podcast' : 'Video') + '<div class="tt-body tt-medio">' +
-      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? (audio ? '' : '<video controls preload="none" src="' + esc(d.src) + '"></video>') : '') +
+      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? (audio ? '<audio class="tt-medio__audio" controls preload="none" src="' + esc(d.src) + '" hidden></audio>' : '<video controls preload="none" src="' + esc(d.src) + '"></video>') : '') +
       '<img src="' + esc(img(d.foto)) + '" alt="">' + onda + '<button class="tt-play" type="button" aria-label="Reproducir">' + ico(audio ? 'headphones' : 'play_arrow', 'font-size:38px') + '</button><span class="tt-medio__dur">' + esc(d.duracion) + '</span></div>' +
       (d.transcripcion ? '<div class="tt-col" style="min-height:0"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('description', 'font-size:18px') + 'Transcripción</p><div class="tt-transcr" tabindex="0">' +
         d.transcripcion.map(function (t) { return '<p><b>' + esc(t[0]) + ':</b> ' + rt(t[1]) + '</p>'; }).join('') + '</div>' + pausa() + '</div></div>' :
       '<div class="tt-col" style="justify-content:center"><h2 class="tt-title">' + rt(d.titulo) + '</h2><p class="tt-small">' + (audio ? 'En este episodio:' : 'En este video:') + '</p><ul class="tt-lista">' +
       d.puntos.map(function (p) { return '<li>' + ico('check') + '<span>' + rt(p) + '</span></li>'; }).join('') + '</ul>' +
       '<p class="tt-small" style="display:flex;gap:6px;align-items:center">' + ico(audio ? 'description' : 'closed_caption', 'font-size:18px') + (audio ? 'Incluye transcripción.' : 'Con subtítulos en español.') + '</p>' + pausa() + '</div></div>');
-    $('.tt-play', root).addEventListener('click', function () { terminar(d.cierraMomento); });
+    var med = root.querySelector('.tt-medio__audio, .tt-medio__pantalla video');
+    $('.tt-play', root).addEventListener('click', function () {
+      if (med) { var b = this; b.hidden = true; if (audio) med.hidden = false; else { var f = root.querySelector('.tt-medio__pantalla img'); if (f) f.hidden = true; }
+        var pr = med.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      terminar(d.cierraMomento);
+    });
   };
 
   /* Entender · Infografía: todo en una sola vista, interactiva (3 o 4 partes conectadas) */
