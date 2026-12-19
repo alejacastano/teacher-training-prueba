@@ -1200,6 +1200,46 @@ html.tt-encajado .tt-car__panel{overflow-y:auto!important}
 .tt-errores--neutra .er{background:#fff;border:1px solid var(--line);color:var(--ink)}
 .tt-errores--neutra .er strong{color:var(--marino)}
 
+/* Proyecto STEM · Diseña tu proyecto */
+.tt-dis{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px}
+.tt-dis__izq{gap:6px}
+.tt-dis__et{font:600 14px/20px var(--font-body);color:var(--ink)}
+.tt-dis__in{padding:8px 12px;font-size:15px}
+.tt-dis__fila{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center}
+.tt-dis__fila .tt-dis__et{font-size:13px;color:var(--ink-muted)}
+.tt-dis__ops{display:flex;flex-wrap:wrap;gap:6px}
+.tt-dis__op{min-height:36px;padding:6px 12px;font-size:13px}
+.tt-dis__op[aria-pressed="true"]{background:var(--marino);border-color:var(--marino)}
+.tt-dis__op code{font:500 12.5px/1 var(--font-mono);background:transparent;color:inherit}
+.tt-dis__res{display:flex;flex-direction:column}
+.tt-dis__txt{display:flex;flex-direction:column;gap:10px}
+.tt-dis__txt .tt-text{font-size:15px;line-height:22px}
+.tt-dis__falta{color:var(--ink-muted);font-style:italic}
+.tt-dis__frase{display:flex;gap:6px;align-items:flex-start;margin:0;padding:8px 10px;background:var(--surface);border-radius:8px}
+/* Proyecto STEM · Rúbrica */
+.tt-rub{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:24px}
+.tt-rub__izq{gap:12px}
+.tt-rub__lista{display:flex;flex-direction:column;gap:8px}
+.tt-rub__cri{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:600 15px/20px var(--font-body);color:var(--ink);cursor:pointer;text-align:left}
+.tt-rub__nom{flex:1}
+.tt-rub__cri[aria-selected="true"]{border-color:var(--marino);box-shadow:inset 4px 0 0 var(--dt-evaluar)}
+.tt-rub__ok{display:none;color:var(--success);font-size:20px}
+.tt-rub__cri.visto .tt-rub__ok{display:inline}
+.tt-rub__panel{display:flex;flex-direction:column;gap:12px;min-height:0}
+.tt-rub__niveles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tt-rub__niv{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:400 14.5px/21px var(--font-body);color:var(--ink)}
+.tt-rub__niv b{font:700 13px/16px var(--font-body);text-transform:uppercase;letter-spacing:.04em}
+.tt-rub__niv.n0 b{color:#b23412}.tt-rub__niv.n1 b{color:#8a5300}.tt-rub__niv.n2 b{color:#2f6b26}
+.tt-rub__niv.n2{background:#eef7ec;border-color:#cfe5c9}
+.tt-rub__preg{display:flex;gap:10px;padding:12px 14px;border-radius:10px;background:var(--mediar-tint)}
+.tt-rub__preg>.tt-icon{color:var(--marino)}
+.tt-rub__preg b{display:block;font:600 13px/18px var(--font-body);color:var(--ink-muted)}
+.tt-rub__preg span{font:600 15px/22px var(--font-body);color:var(--ink)}
+.tt-rub__nom{text-align:left}
+.tt-dis__dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.tt-dis__dos .tt-dis__et{font-size:13px}
+.tt-dis__izq{gap:5px}.tt-dis__fila{grid-template-columns:76px minmax(0,1fr)}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

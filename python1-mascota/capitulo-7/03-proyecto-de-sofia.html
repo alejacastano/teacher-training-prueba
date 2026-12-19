@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El proyecto de Sofía · Capítulo 7, Proyecto STEM · Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=1af5a83b">
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="El proyecto de Sofía · Capítulo 7, Proyecto STEM · Python"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "python1-mascota",
+ "cursoNombre": "Python",
+ "linea": "script",
+ "capitulo": 7,
+ "capituloNombre": "Proyecto STEM",
+ "plantilla": "ejemplo",
+ "nombre": "El proyecto de Sofía",
+ "fase": "prototipar",
+ "problema": "Contar las botellas que recicla el colegio cada semana y saber si llegan a la meta de 200.",
+ "visual": {
+  "codigo": "dias = []\nwhile True:\n    botellas = int(input(\"Botellas de hoy: \"))\n    if botellas < 0:\n        break\n    dias.append(botellas)\ntotal = sum(dias)\nprint(len(dias), \"días:\", total, \"botellas\")\nif total >= 200:\n    print(\"¡Cumplimos la meta!\")\nelse:\n    print(\"Faltan\", 200 - total, \"botellas\")"
+ },
+ "pasos": [
+  {
+   "titulo": "Empatizar · Elena observa",
+   "texto": "En el descanso, el grupo se queja de que el contenedor de reciclaje siempre está lleno. Elena no propone nada todavía: pregunta qué les molesta y anota sus ideas.",
+   "visual": {
+    "destacado": "«Nadie sabe cuántas botellas juntamos. ¿Y si las contamos?» — Sofía",
+    "icono": "hearing"
+   }
+  },
+  {
+   "titulo": "Definir · El reto en una frase",
+   "texto": "Elena les muestra el reto de la sesión 15, sumar hasta un número negativo, y el grupo escribe su frase. Arman equipos de 3 o 4 con roles: quien programa, quien cuenta y quien presenta.",
+   "visual": {
+    "destacado": "¿Cómo podríamos contar las botellas de cada semana para saber si el colegio llega a la meta de 200?",
+    "icono": "flag"
+   }
+  },
+  {
+   "titulo": "Idear · Un concepto por capítulo",
+   "texto": "Cada capítulo aporta una pieza. Elena pregunta: «¿Qué parte del programa guarda los datos de cada día?». El grupo elige la versión de cartón: una caja con una ranura y alguien que escribe el número cada día.",
+   "visual": {
+    "fichas": [
+     "Cap. 1 · `total` guarda la suma",
+     "Cap. 2 · `if` revisa la meta",
+     "Cap. 3 · `dias` es una lista",
+     "Cap. 4 · `while` y `break` cuentan"
+    ]
+   }
+  },
+  {
+   "titulo": "Prototipar · El ciclo que cuenta",
+   "texto": "`while True` pide el dato de cada día y `break` lo detiene con **-1**, como en la sesión 15. Un equipo olvidó el `break` y el programa no terminaba. Elena preguntó: «¿Cómo sabe el programa que ya terminó la semana?».",
+   "marcar": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "titulo": "Prototipar · La meta",
+   "texto": "`sum()` suma la lista y un `if` decide qué mensaje mostrar. Sofía escribió 45, 50, 40, 55, 40 y -1, y el programa mostró **5 días: 230 botellas** y **¡Cumplimos la meta!**",
+   "marcar": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "titulo": "Evaluar · Presentan y mejoran",
+   "texto": "Otro equipo escribe «diez» en vez de 10 y el programa se detiene. Elena no lo arregla: pregunta «¿Qué debería pasar si alguien escribe una palabra?». **Para ti:** revisa primero si escribieron `\"-1\"` y luego usa `.isdigit()` antes de `int()`.",
+   "visual": {
+    "destacado": "ValueError: invalid literal for int() with base 10: 'diez'",
+    "icono": "bug_report"
+   }
+  }
+ ],
+ "clara": "Fíjate en lo que hace Elena en cada etapa: pregunta antes de dar la solución.",
+ "conexion": "Antes de diseñar el tuyo, mira un proyecto completo: el de Sofía, desde la queja en el descanso hasta la versión que mejoran.",
+ "recurso": 2,
+ "total": 7
+}
+</script>
+<script src="../../assets/teacher-training.js?v=1af5a83b"></script>
+</body>
+</html>

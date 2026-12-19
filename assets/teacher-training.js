@@ -1150,7 +1150,7 @@
       '<p id="continua" class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('arrow_downward', 'font-size:18px') + (d.enSesion ? 'Los recursos están en la pestaña Capítulos, en este orden.' : 'Baja por la página: los recursos están en este orden.</p>') +
       '<div class="tt-nota-slot"></div></div>' +
       '<div class="tt-capx__der"><div class="tt-capx__foto"><img src="' + esc(img(d.foto)) + '" alt=""></div>' +
-      '<div class="tt-capx__panel tt-ruta2"><p class="tt-capx__ptit">' + (d.stem ? 'Los 5 pasos del proyecto' : 'Ruta del capítulo') + '</p><ul>' + filas + '</ul></div></div></div>';
+      '<div class="tt-capx__panel tt-ruta2"><p class="tt-capx__ptit">' + (d.stem && !d.ruta ? 'Los 5 pasos del proyecto' : 'Ruta del capítulo') + '</p><ul>' + filas + '</ul></div></div></div>';
     root.querySelectorAll('.tt-ruta2__btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var abrir = b.getAttribute('aria-expanded') !== 'true';
@@ -1738,6 +1738,88 @@
     var g = $('#gd'); if (g) { try { $('#fr').value = localStorage.getItem(k) || ''; } catch (e) {} g.addEventListener('click', function () { try { localStorage.setItem(k, $('#fr').value); } catch (e) {} $('#ok').hidden = false; terminar(); }); }
     var mf = $('#mf'); if (mf) { var fr = ''; try { fr = localStorage.getItem(k) || ''; } catch (e) {} mf.textContent = fr || 'Aún no escribiste tu frase en la etapa Definir.'; $('#rf').addEventListener('change', function () { terminar(); }); }
     if (d.actividad === 'kit' || d.actividad === 'kay' || d.actividad === 'lista') terminar();
+  };
+
+  /* Proyecto STEM · Diseña tu proyecto: el docente arma el suyo y lo guarda (localStorage) */
+  P.diseno = function (d, root) {
+    var k = 'tt:' + d.curso + ':proyecto', g = {};
+    try { g = JSON.parse(localStorage.getItem(k)) || {}; } catch (e) {}
+    g.c = g.c || {};
+    var frase = ''; try { frase = localStorage.getItem('tt:' + (d.fraseClave || d.curso) + ':frase') || ''; } catch (e) {}
+    function grupo(id, etiqueta, ops, sel) {
+      return '<div class="tt-dis__fila"><span class="tt-dis__et">' + esc(etiqueta) + '</span><div class="tt-dis__ops" role="group" aria-label="' + esc(etiqueta) + '">' +
+        ops.map(function (o, j) { return '<button type="button" class="tt-pill tt-dis__op" data-g="' + id + '" data-v="' + j + '" aria-pressed="' + (sel === j) + '">' + rt(o) + '</button>'; }).join('') + '</div></div>';
+    }
+    root.innerHTML = head(d, d.nombre || 'Diseña tu proyecto') + '<div class="tt-body tt-dis">' +
+      '<div class="tt-col tt-dis__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2>' +
+      '<div class="tt-dis__dos"><div class="tt-col" style="gap:4px"><label class="tt-dis__et" for="pb">1. ' + esc(d.preguntaProblema || '¿Qué problema real del colegio van a resolver?') + '</label>' +
+      '<input id="pb" class="tt-input tt-dis__in" maxlength="140" placeholder="' + esc(d.ejemploProblema || '') + '"></div>' +
+      (d.preguntaDato ? '<div class="tt-col" style="gap:4px"><label class="tt-dis__et" for="dt">' + esc(d.preguntaDato) + '</label><input id="dt" class="tt-input tt-dis__in" maxlength="100" placeholder="' + esc(d.ejemploDato || '') + '"></div>' : '') + '</div>' +
+      '<p class="tt-dis__et" style="margin:2px 0 0">2. ' + esc(d.preguntaConceptos || 'Elige un concepto de cada capítulo') + '</p>' +
+      d.capitulosOps.map(function (c, j) { return grupo('c' + j, c.cap, c.ops, g.c['c' + j]); }).join('') +
+      grupo('v', '3. Versión', d.versiones, g.v) + (d.sesiones ? grupo('s', '4. Sesiones', d.sesiones, g.s) : '') + '</div>' +
+      '<div class="tt-card tt-dis__res"><div class="tt-card__top" style="background:var(--dt-prototipar)"></div><div class="tt-card__body tt-col" style="flex:1;gap:8px">' +
+      '<p class="tt-eyebrow" style="margin:0">Tu proyecto</p><div id="res" class="tt-dis__txt" aria-live="polite"></div>' +
+      (frase ? '<p class="tt-small tt-dis__frase">' + ico('bookmark', 'font-size:16px') + '<span>Tu frase del curso: «' + esc(frase) + '»</span></p>' : '') +
+      '<div class="tt-row" style="margin-top:auto;gap:8px"><button type="button" class="tt-btn tt-btn--primary" id="gd">' + ico('bookmark') + 'Guardar</button><button type="button" class="tt-btn tt-btn--secondary" id="cp">' + ico('content_copy') + 'Copiar</button></div>' +
+      '<p class="tt-small" id="ok" hidden aria-live="polite"></p></div></div></div>';
+    var pb = $('#pb'); pb.value = g.p || '';
+    function texto(plano) {
+      var b = function (x) { return plano ? x : '<b>' + esc(x) + '</b>'; }, falta = function (x) { return plano ? '…' : '<span class="tt-dis__falta">' + x + '</span>'; };
+      var cs = d.capitulosOps.map(function (c, j) { var v = g.c['c' + j]; return v == null ? null : c.ops[v].replace(/`/g, ''); }).filter(function (x) { return x; });
+      var lineas = [
+        (plano ? 'Problema: ' : '') + (g.p ? b(g.p) : falta('Escribe el problema')),
+        (plano ? 'Python que usan: ' : 'Usan ') + (cs.length ? cs.map(b).join(', ') : falta('elige los conceptos')),
+        (plano ? 'Versión física: ' : 'Versión física: ') + (g.v != null ? b(d.versiones[g.v].replace(/\*\*/g, '')) : falta('elige una'))];
+      if (d.preguntaDato) lineas.splice(1, 0, (plano ? 'Dato: ' : 'Dato: ') + (g.d ? b(g.d) : falta('¿qué van a contar?')));
+      if (d.sesiones) lineas.push('Duración: ' + (g.s != null ? b(d.sesiones[g.s]) : falta('elige cuántas sesiones')));
+      return plano ? lineas.join('\n') : lineas.map(function (x) { return '<p class="tt-text" style="margin:0">' + x + '</p>'; }).join('');
+    }
+    function listo() { return g.p && g.v != null && (!d.preguntaDato || g.d) && (!d.sesiones || g.s != null) && d.capitulosOps.every(function (c, j) { return g.c['c' + j] != null; }); }
+    function pinta() { $('#res').innerHTML = texto(false); }
+    pb.addEventListener('input', function () { g.p = pb.value.trim(); pinta(); });
+    var dt = $('#dt'); if (dt) { dt.value = g.d || ''; dt.addEventListener('input', function () { g.d = dt.value.trim(); pinta(); }); }
+    root.querySelectorAll('.tt-dis__op').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.g, v = +b.dataset.v;
+        root.querySelectorAll('.tt-dis__op[data-g="' + id + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        if (id === 'v') g.v = v; else if (id === 's') g.s = v; else g.c[id] = v; pinta();
+      });
+    });
+    function aviso(t) { var o = $('#ok'); o.hidden = false; o.innerHTML = t; }
+    $('#gd').addEventListener('click', function () {
+      try { localStorage.setItem(k, JSON.stringify(g)); } catch (e) {}
+      if (listo()) { aviso(ico('check_circle', 'color:var(--success);font-size:18px;vertical-align:-4px') + ' ' + esc(d.guardado || 'Guardado. Llévalo a la ficha del proyecto.')); terminar(); }
+      else aviso('Guardé lo que llevas. Completa todos los puntos para terminar.');
+    });
+    $('#cp').addEventListener('click', function () {
+      var t = texto(true); try { navigator.clipboard.writeText(t).then(function () { aviso('Copiado. Pégalo en la ficha o en tu planeación.'); }, function () { aviso('No pude copiar: selecciona el texto y cópialo.'); }); } catch (e) { aviso('No pude copiar: selecciona el texto y cópialo.'); }
+    });
+    pinta(); if (listo()) terminar();
+  };
+
+  /* Proyecto STEM · Rúbrica: criterios con tres niveles y una pregunta para guiar */
+  P.rubrica = function (d, root) {
+    var vistos = [], NIV = d.niveles || ['Inicial', 'En camino', 'Logrado'];
+    root.innerHTML = head(d, d.nombre || 'Cómo evaluar') + '<div class="tt-body tt-rub">' +
+      '<div class="tt-col tt-rub__izq"><h2 class="tt-title" style="margin:0">' + rt(d.titulo) + '</h2><p class="tt-text" style="margin:0">' + rt(d.texto) + '</p>' +
+      '<div class="tt-rub__lista" role="tablist" aria-label="Criterios">' + d.criterios.map(function (c, j) {
+        return '<button type="button" class="tt-rub__cri" role="tab" id="rc' + j + '" aria-controls="rp" aria-selected="false" data-i="' + j + '">' + ico(c.icono || 'check_circle') + '<span class="tt-rub__nom">' + esc(c.nombre) + '</span><i class="tt-icon tt-rub__ok" aria-hidden="true">check_circle</i></button>';
+      }).join('') + '</div></div>' +
+      '<div class="tt-rub__panel" id="rp" role="tabpanel" aria-live="polite"></div></div>';
+    function pinta(j) {
+      var c = d.criterios[j];
+      root.querySelectorAll('.tt-rub__cri').forEach(function (b, x) { b.setAttribute('aria-selected', String(x === j)); if (vistos.indexOf(x) >= 0) b.classList.add('visto'); });
+      $('#rp').setAttribute('aria-labelledby', 'rc' + j);
+      $('#rp').innerHTML = '<p class="tt-eyebrow" style="margin:0">Criterio ' + (j + 1) + ' de ' + d.criterios.length + ' · ' + esc(c.nombre) + '</p>' +
+        '<div class="tt-rub__niveles">' + c.niveles.map(function (t, x) { return '<div class="tt-rub__niv n' + x + '"><b>' + esc(NIV[x]) + '</b><span>' + rt(t) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="tt-rub__preg">' + ico('forum') + '<div><b>' + esc(d.etiquetaPregunta || 'Si el equipo está en Inicial o En camino, pregúntale') + '</b><span>' + rt(c.pregunta) + '</span></div></div>';
+      if (vistos.indexOf(j) < 0) vistos.push(j);
+      root.querySelector('#rc' + j).classList.add('visto');
+      if (vistos.length === d.criterios.length) terminar();
+    }
+    root.querySelectorAll('.tt-rub__cri').forEach(function (b) { b.addEventListener('click', function () { pinta(+b.dataset.i); }); });
+    pinta(0);
   };
 
   /* ===== Montaje ===== */
