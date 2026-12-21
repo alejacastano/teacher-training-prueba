@@ -1241,7 +1241,7 @@ html.tt-encajado .tt-car__panel{overflow-y:auto!important}
 .tt-dis__izq{gap:5px}.tt-dis__fila{grid-template-columns:76px minmax(0,1fr)}
 
 /* Cierre de Tutor Kay: su logo (búho), nunca un robot */
-.tt-ccap__kay{display:grid;place-items:center;width:62%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--marino);font-size:150px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:tt-flota 5s ease-in-out infinite}
+.tt-ccap__kay{display:grid;place-items:center;width:62%;aspect-ratio:1;border-radius:50%;background:var(--curso-oscuro,var(--marino));color:#fff;font-size:150px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:tt-flota 5s ease-in-out infinite}
 
 /* Revisión técnica 21 dic: código largo en opciones, chip del momento y metadatos del menú */
 .tt-op code,.tt-c{white-space:normal;overflow-wrap:anywhere}
