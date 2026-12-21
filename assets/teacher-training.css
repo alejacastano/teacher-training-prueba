@@ -1249,6 +1249,17 @@ html.tt-encajado .tt-car__panel{overflow-y:auto!important}
 .tt-menu2__meta{white-space:nowrap}
 @media (max-width:1180px){.tt-menu2__top{height:72px!important}.tt-menu2__num{font-size:36px!important;line-height:34px!important}.tt-menu2__body{gap:4px!important}}
 .tt-ig__v{overflow-wrap:anywhere}.tt-ig__v span{white-space:normal}
+/* Accesibilidad (revisión técnica 21 dic): contraste de los números sobre el rojo de Empatizar y controles de 44 px */
+.tt-opt:nth-child(4n+1)>b,.c-e .tt-aco__n,.tt-ig__p:nth-child(5n+1) .tt-ig__n,.tt-hr__mini .dt-e span,.tt-hr__dot.dt-e span{background:#c62828!important;color:#fff!important}
+.tt-ce__fuente{color:var(--ink-muted)}
+.tt-done{color:#6b7590}
+.tt-cierre__lista li:not(.ok) .tt-icon{color:#6b7590}
+.tt-car__dots button{box-sizing:content-box;padding:8px;margin:-8px -4px;background-clip:content-box!important}
+.tt-sem__f{min-height:44px}
+select.tt-input{min-height:44px}
+.tt-btn{min-height:44px}
+.tt-hr__go{height:auto!important;min-height:48px;overflow:visible!important}
+@media (max-width:760px){.tt-vis{white-space:pre-wrap;overflow-wrap:anywhere}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
