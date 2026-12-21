@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=a6c8d2db"><style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=2680ce7f"><style>:root{--curso:#217346;--curso-oscuro:#0f3d26;--curso-claro:#e6f2ea;--curso-acento:#1f6f8b;--marino:#0f3d26;--primary:#217346}</style>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
 .cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
@@ -174,7 +174,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   /* Ruta plegable: se oculta sola al empezar el capítulo; el docente puede abrirla o cerrarla cuando quiera */
   var PL = 'tt:' + D.curso + ':ruta'; try { localStorage.removeItem(PL); } catch (e) {} /* ya no se recuerda: la barra se oculta sola en cada pantalla */
   /* En pantallas angostas (iPad vertical) la ruta empieza plegada y, al abrirla, se superpone al contenido sin achicarlo */
-  function estrecho() { return window.innerWidth <= 1000; }
+  function estrecho() { return window.innerWidth <= 1400; }
   function plegar(si, recordar) {
     document.querySelector('.cc').classList.toggle('plegado', si);
     $('pliega').setAttribute('aria-expanded', si ? 'false' : 'true');

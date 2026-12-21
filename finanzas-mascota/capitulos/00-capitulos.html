@@ -12,7 +12,7 @@
     abrir: function (n) { ver('../capitulo-' + n + '/00-capitulo.html', '#c' + n); },
     menu: function () { ver('00-menu.html', '#menu'); }
   };
-  addEventListener('message', function (e) { var d = e.data || {}; if (d.tipo === 'tt-ir-capitulo' && d.capitulo) window.TT_CAPITULOS.abrir(d.capitulo); });
+  addEventListener('message', function (e) { var d = e.data || {}; var n = parseInt(d.capitulo, 10); if (d.tipo === 'tt-ir-capitulo' && e.origin === location.origin && n >= 1 && n <= 20) window.TT_CAPITULOS.abrir(n); });
   var h = location.hash; /* al volver a la pestaña se abre el menú */
   var c = /^#c(\d+)$/.exec(h || ''); if (c) window.TT_CAPITULOS.abrir(+c[1]); else window.TT_CAPITULOS.menu();
 })();

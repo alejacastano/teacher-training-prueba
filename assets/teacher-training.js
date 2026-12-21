@@ -1769,9 +1769,9 @@
       var cs = d.capitulosOps.map(function (c, j) { var v = g.c['c' + j]; return v == null ? null : c.ops[v].replace(/`/g, ''); }).filter(function (x) { return x; });
       var lineas = [
         (plano ? 'Problema: ' : '') + (g.p ? b(g.p) : falta('Escribe el problema')),
-        (plano ? 'Python que usan: ' : 'Usan ') + (cs.length ? cs.map(b).join(', ') : falta('elige los conceptos')),
+        (plano ? (d.usanPlano || 'Python que usan') + ': ' : 'Usan ') + (cs.length ? cs.map(b).join(', ') : falta('elige los conceptos')),
         (plano ? 'Versión física: ' : 'Versión física: ') + (g.v != null ? b(d.versiones[g.v].replace(/\*\*/g, '')) : falta('elige una'))];
-      if (d.preguntaDato) lineas.splice(1, 0, (plano ? 'Dato: ' : 'Dato: ') + (g.d ? b(g.d) : falta('¿qué van a contar?')));
+      if (d.preguntaDato) lineas.splice(1, 0, (plano ? 'Dato: ' : 'Dato: ') + (g.d ? b(g.d) : falta(d.faltaDato || '¿qué van a contar?')));
       if (d.sesiones) lineas.push('Duración: ' + (g.s != null ? b(d.sesiones[g.s]) : falta('elige cuántas sesiones')));
       return plano ? lineas.join('\n') : lineas.map(function (x) { return '<p class="tt-text" style="margin:0">' + x + '</p>'; }).join('');
     }
