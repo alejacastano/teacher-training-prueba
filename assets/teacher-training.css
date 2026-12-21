@@ -1243,6 +1243,13 @@ html.tt-encajado .tt-car__panel{overflow-y:auto!important}
 /* Cierre de Tutor Kay: su logo (búho), nunca un robot */
 .tt-ccap__kay{display:grid;place-items:center;width:62%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--curso-oscuro,var(--marino));font-size:150px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:tt-flota 5s ease-in-out infinite}
 
+/* Revisión técnica 21 dic: código largo en opciones, chip del momento y metadatos del menú */
+.tt-op code,.tt-c{white-space:normal;overflow-wrap:anywhere}
+.tt-aruf-cab .tt-momento{white-space:nowrap;max-width:none}
+.tt-menu2__meta{white-space:nowrap}
+@media (max-width:1180px){.tt-menu2__top{height:72px!important}.tt-menu2__num{font-size:36px!important;line-height:34px!important}.tt-menu2__body{gap:4px!important}}
+.tt-ig__v{overflow-wrap:anywhere}.tt-ig__v span{white-space:normal}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}

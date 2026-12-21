@@ -825,7 +825,7 @@
   P.cierrecaps = function (d, root) {
     var hechos = 0;
     var items = d.logros.map(function (l) {
-      var pr = TT.progress({ curso: d.curso, capitulo: l.capitulo }, new Array(l.recursos || 9)), ok = pr.hechos >= pr.total; if (ok) hechos++;
+      var pr = TT.progress({ curso: d.curso, capitulo: l.capitulo }, new Array(l.recursos || 9)), ok = pr.hechos >= pr.total - (l.capitulo === d.capitulo ? 1 : 0); if (ok) hechos++;
       return '<li class="' + (ok ? 'ok' : '') + '">' + ico(ok ? 'check_circle' : 'radio_button_unchecked') + '<span>' + rt(l.texto) + '<small>Capítulo ' + l.capitulo + (ok ? '' : d.sinPaginas ? ' · pendiente' : ' · pendiente, página ' + (l.capitulo + 1)) + '</small></span></li>';
     }).join('');
     var todos = hechos === d.logros.length, faltan = d.logros.length - hechos;
@@ -1960,23 +1960,26 @@
       if (enCab) {
         var rootEl = hc.closest('.tt-frame') || document.body;
         var choca = function () {
-          var a = hc.getBoundingClientRect(), hit = false;
-          rootEl.querySelectorAll('.tt-body *').forEach(function (e) {
-            if (hit || e.closest('.tt-aruf') || e.closest('[hidden]')) return;
+          var a = hc.getBoundingClientRect(), top = a.top - 10, hit = false; /* 10 px: el vaivén de Aru */
+          rootEl.querySelectorAll('*').forEach(function (e) {
+            if (hit || e.closest('.tt-aruf') || e.closest('.tt-head') || e.closest('[hidden]')) return;
             if (e.children.length && !/^(BUTTON|IMG|svg|CODE|PRE|INPUT|SELECT|TEXTAREA|LABEL)$/i.test(e.tagName) && !Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })) return;
             var r = e.getBoundingClientRect();
             if (!r.width || !r.height) return;
-            if (r.left < a.right - 6 && r.right > a.left + 6 && r.top < a.bottom - 6 && r.bottom > a.top + 6) hit = true;
+            if (r.left < a.right - 4 && r.right > a.left + 4 && r.top < a.bottom && r.bottom > top) hit = true;
           });
           return hit;
         };
         var ubicar = function () {
-          rootEl.classList.add('aru-abajo');
+          rootEl.classList.remove('aru-mini'); rootEl.classList.add('aru-abajo');
           if (choca()) rootEl.classList.remove('aru-abajo');
+          if (window.TT_ENCAJAR) window.TT_ENCAJAR();
         };
+        window.TT_UBICAR_ARU = ubicar;
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(ubicar, 50); });
         setTimeout(ubicar, 60); setTimeout(ubicar, 700);
         window.addEventListener('resize', function () { clearTimeout(ubicar.t); ubicar.t = setTimeout(ubicar, 150); });
-        root.addEventListener('click', function () { if (rootEl.classList.contains('aru-abajo')) setTimeout(function () { rootEl.classList.remove('aru-mini'); if (choca()) rootEl.classList.add('aru-mini'); }, 60); });
+        root.addEventListener('click', function () { if (rootEl.classList.contains('aru-abajo')) setTimeout(function () { rootEl.classList.remove('aru-mini'); if (choca()) { rootEl.classList.add('aru-mini'); if (choca()) { rootEl.classList.remove('aru-abajo', 'aru-mini'); if (window.TT_ENCAJAR) window.TT_ENCAJAR(); } } }, 350); });
       }
       finPet(hc, function () { hc.querySelector('.tt-guia__dice').textContent = '¡Listo! Tu avance quedó guardado.'; abre(3500); });
       return;
@@ -2034,10 +2037,11 @@
     h.style.zoom = ''; h.classList.remove('tt-encajado'); if (f) { f.style.minHeight = ''; f.style.height = ''; }
     /* alto visible: los navegadores nuevos ya entregan scrollHeight con el zoom aplicado; los antiguos no */
     function visible(z) {
-      if (z === 1) return h.scrollHeight;
+      var alto0 = Math.max(h.scrollHeight, f ? f.scrollHeight : 0);
+      if (z === 1) return alto0;
       var p = document.createElement('div'); p.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100px;visibility:hidden';
       document.body.appendChild(p); var r = p.getBoundingClientRect().height; p.remove();
-      return h.scrollHeight * (Math.abs(r - 100 * z) < 2 ? 1 : z);
+      return alto0 * (Math.abs(r - 100 * z) < 2 ? 1 : z);
     }
     var z = 1;
     for (var k = 0; k < 4; k++) {
@@ -2060,6 +2064,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pronto);
   document.addEventListener('DOMContentLoaded', function () {
     pronto();
-    try { new MutationObserver(function () { if (!marcando) pronto(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    try { new MutationObserver(function () { if (!marcando) pronto(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] }); } catch (e) {}
   });
 })();
