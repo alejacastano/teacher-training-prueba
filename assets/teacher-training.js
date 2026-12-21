@@ -1963,7 +1963,7 @@
           var a = hc.getBoundingClientRect(), hit = false;
           rootEl.querySelectorAll('.tt-body *').forEach(function (e) {
             if (hit || e.closest('.tt-aruf') || e.closest('[hidden]')) return;
-            if (e.children.length && !/^(BUTTON|IMG|svg|CODE|PRE|INPUT|SELECT|TEXTAREA|LABEL)$/i.test(e.tagName) && !(e.childNodes[0] && e.childNodes[0].nodeType === 3 && e.childNodes[0].textContent.trim())) return;
+            if (e.children.length && !/^(BUTTON|IMG|svg|CODE|PRE|INPUT|SELECT|TEXTAREA|LABEL)$/i.test(e.tagName) && !Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })) return;
             var r = e.getBoundingClientRect();
             if (!r.width || !r.height) return;
             if (r.left < a.right - 6 && r.right > a.left + 6 && r.top < a.bottom - 6 && r.bottom > a.top + 6) hit = true;
@@ -1974,7 +1974,8 @@
           rootEl.classList.add('aru-abajo');
           if (choca()) rootEl.classList.remove('aru-abajo');
         };
-        setTimeout(ubicar, 60);
+        setTimeout(ubicar, 60); setTimeout(ubicar, 700);
+        window.addEventListener('resize', function () { clearTimeout(ubicar.t); ubicar.t = setTimeout(ubicar, 150); });
         root.addEventListener('click', function () { if (rootEl.classList.contains('aru-abajo')) setTimeout(function () { rootEl.classList.remove('aru-mini'); if (choca()) rootEl.classList.add('aru-mini'); }, 60); });
       }
       finPet(hc, function () { hc.querySelector('.tt-guia__dice').textContent = '¡Listo! Tu avance quedó guardado.'; abre(3500); });
