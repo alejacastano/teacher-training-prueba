@@ -852,7 +852,7 @@
       '<div class="tt-ccap__clave"><b>' + ico('key', 'font-size:18px') + 'Conclusión clave</b><p>' + rt(d.conclusion) + '</p></div>' +
       '<ul class="tt-ccap__lleva">' + d.llevas.map(function (l) { return '<li>' + ico('check_circle') + '<span>' + rt(l) + '</span></li>'; }).join('') + '</ul>' +
       '<p class="tt-ccap__sigue"><b>' + ico('arrow_forward', 'font-size:18px') + 'Lo que sigue:</b> ' + rt(d.sigue) + '</p></div>' +
-      '<div class="tt-ccap__foto' + ((d.ilus || d.visual) ? ' tt-ccap__foto--ilus dt-' + ['e', 'd', 'i', 'p', 'v', 'e', 'd'][(d.capitulo - 1) % 7] : '') + '">' + (d.visual ? '<div class="tt-ccap__vis">' + (d.visualTitulo ? '<p class="tt-ccap__vist">' + esc(d.visualTitulo) + '</p>' : '') + visual(d.visual) + '</div>' : d.ilus ? TT_ILUS(d.ilus) : '<img src="' + esc(img(d.foto)) + '" alt="">') + '<span class="tt-ccap__sello">' + ico('task_alt') + 'Capítulo ' + d.capitulo + ' completado</span></div></div>';
+      '<div class="tt-ccap__foto' + ((d.ilus || d.visual) ? ' tt-ccap__foto--ilus dt-' + ['e', 'd', 'i', 'p', 'v', 'e', 'd'][(d.capitulo - 1) % 7] : '') + '">' + (d.visual ? '<div class="tt-ccap__vis">' + (d.visualTitulo ? '<p class="tt-ccap__vist">' + esc(d.visualTitulo) + '</p>' : '') + visual(d.visual) + '</div>' : d.ilus === 'tutor-kay' ? '<div class="tt-ccap__kay" aria-hidden="true">' + KAY_SVG + '</div>' : d.ilus ? TT_ILUS(d.ilus) : '<img src="' + esc(img(d.foto)) + '" alt="">') + '<span class="tt-ccap__sello">' + ico('task_alt') + 'Capítulo ' + d.capitulo + ' completado</span></div></div>';
     TT.complete();
   };
 

@@ -1240,6 +1240,9 @@ html.tt-encajado .tt-car__panel{overflow-y:auto!important}
 .tt-dis__dos .tt-dis__et{font-size:13px}
 .tt-dis__izq{gap:5px}.tt-dis__fila{grid-template-columns:76px minmax(0,1fr)}
 
+/* Cierre de Tutor Kay: su logo (búho), nunca un robot */
+.tt-ccap__kay{display:grid;place-items:center;width:62%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--curso-oscuro,var(--marino));font-size:150px;box-shadow:0 12px 32px rgba(15,30,61,.18);animation:tt-flota 5s ease-in-out infinite}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
