@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=1af5a83b">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=6383a25c">
 </head>
 <body>
 <main class="tt-frame tt-root" id="tt" aria-label="Podcast · Capítulo 4, Ciclos · Python"></main>
@@ -29,95 +29,95 @@
  "puntos": [],
  "transcripcion": [
   [
-   "Locutor 1",
+   "Laura",
    "Imagínate esta escena: un estudiante de 13 años mirando la pantalla con el ceño fruncido y de repente dice: «Python está mal». Es algo muy común en el aula; el código tiene sus reglas, pero la frustración de los estudiantes es muy real."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Hoy vamos a revisar los materiales del curso de Python, específicamente las sesiones 13, 14 y 15 de Arukay AI Campus."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "La idea de este análisis es ayudar a los docentes a enseñar ciclos. Queremos entender esos errores típicos y ver cómo mediar en el aula."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Volviendo al estudiante del principio, digamos que se llama Sofía e intenta promediar sus cinco notas usando range(1, 5); al no darle el resultado que espera, asume que el lenguaje se equivocó."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Y para un principiante ese razonamiento tiene mucha lógica: si le digo a Python que vaya del 1 al 5 y de repente frena en el 4, parece un error de diseño. ¿Por qué range hace eso?"
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Porque asociamos los números con un conteo directo. Si son cinco notas, la intuición del estudiante le dice que escriba del 1 al 5."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "La mecánica de range es distinta: empieza en el primer número y se detiene justo antes del segundo. Es decir, range(1, 5) solo da cuatro vueltas, generando el 1, 2, 3 y 4, y dejando fuera una nota."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Pero digamos que Sofía corrige los límites y el ciclo ya da las cinco vueltas. Aun así, el promedio a veces le sigue saliendo mal, y ahí entra otro gran problema: la posición del acumulador, esa variable donde sumamos las notas."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Ese es un dolor de cabeza frecuente. El error es meter la variable acumuladora dentro del ciclo."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Toda variable que sume o acumule información siempre tiene que ir antes del ciclo y nunca adentro."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Yo lo veo como intentar llenar una alcancía vaciándola antes de meter cada moneda: al final solo te quedas con la última moneda que metiste."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Esa analogía es muy buena para explicar qué pasa cuando el código se ejecuta, porque la computadora obedece al pie de la letra y hace lo que le dices. Si la variable está adentro, se reinicia a cero en cada vuelta; el programa termina conservando solo el valor de la última nota ingresada y pierde todo el historial."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Si con range el problema es contar mal las vueltas o reiniciar la suma, ¿qué pasa cuando no sabemos cuántas vueltas daremos?"
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Ahí entramos al terreno del ciclo while, que tiene sus propios riesgos porque se repite mientras una condición sea verdadera y podría no terminar nunca."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Ese es un obstáculo muy grande. Cuando un while no termina, hay una regla analítica clave que los docentes deben transmitir: lo primero que se debe revisar es qué línea de código cambia la condición."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Si no hay ninguna línea que cambie el estado de esa condición evaluada, el programa sigue corriendo al infinito."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Y muchos estudiantes usan la instrucción break para salir del problema."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Ese es el error: como no logran que la condición cambie naturalmente, meten un break para forzar la salida. Hay que enseñar que break es una salida planificada en cuanto se cumple algo específico, como frenar una suma de días de lluvia si de pronto aparece un dato negativo; no es un freno de emergencia improvisado para arreglar un ciclo mal diseñado."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Todo esto nos lleva a un gran reto como docentes: ese impulso natural de acercarnos a la pantalla y corregirles el código de inmediato. Allí es vital la mediación."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Piensa en cómo guía la profesora Elena en estos casos. Ella no les da la respuesta directa ni les dice: «Cámbialo a range(0, 5)». Usa preguntas estratégicas: se acerca a Sofía y le dice: «¿Cuántas vueltas da tu ciclo? Cuéntalas con un print»."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Al meter ese print adentro del ciclo para mostrar el valor actual, el error se vuelve visible en la pantalla enseguida."
   ],
   [
-   "Locutor 2",
+   "Andrés",
    "Y la estudiante ve los números impresos del 1 al 4, entiende por sí sola cómo funciona su instrucción y se da cuenta de la falla sin que le digan la respuesta."
   ],
   [
-   "Locutor 1",
+   "Laura",
    "Esa es la idea práctica para la próxima clase: antes de corregir un ciclo defectuoso, se le debe pedir al estudiante que cuente las vueltas con un print dentro del código o siguiéndolo paso a paso en el tablero para que encuentre el error por su cuenta."
   ]
  ],
@@ -125,10 +125,11 @@
  "clara": "Escúchalo pensando en un estudiante tuyo: ¿qué le preguntarías tú?",
  "conexion": "Escucha el caso de Sofía: un `range(1, 5)` que deja una nota por fuera. Un detalle al oírlo: lo que va antes del ciclo es `suma = 0`; la línea que suma va dentro.",
  "src": "../podcasts/python_TT_C04_podcast.m4a",
+ "presenta": "Conversan Laura y Andrés, dos docentes, sobre el caso de Sofía y su profesora Elena.",
  "recurso": 1,
  "total": 13
 }
 </script>
-<script src="../../assets/teacher-training.js?v=1af5a83b"></script>
+<script src="../../assets/teacher-training.js?v=6383a25c"></script>
 </body>
 </html>
