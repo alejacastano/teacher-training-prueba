@@ -1260,6 +1260,8 @@ select.tt-input{min-height:44px}
 .tt-btn{min-height:44px}
 .tt-hr__go{height:auto!important;min-height:48px;overflow:visible!important}
 @media (max-width:760px){.tt-vis{white-space:pre-wrap;overflow-wrap:anywhere}}
+/* Portada de capítulo: la caja naranja, el avance y la conexión llenan la columna, alineados con el texto de arriba */
+.tt-introx .tt-capx__izq>.tt-activa,.tt-introx .tt-capx__izq>.tt-conexion,.tt-introx .tt-capx__izq>div:has(>.tt-progreso){max-width:none!important;width:100%;box-sizing:border-box}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */

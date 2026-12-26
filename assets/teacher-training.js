@@ -1165,7 +1165,7 @@
     if (p.hechos > 0 && p.siguiente) $('#continua').innerHTML = ico('play_circle', 'font-size:18px;color:var(--entender)') + '<span><strong>Continúa donde ibas:</strong> recurso ' + p.siguiente.n + ', ' + esc(p.siguiente.nombre) + '.</span>';
     else if (p.total && p.hechos >= p.total) $('#continua').innerHTML = ico('check_circle', 'font-size:18px;color:var(--success)') + '<span><strong>Completaste el capítulo.</strong> Puedes volver a cualquier recurso para profundizar cuando quieras.</span>';
     var enCapitulo = false; try { enCapitulo = window.parent !== window && !!window.parent.document.querySelector('.cc'); } catch (e) {}
-    if (enCapitulo && !(p.hechos > 0)) $('#continua').innerHTML = ico('touch_app', 'font-size:18px') + 'Selecciona un recurso de la ruta o usa el botón Empezar.';
+    if (enCapitulo && !(p.hechos > 0)) $('#continua').innerHTML = ico('touch_app', 'font-size:18px') + 'Selecciona un recurso de la ruta o usa la flecha de la derecha.';
   };
 
   /* Entender · Video o podcast */

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=6383a25c">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=cda36585">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--font-body);color:var(--ink)}
 .cc{height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
@@ -191,12 +191,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   var tGuia = null, pendienteGuia = null;
     /* Si Aru no está abajo (como en la portada), el texto de conexión va como una línea de texto, sin Aru */
   /* El texto de conexión va fijo en la pantalla, como texto: en la portada sobre «Selecciona un recurso…»; en las demás, en el encabezado */
+  /* `código` y **negrita** en el texto de conexión (primero se escapa el HTML) */
+  function conFormato(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/`([^`]+)`/g, '<code class="tt-c">$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
   function textoConexion(t) {
     try {
       var d = $('marco').contentDocument; if (!d) return false;
       if (d.getElementById('tt-conexion')) return true;
       var ref = d.getElementById('continua'), head = d.querySelector('.tt-head'), donde = d.querySelector('.tt-head > .tt-where');
-      var p = d.createElement(ref ? 'p' : 'span'); p.id = 'tt-conexion'; p.textContent = t;
+      var p = d.createElement(ref ? 'p' : 'span'); p.id = 'tt-conexion'; p.innerHTML = conFormato(t);
       if (ref) { p.className = 'tt-conexion'; ref.parentNode.insertBefore(p, ref); return true; }
       if (head && donde) { p.className = 'tt-conexion tt-conexion--cab'; head.insertBefore(p, donde); head.classList.add('con-conexion'); return true; }
       return false;
@@ -206,7 +210,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-fa
   function guia(t) {
     clearTimeout(tGuia); var g = $('guia');
     if (!t) { g.hidden = true; return; }
-    $('guiat').textContent = t; g.hidden = false;
+    $('guiat').innerHTML = conFormato(t); g.hidden = false;
     g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
     tGuia = setTimeout(function () { g.hidden = true; }, Math.max(9000, t.split(' ').length * 420));
   }
