@@ -1680,6 +1680,9 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp .pal label input:checked+span{background:var(--osc);border-color:var(--osc);color:#fff;font-weight:700}
 .tt-esp .pal label input:focus-visible+span{outline:3px solid #1aa3db;outline-offset:2px}
 .tt-esp .leo{color:var(--osc);font-weight:700}
+@media(min-width:701px){.tt-esp .vida{margin-right:-22px;padding-right:38px}
+.tt-esp .eje{background:linear-gradient(90deg,transparent 50%,#fff 50%)}
+}
 @media(max-width:1000px){.tt-esp #lab{padding:10px 12px}
 .tt-esp .pasos button{padding:0 9px}
 .tt-esp .cab h1{font-size:20px}
@@ -1706,15 +1709,20 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp .vac{inset:48px 8px 8px}
 .tt-esp .fx{overflow-x:auto}
 }
-.tt-esp--cuotas .vida{grid-template-rows:auto minmax(0,1fr) auto}
+.tt-esp--cuotas .vida{grid-template-rows:auto auto minmax(0,1fr)}
 .tt-esp--cuotas .esp{grid-template-columns:minmax(0,1fr) 44px minmax(0,1.3fr)}
-.tt-esp--cuotas .esc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;min-height:0}
+.tt-esp--cuotas .esc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+.tt-esp--cuotas .parte{background:#ffffff14;border-radius:14px;padding:9px 12px 10px;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px;justify-items:center}
+.tt-esp--cuotas .parte p{margin:0;width:100%;text-align:center;font-size:14px;line-height:1.15}
+.tt-esp--cuotas .parte p b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tt-esp--cuotas .p1 p b{color:#a9ecc0}
+.tt-esp--cuotas .p2 p b{color:#ffb37a}
 .tt-esp--cuotas .cuerpo{position:relative;height:100%;min-height:0;aspect-ratio:112/214;border-radius:20px;background:#12151f;padding:6px;box-shadow:0 0 0 2px #aeb7cc,0 0 0 4px #3a4157,0 10px 24px #0006;overflow:visible}
 .tt-esp--cuotas .cuerpo::before,.tt-esp--cuotas .cuerpo::after{content:'';position:absolute;right:-7px;width:3px;border-radius:2px;background:#aeb7cc}
 .tt-esp--cuotas .cuerpo::before{top:22%;height:14%}
 .tt-esp--cuotas .cuerpo::after{top:40%;height:9%}
 .tt-esp--cuotas .cuerpo>svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:15px;display:block}
-.tt-esp--cuotas .isla{position:absolute;z-index:3;top:11px;left:50%;width:30%;height:9px;margin-left:-15%;border-radius:6px;background:#05060a}
+.tt-esp--cuotas .isla{position:absolute;z-index:3;top:10px;left:50%;width:28%;height:6px;margin-left:-14%;border-radius:6px;background:#05060a}
 .tt-esp--cuotas .tel{position:relative;height:100%;border-radius:15px;overflow:hidden;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr))}
 .tt-esp--cuotas .tel i{background:#222838;box-shadow:inset 0 0 0 .5px #46506a;transition:background .4s,box-shadow .4s}
 .tt-esp--cuotas .tel i.ya{background:transparent;box-shadow:inset 0 0 0 .5px #ffffff30}
@@ -1725,25 +1733,25 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp--cuotas .chi .aud{display:grid}
 .tt-esp--cuotas .niv{position:absolute;inset:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:2px}
 .tt-esp--cuotas .niv button{color:#fff;font-weight:700;font-size:14.5px;border-radius:6px;display:grid;place-items:center;text-shadow:0 1px 3px #000}
+.tt-esp--cuotas .niv button:first-child{padding-top:9px}
 .tt-esp--cuotas .niv button:hover,.tt-esp--cuotas .niv button.dentro{background:#ffd34d38}
 .tt-esp--cuotas .niv button.sel{box-shadow:inset 0 3px 0 #ffd34d}
 .tt-esp--cuotas .raya{position:absolute;left:0;right:0;border-top:3px dashed #ffd34d;z-index:2}
 .tt-esp--cuotas .raya b{position:absolute;right:3px;top:-22px;background:#ffd34d;color:#16213a;font-size:12px;border-radius:8px;padding:1px 7px;white-space:nowrap}
-.tt-esp--cuotas .tie{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:4px;justify-items:center;text-align:center;min-height:0;font-size:13px;line-height:1.2}
-.tt-esp--cuotas .tie>.i{font-size:32px;color:#ffb37a}
-.tt-esp--cuotas .tie b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
-.tt-esp--cuotas .mon{width:100%;align-self:end;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;direction:ltr}
-.tt-esp--cuotas .mon i{aspect-ratio:1;max-height:13px;width:100%;max-width:13px;justify-self:center;border-radius:50%;background:#ff9a56;transition:opacity .3s,transform .35s}
+.tt-esp--cuotas .mon{align-self:end;display:grid;grid-template-columns:repeat(7,auto);gap:4px}
+.tt-esp--cuotas .mon i{width:13px;height:13px;border-radius:50%;background:#ff9a56;transition:opacity .3s,transform .35s}
 .tt-esp--cuotas .mon i.no{opacity:0;transform:translateX(-40px)}
-.tt-esp--cuotas .lin{display:grid;gap:3px}
-.tt-esp--cuotas .lin div{display:flex;gap:2px}
+.tt-esp--cuotas .lin{display:flex;gap:2px}
 .tt-esp--cuotas .lin i{flex:1;height:13px;border-radius:3px;background:#ffffff1c;transition:background .25s}
 .tt-esp--cuotas .lin i.pag{background:#ff9a56}
 .tt-esp--cuotas .lin i.aho{background:#ffd34d}
 .tt-esp--cuotas .lin i.hoy{box-shadow:0 0 0 2px #fff}
-.tt-esp--cuotas .lin span{font-size:13px}
-.tt-esp--cuotas .conanu .eje{background:linear-gradient(90deg,#1a5a38 50%,#3d0ccf 50%)}
-.tt-esp--cuotas .conanu .anu{background-size:calc(100% + 22px) 100%;background-position:100% 0}
+.tt-esp--cuotas #lt{font-size:14px}
+.tt-esp--cuotas .conanu .eje{background:linear-gradient(90deg,#1a5a38 50%,transparent 50%)}
+.tt-esp--cuotas .conanu .hoja{overflow:visible!important}
+.tt-esp--cuotas .conanu .anu{left:-22px}
+.tt-esp--cuotas .conanu .anu .txt,.tt-esp--cuotas .conanu .anu .p{left:46px}
+.tt-esp--cuotas .conanu .anu.lupa .p{left:12%}
 .tt-esp--cuotas .anu{position:absolute;inset:0;border-radius:0 18px 18px 0;overflow:hidden;color:#fff;background:linear-gradient(128deg,#3d0ccf 0%,#a3109f 42%,#ff2d6f 68%,#ff7a18 100%);font-family:'Lilita One','Google Sans',sans-serif;isolation:isolate}
 .tt-esp--cuotas .anu .ray{position:absolute;z-index:-1;left:76%;top:46%;width:1100px;height:1100px;margin:-550px;background:repeating-conic-gradient(#ffffff1f 0 9deg,#fff0 9deg 18deg);border-radius:50%;animation:anugira 60s linear infinite}
 @keyframes anugira{to{transform:rotate(360deg)}}
@@ -1753,6 +1761,7 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp--cuotas .anu .tt{font-size:44px;line-height:.94;letter-spacing:.3px;text-shadow:3px 3px 0 #2b0a6e;margin-top:5px}
 .tt-esp--cuotas .anu .de{font-size:20px;line-height:1;text-shadow:2px 2px 0 #2b0a6e;margin-top:6px}
 .tt-esp--cuotas .anu .g{font-size:84px;line-height:.86;color:#ffe600;text-shadow:4px 4px 0 #2b0a6e;white-space:nowrap}
+.tt-esp--cuotas .anu .g small{font-size:.3em;color:#fff;margin-left:8px;text-shadow:2px 2px 0 #2b0a6e}
 .tt-esp--cuotas .anu .mv{position:absolute;right:5%;top:7%;height:80%;transform:rotate(9deg);filter:drop-shadow(0 14px 18px #2b0a6e99)}
 .tt-esp--cuotas .anu .est{position:absolute;right:2%;bottom:15%;width:112px;height:112px;display:grid;place-items:center;text-align:center;color:#2b0a6e;font-size:16px;line-height:1;transform:rotate(-9deg);animation:anulate 1.8s ease-in-out infinite}
 .tt-esp--cuotas .anu .est svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -1786,8 +1795,6 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp--cuotas .gr.cr .h{font-size:11px}
 .tt-esp--cuotas .gr.cr,.tt-esp--cuotas .gr.cr .tot{font-size:12.5px}
 .tt-esp--cuotas .esc{gap:12px}
-.tt-esp--cuotas .tie{font-size:12px}
-.tt-esp--cuotas .tie b{font-size:16px}
 .tt-esp--cuotas .anu .g{font-size:66px}
 .tt-esp--cuotas .anu .tt{font-size:35px}
 .tt-esp--cuotas .anu .txt{left:18px}
@@ -1796,7 +1803,7 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp--cuotas .niv button{font-size:13px}
 .tt-esp--cuotas .gr>*{padding:0 5px}
 }
-@media(max-width:800px){.tt-esp--cuotas .esp{grid-template-columns:minmax(0,1fr) 40px minmax(0,1.75fr)}
+@media(max-width:800px){.tt-esp--cuotas .esp{grid-template-columns:minmax(0,1fr) 40px minmax(0,1.55fr)}
 .tt-esp--cuotas .vida{padding:10px 10px 12px 12px}
 .tt-esp--cuotas .esc{gap:8px}
 .tt-esp--cuotas .gr.cr,.tt-esp--cuotas .gr.cr .tot{font-size:12px}
@@ -1804,7 +1811,41 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 .tt-esp--cuotas .tit b{font-size:19px}
 .tt-esp--cuotas .tit{font-size:13px;gap:4px}
 .tt-esp--cuotas .anu .g{font-size:60px}
-.tt-esp--cuotas .mon{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.tt-esp--cuotas .mon{gap:2px}
+.tt-esp--cuotas .mon i{width:11px;height:11px}
+.tt-esp--cuotas .parte{padding:7px 7px 8px}
+.tt-esp--cuotas .parte p{font-size:12.5px}
+.tt-esp--cuotas .parte p b{font-size:16px}
+.tt-esp--cuotas .niv button{font-size:12.5px}
+}
+@media(min-width:1201px){.tt-esp--cuotas .esp{grid-template-columns:minmax(0,.82fr) 44px minmax(0,1.3fr)}
+.tt-esp--cuotas .parte{padding:10px 14px 12px}
+.tt-esp--cuotas .parte p{font-size:15px}
+.tt-esp--cuotas .parte p b{font-size:23px}
+.tt-esp--cuotas .mon{gap:5px}
+.tt-esp--cuotas .mon i{width:14px;height:14px}
+.tt-esp--cuotas .esc{gap:12px}
+.tt-esp--cuotas .anu .cin{font-size:20px}
+.tt-esp--cuotas .anu .tt{font-size:54px}
+.tt-esp--cuotas .anu .g{font-size:104px}
+.tt-esp--cuotas .anu .de{font-size:25px}
+.tt-esp--cuotas .anu .mv{height:86%;top:5%;right:9%}
+.tt-esp--cuotas .anu .est{width:128px;height:128px;font-size:18px;right:4%}
+.tt-esp--cuotas .anu .p{font-size:11.5px}
+}
+@media(min-width:701px){.tt-esp--cuotas .vida{margin-right:-22px;padding-right:38px!important}
+.tt-esp--cuotas .eje{background:linear-gradient(90deg,transparent 50%,#fff 50%)}
+.tt-esp--cuotas .conanu .eje{background:none}
+}
+@media(max-width:1000px){.tt-esp--cuotas .anu .g{font-size:56px}
+.tt-esp--cuotas .anu .mv{right:3%}
+}
+@media(max-width:800px){.tt-esp--cuotas .tit,.tt-esp--cuotas #lt{font-size:12px}
+.tt-esp--cuotas .tit b{font-size:17px;margin-left:3px!important}
+.tt-esp--cuotas .anu .g{font-size:50px}
+.tt-esp--cuotas .anu .tt{font-size:31px}
+.tt-esp--cuotas .anu .mv{height:70%;top:12%}
+.tt-esp--cuotas .gr.cr .tot{letter-spacing:-.4px}
 }
 .tt-frame.es-espejo{padding:10px 22px 10px;gap:7px;background:#f5f7fb}
 .es-espejo .tt-head{min-height:30px!important;flex:none}
@@ -1825,5 +1866,8 @@ body .tt-frame:not(.es-capacidades):not(.es-intro):not(.es-menu){max-width:1480p
 @media(max-width:1000px){.tt-frame.es-espejo{padding:10px 12px}.tt-frame .tt-esp .cab h1{font-size:19px}}
 html:not(.tt-es-movil) .tt-frame.es-espejo{height:540px;min-height:0;overflow:hidden}
 @media(max-width:1000px){.tt-frame .tt-esp--cuotas .gr.cr>*{font-size:12px;padding:0 3px}.tt-frame .tt-esp--cuotas .gr.cr .tot{font-size:12px}.tt-frame .tt-esp--cuotas .gr.cr .h{font-size:11px}.tt-frame .tt-esp--cuotas .gr.cr .tl{padding:0 0 0 2px;font-size:11.5px}}
-@media(max-width:800px){.tt-frame .tt-esp--mes .gr>*{padding:0 4px;font-size:12.5px}.tt-frame .tt-esp--mes .gr .h{font-size:11.5px}.tt-frame .tt-esp--mes .gr .tot{font-size:14px}.tt-frame .tt-esp .gr .k{padding:0}.tt-frame .tt-esp--mes .gr{grid-template-columns:24px 48px minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr)!important}.tt-frame .tt-esp--mes .pal .gr{grid-template-columns:26px minmax(0,1.3fr) minmax(0,1fr)!important}.tt-frame .tt-esp--cuotas #t1{display:none}.tt-frame .tt-esp--cuotas .tit{justify-content:flex-end}.tt-frame .tt-esp--cuotas .gr.cr>*{font-size:11.5px;padding:0 2px}.tt-frame .tt-esp--cuotas .gr.cr .h{font-size:10.5px}.tt-frame .tt-esp--cuotas .gr.cr .tot{font-size:11.5px}.tt-frame .tt-esp--cuotas .gr.cr{--rh:33px}.tt-frame .tt-esp .cab{gap:8px}.tt-frame .tt-esp .cab h1{font-size:17px}.tt-frame .tt-esp .pasos{gap:2px}.tt-frame .tt-esp .pasos button{padding:0 7px;gap:4px;font-size:14px}.tt-frame .tt-esp .pasos .tt-icon{font-size:18px}.tt-frame .tt-esp .voz p{font-size:14.5px}.tt-frame .tt-esp .accs{max-width:300px}.tt-esp .fx .ses{font-size:11px;padding:2px 6px}}
+@media(max-width:800px){.tt-frame .tt-esp--mes .gr>*{padding:0 4px;font-size:12.5px}.tt-frame .tt-esp--mes .gr .h{font-size:11.5px}.tt-frame .tt-esp--mes .gr .tot{font-size:14px}.tt-frame .tt-esp .gr .k{padding:0}.tt-frame .tt-esp--mes .gr{grid-template-columns:24px 48px minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr)!important}.tt-frame .tt-esp--mes .pal .gr{grid-template-columns:26px minmax(0,1.3fr) minmax(0,1fr)!important}.tt-frame .tt-esp--cuotas #t1{display:none}.tt-frame .tt-esp--cuotas .gr.cr>*{font-size:11.5px;padding:0 2px}.tt-frame .tt-esp--cuotas .gr.cr .h{font-size:10.5px}.tt-frame .tt-esp--cuotas .gr.cr .tot{font-size:11.5px}.tt-frame .tt-esp--cuotas .gr.cr{--rh:33px}.tt-frame .tt-esp .cab{gap:8px}.tt-frame .tt-esp .cab h1{font-size:17px}.tt-frame .tt-esp .pasos{gap:2px}.tt-frame .tt-esp .pasos button{padding:0 7px;gap:4px;font-size:14px}.tt-frame .tt-esp .pasos .tt-icon{font-size:18px}.tt-frame .tt-esp .voz p{font-size:14.5px}.tt-frame .tt-esp .accs{max-width:300px}.tt-esp .fx .ses{font-size:11px;padding:2px 6px}}
 .tt-frame .tt-esp .pal{grid-row:1/3}
+.tt-frame .tt-esp--cuotas .tit{justify-content:space-between}
+.tt-frame .tt-esp--cuotas .gr.cr .n{letter-spacing:-.1px}
+@media(max-width:800px){.tt-frame .tt-esp--cuotas .gr.cr .tot.n{font-size:11px;letter-spacing:-.4px;padding:0 1px}}
