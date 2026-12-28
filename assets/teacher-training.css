@@ -1871,6 +1871,16 @@ html:not(.tt-es-movil) .tt-frame.es-espejo{height:540px;min-height:0;overflow:hi
 .tt-frame .tt-esp--cuotas .tit{justify-content:space-between}
 .tt-frame .tt-esp--cuotas .gr.cr .n{letter-spacing:-.1px}
 @media(max-width:800px){.tt-frame .tt-esp--cuotas .gr.cr .tot.n{font-size:11px;letter-spacing:-.4px;padding:0 1px}}
+
+/* Guíalo: la respuesta del docente dispara una simulación que avanza sola */
+.tt-esp .simp{display:block;margin-top:3px;font-size:13.5px;color:#4a5670}
+.tt-esp .simt{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px;font-size:13px;line-height:1.25;color:#4a5670}
+.tt-esp .simt b{display:inline-flex;align-items:center;gap:4px;background:#ffd34d;color:#16213a;border-radius:99px;padding:3px 10px 3px 6px;font-weight:700;margin-right:3px}
+.tt-esp .simt .tt-icon{font-size:17px;width:17px;height:17px}.tt-esp .simt.fin b{background:#dff3e6;color:#14532d}
+.tt-esp .simt .ya{color:#16213a;font-weight:700}.tt-esp .simt:not(.fin) b .tt-icon{animation:simp 1s infinite alternate}
+.tt-esp.sim .esp{outline:3px solid #ffd34d;outline-offset:2px;border-radius:18px}.tt-esp.sim .voz{grid-template-columns:58px minmax(0,1fr)}.tt-esp.sim .accs{display:none}
+@keyframes simp{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.tt-esp .simt b .tt-icon{animation:none!important}}
+@media(max-width:1000px){.tt-esp .simt.fin .simq,.tt-esp .simt.fin .simq+.tt-icon{display:none}.tt-esp .simt,.tt-esp .simp{font-size:12.5px}}
 .tt-espy{--osc:#0f1e3d;--ver:#3557a8;--cla:#e7edf8;--lin:#d5dcea}
 .tt-espy .b{border-color:#a9b7d6}.tt-espy .b:not(.p):hover{border-color:#3557a8;background:#e7edf8}
 .tt-frame .tt-espy .vida{background:var(--fondo);display:flex;flex-direction:column;gap:8px}
