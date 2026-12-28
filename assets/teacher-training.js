@@ -1566,7 +1566,7 @@ Object.entries({empanadas,alarma,fila,balde}).forEach(([k,f])=>TT_ESPEJO[k]={htm
     var audio = d.tipo === 'podcast', onda = '';
     if (audio) { onda = '<div class="tt-onda" aria-hidden="true">'; for (var i = 0; i < 48; i++) onda += '<span style="height:' + (18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 38)) + 'px"></span>'; onda += '</div>'; }
     root.innerHTML = head(d, audio ? 'Podcast' : 'Video') + '<div class="tt-body tt-medio">' +
-      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? (audio ? '<audio class="tt-medio__audio" controls preload="none" src="' + esc(d.src) + '" hidden></audio>' : '<video controls preload="none" src="' + esc(d.src) + '"></video>') : '') +
+      '<div class="tt-photo tt-medio__pantalla">' + (d.src ? (audio ? '<audio class="tt-medio__audio" controls preload="auto" src="' + esc(d.src) + '" hidden></audio>' : '<video controls preload="none" src="' + esc(d.src) + '"></video>') : '') +
       '<img src="' + esc(img(d.foto)) + '" alt="">' + onda + '<button class="tt-play" type="button" aria-label="Reproducir">' + ico(audio ? 'headphones' : 'play_arrow', 'font-size:38px') + '</button><span class="tt-medio__dur">' + esc(d.duracion) + '</span></div>' +
       (d.transcripcion ? '<div class="tt-col" style="min-height:0"><h2 class="tt-title">' + rt(d.titulo) + '</h2>' + (d.presenta ? '<p class="tt-small" style="margin:0">' + rt(d.presenta) + '</p>' : '') + '<p class="tt-small" style="display:flex;gap:6px;align-items:center;margin:0">' + ico('description', 'font-size:18px') + 'Transcripción</p><div class="tt-transcr" tabindex="0">' +
         d.transcripcion.map(function (t) { return '<p><b>' + esc(t[0]) + ':</b> ' + rt(t[1]) + '</p>'; }).join('') + '</div>' + pausa() + '</div></div>' :
