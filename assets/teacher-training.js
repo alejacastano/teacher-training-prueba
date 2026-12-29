@@ -699,6 +699,108 @@ function balde(){let jar=3,cond='a',dentro='';
   E.ir(0)}
 Object.entries({empanadas,alarma,fila,balde}).forEach(([k,f])=>TT_ESPEJO[k]={html:shell(k),py:true,iniciar:f});
 })();
+/* Espejos de Coding 3: base común (mBlock, momentos) y una escena por capítulo */
+(function(){
+const $=s=>document.querySelector(s),ico=i=>`<span class="tt-icon i" aria-hidden="true">${i}</span>`,bl=t=>TT.txtBloque(t);
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,esperar=ms=>new Promise(r=>setTimeout(r,quieto&&ms<2000?0:ms)),M=t=>`<b class="max">${t}</b>`;
+const shell=()=>`<header class="cab"><h1></h1><nav class="pasos" id="pasos" aria-label="Momentos de la actividad"></nav></header><section class="voz">${window.TT_MASCOTAS&&TT_MASCOTAS.bloques?TT_MASCOTAS.bloques.svg:''}<p id="voz" aria-live="polite"></p><div class="accs" id="accs"></div></section><section class="esp"><div class="vida" id="vida"></div><div class="eje" aria-hidden="true"><span class="tt-icon i">sync_alt</span></div><div class="hoja" id="hoja"></div></section>`;
+function motor(N,F){TT_SIM.n='Max';TT_SIM.q=null;const E={paso:0,hecho:0,vuelta:0,probadas:new Set(),
+  decir(h,accs=[]){h=TT_SIM.html(h,accs);$('#voz').innerHTML=h;$('#accs').innerHTML='';$('#accs').classList.remove('lista');accs.forEach(([t,f,c,i])=>{const b=document.createElement('button');b.type='button';b.className='b '+(c||'');b.innerHTML=(i?ico(i):'')+`<span>${t}</span>`;b.onclick=f;$('#accs').append(b)})},
+  barra(){$('#pasos').innerHTML=N.map(([t,i],k)=>`<button type="button" ${k===E.paso?'aria-current="step"':''} class="${k<E.hecho?'ok':''}" ${k>E.hecho?'disabled':''} data-p="${k}">${ico(k<E.hecho?'check_circle':i)}${t}</button>`).join('')},
+  ir(k){E.vuelta++;TT_SIM.q=null;E.paso=k;E.hecho=Math.max(E.hecho,k);E.barra();F[k]()},
+  tapa(i,t){$('#hoja').innerHTML=`<div class="tapa">${ico(i)}<span>${t}</span></div>`},
+  /* prog: [[cat, texto, nivel, clase]] · abajo: controles bajo el programa */
+  mblock({obj,ses,prog,top='',abajo='',cls=''}){$('#hoja').innerHTML=(top?`<div class="top">${top}</div>`:'')+`<div class="mb ${cls}"><div class="mb-t"><b>mBlock</b><span>${obj}</span><em>${ses}</em></div><div class="mb-p">${prog}</div></div>`+(abajo?`<div class="mb-b">${abajo}</div>`:'')},
+  pila(l){return `<div class="pila">${l.map(([c,t,n,k])=>`<span class="tt-bloque ${n?'dentro':''} ${k||''}" data-cat="${c}">${bl(t)}</span>`).join('')}</div>`},
+  bandera(on=1,t='Presiona la bandera verde'){return `<button type="button" class="ban" data-t="run" ${on?'':'disabled'}>${bl('{bandera}')}<span>${t}</span></button>`},
+  radios(nom,tit,ops,val){return `<fieldset><legend><b>${tit}</b></legend><div class="ops">${ops.map(([k,t])=>`<label><input type="radio" name="${nom}" value="${k}" ${String(k)===String(val)?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`},
+  guiar(html,ops,volver){E.volver=volver;E.decir(html+TT_SIM.pide(),ops.map(([t,f],i)=>[t,async()=>{const v=++E.vuelta;E.probadas.add(i);TT_SIM.q=t;await f(()=>v===E.vuelta)},'',E.probadas.has(i)?'check':'chat_bubble']));$('#accs').classList.add('lista')},
+  otra(){return ['Probar otra respuesta',()=>{E.vuelta++;TT_SIM.q=null;E.volver()},'','undo']},
+  fin(h){E.hecho=4;E.barra();if(window.TT&&TT.complete)TT.complete();E.decir(h+' Avanza con la flecha.',[E.otra(),['Empezar de nuevo',()=>{E.hecho=0;E.probadas.clear();E.ir(0)},'','replay']])}};
+  document.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p&&!p.disabled)E.ir(+p.dataset.p);const t=e.target.closest('.tt-esp [data-t]');if(t&&!t.disabled&&E.alTocar)E.alTocar(t.dataset.t)});
+  document.addEventListener('change',e=>{if(e.target.type==='radio'&&E.alElegir&&$('#hoja').contains(e.target)){const n=e.target.name,v=e.target.value;E.alElegir(n,v);const x=$(`#hoja [name="${n}"][value="${v}"]`);if(x)x.focus({preventScroll:true})}});
+  return E}
+
+/* ---------- C01 · De la pecera contaminada al primer programa ---------- */
+const PEZ='<path class="cola" d="M22 34 4 18c-3 10-3 22 0 32z" fill="#ff8a1f" stroke="#b34700" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 13c6-10 20-10 26-1z" fill="#ff8a1f" stroke="#b34700" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="54" cy="34" rx="36" ry="23" fill="#ffb02e" stroke="#b34700" stroke-width="2.5"/><g fill="#bfeaff" stroke="#2b8fc4" stroke-width="1.5"><circle cx="34" cy="28" r="5"/><circle cx="46" cy="42" r="6.5"/><circle cx="50" cy="22" r="4"/><circle cx="31" cy="42" r="3.5"/></g><path d="M50 36c8-3 13 2 13 7-6 3-12 0-13-7z" fill="#ff8a1f" stroke="#b34700" stroke-width="2"/><circle cx="73" cy="28" r="7.5" fill="#fff" stroke="#5c2b00" stroke-width="1.800"/><circle cx="75" cy="29" r="3.800" fill="#16213a"/><path class="feliz" d="M76 41q6 4 10-2" fill="none" stroke="#5c2b00" stroke-width="2.5" stroke-linecap="round"/><path class="triste" d="M76 45q5-6 10-1" fill="none" stroke="#5c2b00" stroke-width="2.5" stroke-linecap="round"/>',
+TOR='<ellipse cx="24" cy="50" rx="13" ry="6" fill="#7fc46a" stroke="#2f6b2a" stroke-width="2" transform="rotate(24 24 50)"/><ellipse cx="66" cy="52" rx="13" ry="6" fill="#7fc46a" stroke="#2f6b2a" stroke-width="2" transform="rotate(-24 66 52)"/><circle cx="84" cy="32" r="12" fill="#9ad985" stroke="#2f6b2a" stroke-width="2"/><path d="M12 42C14 18 34 10 46 10s30 8 32 32z" fill="#3f9a56" stroke="#2f6b2a" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 11 34 26l6 15h13l6-15zM34 26l-16 4M59 26l15 4" fill="none" stroke="#bfe8a8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="87" cy="29" r="2.6" fill="#16213a"/><path d="M84 38q4 2 7-1" fill="none" stroke="#2f6b2a" stroke-width="2" stroke-linecap="round"/>',
+EST='<path d="M35 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20L7 25l20-2z" fill="#ff7d8e" stroke="#a82a44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="30" r="2.6" fill="#16213a"/><circle cx="41" cy="30" r="2.6" fill="#16213a"/><path d="M31 37q4 4 8 0" fill="none" stroke="#7a1830" stroke-width="2" stroke-linecap="round"/>',
+BOT='<path d="M14 4h12v7l5 9v32a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V20l5-9z" fill="#e6f7ff" stroke="#4d6b80" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 3h14v6H13z" fill="#e23b5a"/><path d="M9 28h22v13H9z" fill="#ffd34d" stroke="#4d6b80" stroke-width="1.5"/>',
+VAS='<path d="M22 14 28 2h7" fill="none" stroke="#e23b5a" stroke-width="3" stroke-linecap="round"/><path d="M7 14h26l-4 42H11z" fill="#fff" stroke="#4d6b80" stroke-width="2.5" stroke-linejoin="round"/><path d="M8.5 26h23l-1.6 16H10z" fill="#f0532d"/>',LAT='<rect x="8" y="8" width="24" height="46" rx="5" fill="#9fb3c4" stroke="#4d6b80" stroke-width="2.5"/><rect x="9" y="20" width="22" height="20" fill="#2f9e5b"/><ellipse cx="20" cy="10" rx="9" ry="3" fill="#dfe8ef"/>',DEL='<path d="M8 44C18 20 48 8 74 20l20-1c5 0 5 6 0 7l-14 5c-8 16-34 20-52 15L10 58c-4 2-6-1-5-5l5-9z" fill="#7aa9d6" stroke="#234a73" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 45c16 4 36 0 47-13-12 4-34 8-47 13z" fill="#e8f3fc"/><path d="M46 14c2-8 10-11 14-11-2 6-1 10 2 13z" fill="#5f90bf" stroke="#234a73" stroke-width="2.5" stroke-linejoin="round"/><circle cx="75" cy="25" r="2.800" fill="#16213a"/><path d="M82 29q5 1 9-3" fill="none" stroke="#234a73" stroke-width="2" stroke-linecap="round"/>';
+const sv=(d,w,h)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${d}</svg>`;
+function pecera(){
+  const BAN=['evento','cuando clic en {bandera}'],DES=s=>['movimiento',`desliza en ‹${s}› segundos a x: ‹150›, y: ‹80›`],DI=s=>['apariencia',`di ‹¡Alerta de contaminación!› durante ‹${s}› segundos`];
+  const S1='Sesión 1 · Reto, paso 1 (versión corta)',CAE=2.5,coma=n=>String(n).replace('.',',');
+  let prim='des',arriba='',vioMal=false,des=3,di=2,primero='des',logros=new Set();
+  const E=motor([['Vívelo','water'],['Ármalo','extension'],['Decídelo','tune'],['Guíalo','forum']],[vivir,armar,decidir,guiar]);
+  /* La escena: todo se mueve con transiciones; x e y van en % de la pecera */
+  function escena(t,o={}){$('#vida').innerHTML=`<div class="tit"><span>${t}</span><b id="res"></b></div><div class="pec ${o.turbia?'turbia':''}" id="pec"><i class="luz"></i><i class="alga a1"></i><i class="alga a2"></i><i class="alga a3"></i><i class="arena"></i>${o.dentro||`<div class="pj tor" id="tor">${sv(TOR,98,62)}<small>Marina</small></div><div class="pj est" id="est">${sv(EST,70,62)}<small>Estrellita</small></div><div class="pj pez" id="pez"><p class="glo" id="glo" hidden></p>${sv(PEZ,94,60)}<small>Burbujitas</small></div>${[BOT,VAS,LAT,BOT,VAS].map((b,i)=>`<div class="pj bot" id="bot${i}" style="left:${[8,22,36,50,63][i]}%;top:${-14-i%2*9}%;--g:${[24,-18,40,-30,12][i]}deg">${sv(b,40,60)}</div>`).join('')}${o.zona===0?'':'<i class="zona"><b>Aquí no cae</b></i>'}`}</div>`}
+  const mueve=(id,x,y,s)=>{const e=$('#'+id);if(!e)return;e.style.transitionDuration=(quieto?0:s)+'s';e.style.left=x+'%';e.style.top=y+'%'};
+  const SEG=900; /* un segundo del programa dura 0,9 s en pantalla */
+  const res=(t,k)=>{const r=$('#res');if(r){r.textContent=t;r.className=k||''}};
+  /* Ejecuta la secuencia y devuelve quién se puso a salvo. sec=null: nada se ejecuta */
+  const calc=sec=>{let t=0,pez=99,aviso=99;(sec||[]).forEach(([k,s])=>{if(k==='des')pez=t+s;else aviso=t;t+=s});return{pez,amigos:aviso+1,salvo:pez<CAE,ams:aviso+1<CAE,dur:t}};
+  async function correr(sec,vivo,o){const r=calc(sec);let cayo=false;escena('La pecera',o);await esperar(60);if(!vivo())return null;
+    [0,1,2,3,4].forEach(i=>mueve('bot'+i,[8,22,36,50,63][i],r.salvo&&r.ams?[86,82,88,84,87][i]:[72,34,64,36,30][i],CAE*SEG/1000));
+    const ac=[];let t=0;(sec||[]).forEach(([k,s],i)=>{const a=t;t+=s;ac.push([a,()=>{marca(i,1);if(k==='des'){if(r.salvo||!cayo)mueve('pez',87,24,s*SEG/1000)}else{const g=$('#glo');if(g){g.textContent='¡Alerta de contaminación!';g.hidden=false}ac.push([a+.35,()=>{if(cayo)return;mueve('tor',89,57,.6*SEG/1000);mueve('est',87,83,.6*SEG/1000)}]);ac.sort((x,y)=>x[0]-y[0])}}]);ac.push([t,()=>{marca(i,0);if(k==='di'){const g=$('#glo');if(g)g.hidden=true}}])});
+    ac.push([CAE,()=>{cayo=true;if(!r.salvo){const z=$('#pez'),q=$('#pec').getBoundingClientRect(),b=z.getBoundingClientRect();mueve('pez',(b.left+b.width/2-q.left)/q.width*100,(b.top+b.height/2-q.top)/q.height*100,0);z.classList.add('mal')}if(!r.ams){$('#tor').classList.add('mal');$('#est').classList.add('mal')}$('#pec').classList.toggle('turbia',!(r.salvo&&r.ams));res(r.salvo&&r.ams?'¡Todos a salvo!':r.ams?'Le cayó a Burbujitas':r.salvo?'Les cayó a sus amigos':'Les cayó a todos',r.salvo&&r.ams?'si':'no')}]);
+    ac.sort((x,y)=>x[0]-y[0]);let ya=0;for(let i=0;i<ac.length;i++){const [a,f]=ac[i];if(a>ya){await esperar((a-ya)*SEG);ya=a}if(!vivo())return null;f()}
+    await esperar(500);return vivo()?r:null}
+  const marca=(i,on)=>{const e=document.querySelectorAll('#hoja [data-i]')[i];if(e)e.classList.toggle('corre',!!on)};
+  const vivo=()=>{const v=++E.vuelta;return()=>v===E.vuelta};
+
+  // 1. Vívelo: el personaje no hace nada por su cuenta
+  function vivir(){E.alTocar=E.alElegir=null;escena('La pecera',{zona:0});E.tapa('extension_off','El programa de Max<br>todavía está vacío');
+    E.decir('Max, de 9 años, dibujó esta pecera en mBlock. Ahí viven <b>Burbujitas</b> y sus amigos Marina y Estrellita. Está por caer basura. ¿Qué crees que hará Burbujitas?',[['Se aleja','a','directions_run'],['Avisa a sus amigos','v','campaign'],['Se queda quieto','q','pause_circle']].map(([t,k,i])=>[t,()=>cae(k),'',i]))}
+  async function cae(k){const v=vivo();E.decir('La basura va cayendo…');const r=await correr(null,v,{zona:0});if(!r)return;
+    E.decir({q:'¡Lo viste venir! <b>No se movió.</b>',a:'Es lo que haría un pez de verdad. Este <b>no se movió</b>.',v:'Es lo que haría un buen amigo. Este <b>no dijo nada</b>.'}[k]+' Un personaje de mBlock solo hace lo que su programa le dice, y el de Max está vacío. ¿Qué le pedirías <b>primero</b>?',[['Que se aleje','des','directions_run'],['Que avise a sus amigos','di','campaign']].map(([t,p,i])=>[t,()=>pide(p),'',i]))}
+  function pide(p){prim=p;E.decir((p==='des'?'Primero ponerse a salvo: buena razón.':'Primero cuidar a los demás: buena razón.')+` El reto de la sesión 1 pide las dos cosas: alejarse de los residuos y alertar a sus amigos. Prográmalas tú en ese orden: <b>${p==='des'?'que se aleje y luego avise':'que avise y luego se aleje'}</b>.`,[['Abrir mBlock',()=>E.ir(1),'p','extension']])}
+
+  // 2. Ármalo: los dos bloques están bien, pero nada los inicia
+  const sec=(a,s,d)=>a==='des'?[['des',s],['di',d]]:[['di',d],['des',s]],ARR=[['siempre',['control','para siempre']],['ban',BAN],['tecla',['evento','cuando tecla ‹espacio› pulsada']]];
+  function prog1(){const dos=prim==='des'?[DES(1),DI(1)]:[DI(1),DES(1)],n=arriba==='siempre'?1:0,x=ARR.find(a=>a[0]===arriba);let h='';
+    if(x)h+=`<span class="tt-bloque nuevo" data-cat="${x[1][0]}">${bl(x[1][1])}</span>`;else if(vioMal)h+='<span class="hueco">Selecciona abajo el bloque que va aquí</span>';
+    return `<div class="pila">${h}${dos.map(([c,t])=>`<span class="tt-bloque ${n?'dentro':''}" data-cat="${c}" data-i>${bl(t)}</span>`).join('')}</div>`}
+  function pinta1(){const op=vioMal?`<div class="mb-o" role="group" aria-label="Bloques para poner arriba">${ARR.map(([k,[c,t]])=>`<button type="button" class="tt-bloque" data-cat="${c}" data-t="${k}" aria-pressed="${arriba===k}">${bl(t)}</button>`).join('')}</div>`:'';
+    E.mblock({obj:'Burbujitas',ses:S1,prog:prog1()+op,abajo:E.bandera(!vioMal||!!arriba)})}
+  function armar(){arriba='';vioMal=false;E.alElegir=null;escena('La pecera');pinta1();
+    E.alTocar=t=>{if(t==='run')return corre1();if(!ARR.some(a=>a[0]===t))return;vivo();escena('La pecera');arriba=t;pinta1();const f=$(`#hoja .mb-o [data-t="${t}"]`);if(f)f.focus({preventScroll:true});E.decir({siempre:'Ahora los dos bloques están dentro de «para siempre».',ban:'Ahora el programa dice cuándo empezar: al hacer clic en la bandera.',tecla:'Este bloque es amarillo: también es un evento.'}[t]+' <b>Presiona la bandera verde</b> y mira qué pasa.')};
+    E.decir(`Aquí están los dos bloques del reto, en orden y unidos. Todo parece listo. <b>Presiona la bandera verde</b> y mira la pecera.`)}
+  async function corre1(){const v=vivo(),bien=arriba==='ban';E.decir('Presionaste la bandera verde…');const r=await correr(bien?sec(prim,1,1):null,v);if(!r)return;
+    if(!arriba){vioMal=true;pinta1();return E.decir('No pasó nada, y mBlock no mostró ningún aviso: por eso confunde tanto. Los dos bloques están bien. ¿Qué bloque pondrías <b>arriba</b>?')}
+    if(arriba==='siempre')return E.decir('Sigue quieto. «para siempre» hace que los bloques <b>se repitan sin parar</b>, pero no dice <b>cuándo empezar</b>. <b>Prueba otro bloque.</b>');
+    if(arriba==='tecla')return E.decir('Vas bien: este bloque sí dice cuándo empezar, pero está esperando la <b>tecla espacio</b>. Presionaste la bandera, y no la oye. <b>Prueba otro bloque.</b>');
+    E.decir('¡Se movió y avisó! Ese bloque es un <b>evento</b>: dice cuándo empieza el programa. Ojo: si haces clic <b>sobre los bloques</b>, mBlock los prueba aunque falte el evento. Por eso a tus estudiantes les parece que su programa está bien.',[['Cambiar el orden y los tiempos',()=>E.ir(2),'p','water']])}
+
+  // 3. Decídelo: el orden y la duración cambian el final. Cada bloque espera al anterior
+  function decidir(){primero=prim;des=3;di=2;logros=new Set();E.alTocar=t=>{if(t==='run')corre2()};E.alElegir=(n,v)=>{vivo();if(n==='pri')primero=v;else if(n==='des')des=+v;else di=+v;escena('La pecera');pinta2();E.decir('Mira la línea roja: a los <b>2,5 segundos</b> llega la basura. ¿Quién alcanza a ponerse a salvo? <b>Presiona la bandera verde</b> para comprobarlo.')};
+    escena('La pecera');pinta2();
+    E.decir('Va a caer más basura. A Max le gustaría que Burbujitas nadara despacio y que el aviso se alcanzara a leer. La basura llega a los <b>2,5 segundos</b>, y sus amigos tardan 1 segundo en irse desde que oyen el aviso. <b>Presiona la bandera verde</b> o cambia algo antes.')}
+  function pinta2(){const s=sec(primero,des,di),MAXT=7;let t=0;const filas=s.map(([k,d])=>{const a=t;t+=d;const [c,x]=k==='des'?['movimiento','desliza']:['apariencia','di «¡Alerta!»'];return `<div class="ln" data-i><span class="tt-bloque" data-cat="${c}">${x}</span><div class="riel"><i data-cat="${c}" style="left:${a/MAXT*100}%;width:${d/MAXT*100}%">${d} s</i></div></div>`}).join('');
+    E.mblock({obj:'Burbujitas',ses:S1,cls:'fina',top:E.radios('pri','Primero',[['des','Se aleja'],['di','Avisa']],primero)+E.radios('des','Se aleja en',[[1,'1 segundo'],[3,'3 segundos']],des)+E.radios('di','Avisa durante',[[1,'1 s'],[2,'2 s'],[4,'4 s']],di),
+      prog:`<div class="tl"><div class="ln eje2"><span>${bl('{bandera}')} clic</span><div class="riel">${[0,1,2,3,4,5,6,7].map(k=>`<u style="left:${k/MAXT*100}%">${k}</u>`).join('')}</div></div>${filas}<div class="cae" aria-hidden="true"><div><b>basura</b></div></div></div>`,abajo:E.bandera()})}
+  async function corre2(){const v=vivo(),a=primero,s=des,d=di;E.decir('Se ejecuta un bloque a la vez, de arriba abajo…');const r=await correr(sec(a,s,d),v);if(!r)return;
+    const ya=logros.size?[['Max te llama',()=>E.ir(3),'p','back_hand']]:[];
+    if(r.salvo&&r.ams){logros.add(a);return E.decir((a==='des'?(d>1?'¡Todos a salvo! Burbujitas tuvo que nadar rápido, pero el aviso se alcanza a leer, como quería Max.':'¡Todos a salvo! Burbujitas se alejó en 1 segundo y avisó enseguida.'):'¡Todos a salvo! Un aviso corto y un nado rápido: todo en 2 segundos.')+(logros.size>1?' Ya encontraste los dos órdenes. <b>Funcionan los dos:</b> cuál usar lo decide Max.':` También se puede ${a==='des'?'avisar':'alejarse'} primero, con otros tiempos. <b>Cuál usar lo decide Max</b>, según la historia que quiera contar.`),[['Max te llama',()=>E.ir(3),'p','back_hand']])}
+    if(a==='des')return E.decir('Burbujitas tardó <b>3 segundos</b> en alejarse. Y el aviso tuvo que esperar: <b>un bloque no empieza hasta que termina el anterior</b>. Nadie alcanzó. ¿Qué cambiarías?',ya);
+    if(s===3)return E.decir(`Sus amigos se fueron a tiempo. Burbujitas no: esperó a que terminara el aviso y además nadó <b>3 segundos</b>. Llegó a los <b>${r.pez} segundos</b>. <b>Un bloque no empieza hasta que termina el anterior.</b> ¿Qué cambiarías?`,ya);
+    E.decir(`Sus amigos se fueron a tiempo. Burbujitas no: «desliza» esperó a que terminara el aviso, y él llegó a su lugar a los <b>${r.pez} segundos</b>. <b>Un bloque no empieza hasta que termina el anterior.</b> ¿Qué cambiarías?`,ya)}
+
+  // 4. Guíalo: el mismo error del momento 2, ahora de un estudiante
+  const S2='Sesión 1 · Reto, paso 2',RUI=['sonido','reproduce sonido ‹delfín›'];
+  function guiar(){E.alTocar=E.alElegir=null;prim=primero;const s=sec(prim,1,1);escena('La pecera');E.mblock({obj:'Burbujitas',ses:S1,prog:E.pila(s.map(([k])=>k==='des'?DES(1):DI(1))),abajo:E.bandera(0,'Max presiona la bandera')});
+    E.guiar(`Max armó su propio programa y te llama:<span class="cita">«Profe, si hago clic en los bloques, Burbujitas se mueve, pero con la bandera verde no hace nada. ¡mBlock está dañado!»</span><b>¿Qué le dices?</b>`,[['¿Qué tiene que pasar para que tu programa empiece?',preg],['Pon arriba el bloque amarillo de la bandera',dar],['Préstame el ratón y te lo arreglo',hacer]],guiar)}
+  async function arregla(v){E.mblock({obj:'Burbujitas',ses:S1,prog:E.pila([BAN.concat([0,'nuevo']),...sec(prim,1,1).map(([k])=>k==='des'?DES(1):DI(1))]).replace(/<span class="tt-bloque  "/g,'<span data-i class="tt-bloque"'),abajo:E.bandera(0,'Max presiona la bandera')});return correr(sec(prim,1,1),v)}
+  const delfin=(p,ok,t)=>{E.mblock({obj:'Delfín',ses:S2,prog:p.length?E.pila(p):'<p class="nada">Aquí van los bloques</p>',abajo:`<span class="tecla">Tecla <kbd>espacio</kbd></span>`});escena('Al día siguiente: el delfín',{dentro:`<p class="glo quiere">Max quiere que el delfín salude al pulsar la tecla <b>espacio</b></p><div class="pj del ${ok?'salta':''}">${sv(DEL,100,62)}</div>${ok?'<b class="nota">♪ ♫</b>':''}`});res(t,ok?'si':'no')};
+  async function preg(v){E.decir('Max lee sus bloques en voz alta, de arriba abajo, y busca cuál dice cuándo empezar…');await esperar(3400);if(!v())return;E.decir(`${M('Max:')} «¡Ninguno! Le falta el que empieza». Lo busca en Eventos y prueba otra vez…`);if(!await arregla(v))return;await esperar(1500);if(!v())return;
+    delfin([['evento','cuando tecla ‹espacio› pulsada',0,'nuevo'],RUI],1,'¡Saluda!');E.fin('Al día siguiente, Max elige el evento de la tecla <b>sin llamarte</b>. Hiciste lo que haría Nora: no le dijiste qué bloque faltaba, le preguntaste qué inicia su programa.')}
+  async function dar(v){E.decir('Max pone el bloque y presiona la bandera…');if(!await arregla(v))return;E.decir('Funciona, y Max te da las gracias. Al día siguiente programa el delfín del paso 2…');await esperar(3800);if(!v())return;
+    delfin([[BAN[0],BAN[1],0,'nuevo'],RUI],0,'No saluda');E.decir('…y vuelve a poner el bloque de la bandera. Pulsa <b>espacio</b> y no suena nada. Recordó qué bloque usaste, pero no para qué servía.',[E.otra()])}
+  async function hacer(v){E.decir('Pones el bloque por él y presionas la bandera…');if(!await arregla(v))return;E.decir('Funciona. Max sonríe y sigue. Al día siguiente programa el delfín del paso 2…');await esperar(3800);if(!v())return;
+    delfin([],0,'Sin programa');E.decir('…y levanta la mano <b>antes de intentarlo</b>: «Profe, ¿me lo arreglas?». Vio la solución, pero la hiciste tú.',[E.otra()])}
+  E.ir(0)}
+Object.entries({pecera}).forEach(([k,f])=>TT_ESPEJO[k]={get html(){return shell()},py:true,iniciar:f});
+})();
 /* ===== Plantillas del esqueleto generalizable =====
    Cada recurso es un HTML casi vacío con un bloque de datos:
      <main class="tt-frame tt-root" id="tt"></main>
@@ -754,9 +856,13 @@ Object.entries({empanadas,alarma,fila,balde}).forEach(([k,f])=>TT_ESPEJO[k]={htm
       return '<span class="ln' + ((marcar || []).indexOf(i + 1) >= 0 ? ' on' : '') + '">' + (hl(l) || ' ') + '</span>';
     }).join('') + '</pre>';
   }
+  /* Texto de un bloque de mBlock: {bandera} dibuja la bandera verde y ‹10› una casilla blanca */
+  function txtBloque(s) { return esc(s).replace(/\{bandera\}/g, '<svg class="tt-bandera" viewBox="0 0 20 20" role="img" aria-label="bandera verde"><path d="M4 2v17" stroke="#2f7d32" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3c4-2 6 2 11 0v9c-5 2-7-2-11 0z" fill="#4cbf56" stroke="#2f7d32" stroke-width="1.4"/></svg>').replace(/‹([^›]*)›/g, '<span class="tt-casilla">$1</span>'); }
+  function leeBloque(s) { return String(s).replace(/\{bandera\}/g, 'bandera verde').replace(/[‹›]/g, ''); }
+  TT.txtBloque = txtBloque;
   function bloques(lista) {
     return '<div class="tt-bloques">' + lista.map(function (b) {
-      return '<span class="tt-bloque' + (b.dentro || b.nivel ? ' dentro' : '') + (b.nivel === 2 ? ' dentro2' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + esc(b.texto) + '</span>';
+      return '<span class="tt-bloque' + (b.dentro || b.nivel ? ' dentro' : '') + (b.nivel === 2 ? ' dentro2' : '') + (b.marca ? ' marca' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + txtBloque(b.texto) + '</span>';
     }).join('') + '</div>';
   }
   function hojaEstatica(t) {
@@ -941,7 +1047,7 @@ Object.entries({empanadas,alarma,fila,balde}).forEach(([k,f])=>TT_ESPEJO[k]={htm
       var prom = tiempos.reduce(function (a, b) { return a + b; }, 0) / tiempos.length;
       var msg = ok === q.length ? (d.mensajes || {}).todo || 'Dominas los conceptos clave. Avanza a Practicar.' : ok >= Math.ceil(q.length / 2) ? (d.mensajes || {}).casi || 'Vas muy bien. Lee la retroalimentación de las que fallaste y avanza.' : (d.mensajes || {}).poco || 'Vuelve a la infografía para consolidar la idea e intenta de nuevo.';
       cont.className = 'tt-body tt-mq tt-mq--ini';
-      cont.innerHTML = '<div class="tt-mq__ini"><h2 class="tt-title" style="margin:0;color:var(--entender-ink)">Resultados del micro-quiz</h2><p class="tt-text" style="margin:0">' + rt(msg) + '</p>' +
+      cont.innerHTML = '<div class="tt-mq__ini"><h2 class="tt-title" style="margin:0;color:var(--entender-ink)">Resultados del ' + (d.nombre === 'Quiz rápido' ? 'quiz rápido' : 'micro-quiz') + '</h2><p class="tt-text" style="margin:0">' + rt(msg) + '</p>' +
         '<div class="tt-mq__stats">' + [[ok + '/' + q.length, 'Aciertos', 'check_circle', 'ok'], [mal, 'Respuestas por revisar', 'refresh', 'no'], [prom.toFixed(1).replace('.', ',') + ' s', 'Tiempo medio por respuesta', 'schedule', '']].map(function (s) { return '<div class="tt-mq__stat ' + s[3] + '">' + ico(s[2]) + '<b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>' +
         '<p class="tt-small" style="margin:0">El tiempo es solo informativo: no hay límite para responder.</p>' +
         '<button type="button" class="tt-btn tt-btn--secondary" id="rep">' + ico('replay') + 'Intentar de nuevo</button>' + pausa() + '</div>';
@@ -1725,7 +1831,7 @@ Object.entries({empanadas,alarma,fila,balde}).forEach(([k,f])=>TT_ESPEJO[k]={htm
       '<div class="tt-card" style="display:flex;flex-direction:column"><div class="tt-card__top" style="background:var(--practicar)"></div><div class="tt-card__body tt-col" style="flex:1"><p class="tt-eyebrow" id="np" style="margin:0;color:var(--practicar-ink)"></p><h2 class="tt-title" id="tp"></h2><p class="tt-text" id="xp" aria-live="polite"></p>' +
       '<div class="tt-nav" style="margin-top:auto"><button type="button" class="tt-btn tt-btn--secondary" id="ant">' + ico('arrow_back') + 'Anterior</button><div class="tt-dots" id="dots"></div><button type="button" class="tt-btn tt-btn--primary" id="sig">Siguiente paso' + ico('arrow_forward') + '</button></div></div></div></div>';
     function pinta() {
-      var p = s[i]; $('#vis').innerHTML = visual(p.visual || d.visual && Object.assign({}, d.visual, { marcar: p.marcar }));
+      var p = s[i]; $('#vis').innerHTML = visual(p.visual || (Array.isArray(d.visual) ? d.visual : d.visual && Object.assign({}, d.visual, { marcar: p.marcar })));
       $('#np').textContent = 'Paso ' + (i + 1) + ' de ' + s.length; $('#tp').innerHTML = rt(p.titulo); $('#xp').innerHTML = rt(p.texto);
       $('#ant').disabled = i === 0; $('#sig').disabled = i === s.length - 1;
       $('#dots').innerHTML = s.map(function (x, j) { return '<i class="' + (j <= i ? 'on' : '') + '"></i>'; }).join('');
@@ -1768,16 +1874,19 @@ Object.entries({empanadas,alarma,fila,balde}).forEach(([k,f])=>TT_ESPEJO[k]={htm
     el.innerHTML = '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1;min-height:0"><div class="tt-col"><p class="tt-eyebrow" style="margin:0">Bloques disponibles</p><div class="tt-bloques" id="pool"></div></div>' +
       '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Tu programa</p><div class="tt-zona"><div class="tt-bloques" id="prog"><p class="tt-small" id="vacio">Selecciona los bloques en el orden en que deben ejecutarse.</p></div></div></div></div>' +
       '<div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--secondary" id="lim">' + ico('restart_alt') + 'Empezar de nuevo</button><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('play_arrow') + 'Probar programa</button></div>';
-    function blk(x, enProg) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && (x.b.dentro || x.b.nivel) ? ' dentro' : '') + (enProg && x.b.nivel === 2 ? ' dentro2' : ''); b.dataset.cat = x.b.cat; b.textContent = x.b.texto; return b; }
+    var listo = false, mb = document.documentElement.getAttribute('data-bloques') === 'mblock'; /* en mBlock la sangría aparece al acertar: antes daría la respuesta */
+    function blk(x, enProg) { if (mb && !listo) enProg = false; var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && (x.b.dentro || x.b.nivel) ? ' dentro' : '') + (enProg && x.b.nivel === 2 ? ' dentro2' : ''); b.dataset.cat = x.b.cat; b.innerHTML = txtBloque(x.b.texto); return b; }
     function pinta() {
+      if (mb) { var nt = $('#nivel', el); if (!nt) { nt = document.createElement('p'); nt.id = 'nivel'; nt.className = 'tt-small'; nt.style.margin = '0'; $('#prog', el).parentNode.parentNode.appendChild(nt); } nt.textContent = 'La sangría aparece al resolverlo.'; nt.hidden = listo; }
       var po = $('#pool', el), pr = $('#prog', el); po.innerHTML = ''; pr.innerHTML = prog.length ? '' : '<p class="tt-small">Selecciona los bloques en el orden en que deben ejecutarse.</p>';
-      pool.forEach(function (x) { if (prog.indexOf(x) < 0) { var b = blk(x); b.addEventListener('click', function () { prog.push(x); pinta(); }); po.appendChild(b); } });
-      prog.forEach(function (x, k) { var b = blk(x, true); b.setAttribute('aria-label', x.b.texto + ', quitar'); b.addEventListener('click', function () { prog.splice(k, 1); pinta(); }); pr.appendChild(b); });
+      pool.forEach(function (x) { if (prog.indexOf(x) < 0) { var b = blk(x); b.addEventListener('click', function () { listo = false; prog.push(x); pinta(); }); po.appendChild(b); } });
+      prog.forEach(function (x, k) { var b = blk(x, true); b.setAttribute('aria-label', leeBloque(x.b.texto) + ', quitar'); b.addEventListener('click', function () { listo = false; prog.splice(k, 1); pinta(); }); pr.appendChild(b); });
     }
-    $('#lim', el).addEventListener('click', function () { prog = []; pinta(); });
+    $('#lim', el).addEventListener('click', function () { prog = []; listo = false; pinta(); });
     $('#chk', el).addEventListener('click', function () {
       if (prog.length < d.bloques.length) return exito(false, 'Aún faltan bloques. ¿Qué tiene que pasar después?');
-      var mal = -1; prog.forEach(function (x, k) { if (mal < 0 && x.i !== k) mal = k; });
+      /* d.ordenes: otros órdenes que también funcionan (índices de d.bloques) */
+      var mal = -1; [d.bloques.map(function (b, k) { return k; })].concat(d.ordenes || []).forEach(function (o) { var m = -1; prog.forEach(function (x, k) { if (m < 0 && x.i !== o[k]) m = k; }); if (mal === -2 || m < 0) mal = -2; else mal = Math.max(mal, m); }); if (mal === -2) mal = -1; if (mal < 0 && mb) { listo = true; pinta(); }
       exito(mal < 0, mal < 0 ? d.bien : 'El bloque ' + (mal + 1) + ' no va ahí. ' + (d.mal || 'Recorre el programa en voz alta, bloque por bloque.'));
     });
     pinta();

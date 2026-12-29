@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las cinco sesiones · Capítulo 1, Programar paso a paso · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=48a9f64e">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Las cinco sesiones · Capítulo 1, Programar paso a paso · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 1,
+ "capituloNombre": "Programar paso a paso",
+ "plantilla": "carrusel",
+ "nombre": "Las cinco sesiones",
+ "momento": "entender",
+ "titulo": "Cómo crece el programa de Burbujitas en cinco sesiones",
+ "texto": "En cada sesión se suma una idea y se vive una etapa del Design Thinking.",
+ "diapositivas": [
+  {
+   "titulo": "Sesión 1 · Un programa que empieza",
+   "puntos": [
+    "Los bloques se ejecutan de arriba abajo, después de un **evento**.",
+    "El reto: Burbujitas se aleja de los residuos y alerta a sus amigos. En la guía, además, nada sin parar."
+   ],
+   "datoTitulo": "Para tu clase",
+   "dato": "Etapa Empatizar: leen la historia de Burbujitas y piensan qué necesita, sin computador.",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mueve ‹10› pasos"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di ‹¡Alerta de contaminación!› durante ‹0.5› segundos"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Sesión 2 · Repetir sin copiar",
+   "puntos": [
+    "Un **ciclo** repite los bloques que tiene dentro: un número de veces o sin parar.",
+    "El reto: los personajes van y vuelven al mismo lugar."
+   ],
+   "datoTitulo": "Para tu clase",
+   "dato": "Etapa Definir: en grupos de 3 o 4, describen el problema de la pecera en una oración.",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "control",
+      "texto": "repite ‹5›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mueve ‹150› pasos",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.3› segundos",
+      "nivel": 1
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mueve ‹-150› pasos",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.3› segundos",
+      "nivel": 1
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Sesión 3 · Reaccionar cuando algo pasa",
+   "puntos": [
+    "Un **condicional** revisa algo y actúa solo si se cumple.",
+    "El reto: un animal marino cambia de color para defenderse."
+   ],
+   "datoTitulo": "Para tu clase",
+   "dato": "Etapa Idear: proponen muchas ideas de camuflaje y defensa antes de programar una.",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "control",
+      "texto": "para siempre"
+     },
+     {
+      "cat": "control",
+      "texto": "si ¿tocando Residuo? entonces",
+      "nivel": 1
+     },
+     {
+      "cat": "apariencia",
+      "texto": "cambia el efecto color ‹25› unidades",
+      "nivel": 2
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Sesión 4 · Contar los residuos",
+   "puntos": [
+    "Una **variable** guarda un dato que cambia.",
+    "El reto: cada residuo suma 1 cuando el pez lo toca, y el pez avisa cuando el contador llega a 4."
+   ],
+   "datoTitulo": "Para tu clase",
+   "dato": "Etapa Prototipar: dibujan su idea en el cuaderno y luego la programan.",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "variable",
+      "texto": "fija Contador_residuos a ‹0›"
+     },
+     {
+      "cat": "control",
+      "texto": "para siempre"
+     },
+     {
+      "cat": "control",
+      "texto": "si Contador_residuos = ‹4› entonces",
+      "nivel": 1
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di ‹Demasiada basura› durante ‹3› segundos",
+      "nivel": 2
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Sesión 5 · Probar, escuchar y mejorar",
+   "puntos": [
+    "Unen todo en una pecera interactiva: detectar, repetir, contar y reaccionar.",
+    "Presentan su programa y hacen al menos un ajuste."
+   ],
+   "datoTitulo": "Para tu clase",
+   "dato": "Etapa Testear (en este curso la llamamos Evaluar): pide que anoten qué cambiaron y por qué.",
+   "visual": {
+    "fichas": [
+     "Evento",
+     "Ciclo",
+     "Condicional",
+     "Variable"
+    ]
+   }
+  }
+ ],
+ "clara": "En la sesión 3, fíjate qué bloques están dentro de otros. ¿Por qué crees que van ahí?",
+ "conexion": "Ya ayudaste a Burbujitas a dar su primer paso. Ahora mira qué le agregan tus estudiantes en cada sesión y qué hace tu grupo ese día, etapa por etapa.",
+ "recurso": 2,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=48a9f64e"></script>
+</body>
+</html>

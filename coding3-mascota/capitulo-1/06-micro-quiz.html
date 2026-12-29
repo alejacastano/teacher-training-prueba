@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz rápido · Capítulo 1, Programar paso a paso · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=48a9f64e">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Quiz rápido · Capítulo 1, Programar paso a paso · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 1,
+ "capituloNombre": "Programar paso a paso",
+ "plantilla": "microquiz",
+ "nombre": "Quiz rápido",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "titulo": "¿Qué hará Burbujitas con cada programa?",
+ "texto": "Tres programas con las ideas de las sesiones 2 y 4. Léelos de arriba abajo, como lo haría mBlock, antes de elegir.",
+ "preguntas": [
+  {
+   "enunciado": "Max presiona la bandera verde y espera a que el programa termine. ¿Dónde queda Burbujitas?",
+   "visual": {
+    "etiqueta": "Programa de Burbujitas",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "control",
+      "texto": "repite ‹3›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mueve ‹100› pasos",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.3› segundos",
+      "nivel": 1
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mueve ‹-50› pasos",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.3› segundos",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "En el mismo lugar donde empezó",
+    "A 150 pasos de donde empezó",
+    "A 50 pasos de donde empezó",
+    "A 450 pasos de donde empezó"
+   ],
+   "correcta": 1,
+   "porque": "En cada vuelta avanza 100 pasos y retrocede 50: queda 50 pasos más adelante. En 3 vueltas, 3 × 50 = **150 pasos**. En el reto de la sesión 2 avanza y retrocede lo mismo, por eso vuelve al inicio."
+  },
+  {
+   "enunciado": "Max juega dos veces. La segunda vez, el contador no empieza en 0, sino en el número anterior. ¿Qué le falta a este programa?",
+   "visual": {
+    "etiqueta": "Programa del vaso",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "muestra"
+     },
+     {
+      "cat": "control",
+      "texto": "para siempre"
+     },
+     {
+      "cat": "control",
+      "texto": "si ¿tocando Burbujitas? entonces",
+      "nivel": 1
+     },
+     {
+      "cat": "variable",
+      "texto": "cambia Contador_residuos ‹1› unidades",
+      "nivel": 2
+     },
+     {
+      "cat": "apariencia",
+      "texto": "oculta",
+      "nivel": 2
+     }
+    ]
+   },
+   "opciones": [
+    "Otro «cambia Contador_residuos 1 unidades»",
+    "Un «repite 5» en lugar de «para siempre»",
+    "Otro «muestra» al final",
+    "«fija Contador_residuos a 0» al inicio"
+   ],
+   "correcta": 3,
+   "porque": "La variable **conserva su último valor**. Para que cada partida empiece en 0, hay que fijarla al inicio. En la sesión 4 ese bloque va en el programa del pez."
+  },
+  {
+   "enunciado": "Max presiona la bandera verde una vez. ¿Qué pasa?",
+   "visual": {
+    "etiqueta": "Programa de Burbujitas",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "variable",
+      "texto": "fija Contador_residuos a ‹3›"
+     },
+     {
+      "cat": "variable",
+      "texto": "cambia Contador_residuos ‹1› unidades"
+     },
+     {
+      "cat": "control",
+      "texto": "si Contador_residuos = ‹4› entonces"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di ‹Demasiada basura› durante ‹3› segundos",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "Dice «Demasiada basura» una vez",
+    "No dice nada, porque el contador está en 3",
+    "Dice «Demasiada basura» sin parar",
+    "Dice «Demasiada basura» cuatro veces"
+   ],
+   "correcta": 0,
+   "porque": "El contador pasa de 3 a 4 **antes** de la pregunta, así que la condición se cumple. Como no hay ciclo, lo dice una sola vez."
+  }
+ ],
+ "mensajes": {
+  "todo": "Lees los programas como los lee mBlock. Ya puedes practicar con los retos.",
+  "casi": "Vas muy bien. Lee la explicación de la que fallaste y sigue con los retos.",
+  "poco": "Vuelve a las tarjetas y al mapa, y luego intenta leer los programas otra vez."
+ },
+ "clara": "Sigue cada programa con el dedo: es lo mismo que les pedirás a tus estudiantes.",
+ "conexion": "Leer un programa antes de ejecutarlo es lo que te permite ayudar a un estudiante. Comprueba qué tan claro lo tienes: cada respuesta trae su porqué.",
+ "recurso": 5,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=48a9f64e"></script>
+</body>
+</html>
