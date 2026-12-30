@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El proyecto de Max · Capítulo 6, Proyecto STEM · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=fcc4bcac">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="El proyecto de Max · Capítulo 6, Proyecto STEM · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 6,
+ "capituloNombre": "Proyecto STEM",
+ "plantilla": "ejemplo",
+ "nombre": "El proyecto de Max",
+ "fase": "prototipar",
+ "problema": "Saber cuántas envolturas quedan en el patio después del descanso y lograr que no pasen de 30 por día.",
+ "clara": "Fíjate en lo que hace Nora en cada etapa: pregunta antes de dar la solución.",
+ "conexion": "Antes de diseñar el tuyo, mira un proyecto completo: el de Max, desde un patio lleno de envolturas hasta la gráfica que otro curso lee y comenta.",
+ "pasos": [
+  {
+   "titulo": "Empatizar · Nora observa",
+   "texto": "Al volver del descanso, el grupo se queja del patio. Nora no propone nada todavía: pregunta quién lo limpia y qué han visto, y anota lo que dicen.",
+   "visual": {
+    "destacado": "«Siempre dicen que hay mucha basura, pero nadie sabe cuánta. ¿Y si la contamos?» — Max",
+    "icono": "hearing"
+   }
+  },
+  {
+   "titulo": "Definir · El reto en una frase",
+   "texto": "Nora les recuerda el reto de la sesión 4, contar los residuos de la pecera, y el grupo escribe su frase. Arman equipos de 4, uno por rol: quien recoge con guantes, quien cuenta, quien programa y quien presenta.",
+   "visual": {
+    "destacado": "¿Cómo podríamos contar las envolturas del patio para que cada día queden menos?",
+    "icono": "flag"
+   }
+  },
+  {
+   "titulo": "Idear · Una idea por capítulo",
+   "texto": "Cada capítulo aporta una pieza. Nora pregunta: «¿Dónde van a ver los demás cursos lo que encuentren?». El grupo elige una **gráfica de barras en papel**, pegada en el patio.",
+   "visual": {
+    "fichas": [
+     "Cap. 1 · una variable que cuenta",
+     "Cap. 2 · una tecla que suma y un «si» que avisa",
+     "Cap. 3 · una lista con los datos de la semana"
+    ]
+   }
+  },
+  {
+   "titulo": "Prototipar · El contador",
+   "texto": "Mientras un compañero recoge, otro presiona y suelta la barra espaciadora por cada envoltura. El martes, un equipo obtuvo **80**, pero en la bolsa había **38**. Nora preguntó: «¿Cuánto vale Envolturas antes de contar la primera?». Seguía en 42, el dato del lunes: faltaba «fija Envolturas a 0».",
+   "visual": {
+    "etiqueta": "Programa del contador",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "variable",
+      "texto": "fija Envolturas a ‹0›"
+     },
+     {
+      "cat": "evento",
+      "texto": "cuando tecla ‹espacio› pulsada"
+     },
+     {
+      "cat": "variable",
+      "texto": "cambia Envolturas ‹1› unidades"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Prototipar · La semana en una lista",
+   "texto": "Al terminar cada conteo presionan G: el total del día pasa a la lista, y el programa avisa si hubo más de 30. El viernes, la lista tiene **42, 38, 45, 28 y 25**: **178** envolturas y tres días con aviso. Con esos números pintan las barras de papel.",
+   "visual": {
+    "etiqueta": "Programa de la semana",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando tecla ‹g› pulsada"
+     },
+     {
+      "cat": "lista",
+      "texto": "añade Envolturas a Semana"
+     },
+     {
+      "cat": "control",
+      "texto": "si Envolturas > ‹30› entonces"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di ‹¡Más de 30 envolturas!› durante ‹2› segundos",
+      "nivel": 1
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Evaluar · Presentan y mejoran",
+   "texto": "Muestran la gráfica a otro curso y alguien pregunta: «¿Por qué el miércoles hubo más?». Nadie lo sabe. Nora no lo explica: pregunta qué dato les falta. Deciden anotar también **qué vendió la tienda** cada día y contar otra semana. **Para ti:** un buen comentario abre la siguiente versión.",
+   "visual": {
+    "destacado": "Lunes 42 · Martes 38 · Miércoles 45 · Jueves 28 · Viernes 25",
+    "icono": "bar_chart"
+   }
+  }
+ ],
+ "recurso": 2,
+ "total": 7
+}
+</script>
+<script src="../../assets/teacher-training.js?v=fcc4bcac"></script>
+</body>
+</html>
