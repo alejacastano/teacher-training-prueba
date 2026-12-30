@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=849714b3">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=3e71befa">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
@@ -23,110 +23,110 @@
  "plantilla": "cadena",
  "nombre": "Completa la cadena",
  "momento": "fijar",
- "titulo": "Bloque → Qué hace → Resultado",
- "texto": "Max arma estas cadenas para estudiar. En cada una falta un eslabón o dos: selecciona la pieza correcta y luego el espacio; hay distractores.",
+ "titulo": "¿Qué hace cada bloque y qué se ve después?",
+ "texto": "Max arma estas cadenas para explicarle su programa a un compañero. Selecciona una pieza y luego el espacio donde va. Sobran algunas.",
  "eslabones": [
   "Bloque",
   "Qué hace",
-  "Resultado"
+  "Qué pasa después"
  ],
  "cadenas": [
   {
    "dados": [
-    "«preguntar ¿Cuántos salones hay? y esperar»",
+    "«pregunta ¿Cómo te llamas? y espera»",
     null,
     null
    ],
    "huecos": [
     {
      "pos": 1,
-     "correcta": "Espera lo que escribe el usuario"
+     "correcta": "Detiene el programa hasta que alguien escribe"
     },
     {
      "pos": 2,
-     "correcta": "El número queda en «respuesta»"
+     "correcta": "El nombre queda en «respuesta»"
     }
    ],
    "distractores": [
-    "Guarda el dato en una lista",
-    "El número aparece en el escenario"
+    "Guarda el nombre y sigue sin detenerse",
+    "El nombre queda en una lista"
    ],
-   "porque": "El bloque detiene el programa hasta que alguien escribe; el dato queda en **«respuesta»**."
+   "porque": "El programa **espera** a que alguien escriba, y lo escrito queda en «respuesta». Para que llegue a una lista hace falta otro bloque."
   },
   {
    "dados": [
     null,
-    "Agrega un dato al final de la lista",
+    "Pone un dato al final de la lista",
     null
    ],
    "huecos": [
     {
      "pos": 0,
-     "correcta": "«añadir 25 a consumos»"
+     "correcta": "«añade Habitantes a DatosEnergía»"
     },
     {
      "pos": 2,
-     "correcta": "La lista pasa de 3 a 4 datos"
+     "correcta": "La lista tiene un dato más"
     }
    ],
    "distractores": [
-    "«dar a consumos el valor 25»",
-    "La lista queda con 25 datos"
+    "«fija Habitantes a respuesta»",
+    "La lista solo tiene el último dato"
    ],
-   "porque": "**«añadir»** suma un elemento al final: la lista crece en uno."
+   "porque": "**«añade»** suma un dato y conserva los anteriores. «fija» cambia el valor de una variable, que guarda uno solo."
   },
   {
    "dados": [
     null,
     null,
-    "El panel cambia a encendido"
+    "La casa aparece en la ciudad"
    ],
    "huecos": [
     {
      "pos": 0,
-     "correcta": "«al recibir Amanecer»"
+     "correcta": "«al recibir Casa»"
     },
     {
      "pos": 1,
-     "correcta": "Reacciona cuando otro objeto envía el mensaje"
+     "correcta": "Inicia el programa de la casa cuando llega el mensaje"
     }
    ],
    "distractores": [
-    "«enviar Amanecer»",
-    "Repite la acción 10 veces"
+    "«envía Casa»",
+    "Avisa a los demás que la casa ya terminó"
    ],
-   "porque": "El panel necesita **«al recibir»** para enterarse del mensaje del sol."
+   "porque": "La casa **escucha**: su programa empieza con «al recibir». El que avisa es el entrevistador, con «envía»."
   },
   {
    "dados": [
-    "«repetir 3» con «repetir 4» adentro",
+    "«crea un clon» en un «repite», sin «cambia x»",
     null,
     null
    ],
    "huecos": [
     {
      "pos": 1,
-     "correcta": "El ciclo de adentro corre completo en cada vuelta"
+     "correcta": "Crea todas las copias en el mismo lugar"
     },
     {
      "pos": 2,
-     "correcta": "12 clones"
+     "correcta": "Parece que hay un solo panel"
     }
    ],
    "distractores": [
-    "El ciclo de afuera corre 4 veces",
-    "7 clones"
+    "Crea una sola copia, aunque se repita",
+    "Los paneles quedan en fila"
    ],
-   "porque": "3 vueltas × 4 vueltas = **12**: se multiplica, no se suma."
+   "porque": "Las copias existen, pero están **una encima de otra**. Para que se separen, el panel debe moverse en cada vuelta."
   }
  ],
- "cierre": "Ya relacionas cada bloque con lo que hace y lo que produce.",
- "clara": "La cadena 4 es la cuenta que más confunde: 3 × 4, no 3 + 4.",
- "conexion": "Para fijar estas herramientas, une cada bloque con lo que hace y lo que produce. Presta atención a la última cadena: es la cuenta que más confunde en la sesión 15.",
- "recurso": 3,
- "total": 11
+ "cierre": "Ya relacionas cada bloque con lo que hace y con lo que se ve.",
+ "clara": "Antes de elegir, di en voz alta qué pasaría en la pantalla.",
+ "conexion": "Explicar qué hace un bloque es distinto de saber dónde ponerlo. Completa las cadenas de Max: después podrás pedirle a tu grupo que arme las suyas.",
+ "recurso": 4,
+ "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=849714b3"></script>
+<script src="../../assets/teacher-training.js?v=3e71befa"></script>
 </body>
 </html>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Las herramientas del módulo · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
+<title>Las cinco sesiones · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=849714b3">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=3e71befa">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
-<main class="tt-frame tt-root" id="tt" aria-label="Las herramientas del módulo · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
+<main class="tt-frame tt-root" id="tt" aria-label="Las cinco sesiones · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
 <script type="application/json" id="tt-datos">
 {
  "curso": "coding3-mascota",
@@ -21,125 +21,147 @@
  "capitulo": 3,
  "capituloNombre": "Organizar datos y multiplicar acciones",
  "plantilla": "acordeon",
- "nombre": "Las herramientas del módulo",
+ "nombre": "Las cinco sesiones",
  "momento": "entender",
- "titulo": "Cuatro herramientas para la ciudad sostenible",
- "texto": "Las cuatro herramientas que Nora usa con su grupo para medir y ahorrar energía en el colegio. Abre cada una.",
+ "titulo": "De una entrevista a un parque solar",
+ "texto": "En cada sesión, el grupo de Nora le suma una idea al proyecto y vive una etapa del Design Thinking.",
  "secciones": [
   {
-   "titulo": "Sensores: recoger datos",
+   "titulo": "Sesión 11: preguntar y escuchar",
    "corto": "Sensores",
    "ilus": "searching",
-   "texto": "**«preguntar y esperar»** recoge lo que escribe el usuario y **«respuesta»** lo guarda (sesión 11).",
+   "texto": "Un personaje entrevista a la familia: cómo se llama y cuántas personas viven en su hogar. Etapa **Empatizar**.",
+   "puntos": [
+    "«pregunta… y espera» detiene el programa hasta que alguien escribe.",
+    "«respuesta» guarda solo lo último: por eso se pasa a una variable."
+   ],
+   "nota": "Pídeles que se entrevisten en parejas antes de programar.",
    "visual": {
+    "etiqueta": "Programa del entrevistador (parte)",
     "bloques": [
      {
       "cat": "sensor",
-      "texto": "preguntar ¿Cuántos bombillos hay encendidos? y esperar"
+      "texto": "pregunta ‹¿Cómo te llamas?› y espera"
      },
      {
       "cat": "variable",
-      "texto": "dar a consumo el valor (respuesta)"
+      "texto": "fija Nombre a respuesta"
      }
     ]
-   },
-   "nota": "Empieza con una pregunta real del colegio: los datos propios motivan más.",
-   "puntos": [
-    "El programa se detiene hasta que el usuario responde.",
-    "«respuesta» guarda solo lo último que se escribió.",
-    "Para no perder el dato, se pasa a una variable."
-   ]
+   }
   },
   {
-   "titulo": "Listas: guardar muchos datos",
+   "titulo": "Sesión 12: guardar y calcular",
    "corto": "Listas",
    "ilus": "documents",
-   "texto": "Una **lista** guarda muchos datos en orden bajo un solo nombre (sesión 12).",
+   "texto": "Las respuestas se guardan en **listas**, que conservan varios datos en orden. Los paneles se calculan con la variable Habitantes. Etapa **Definir**.",
+   "puntos": [
+    "La guía usa 200 kWh por persona y 40 kWh por panel: son 5 paneles por persona."
+   ],
+   "nota": "Pídeles la cuenta de su propia familia en papel.",
    "visual": {
+    "etiqueta": "Programa del entrevistador (parte)",
     "bloques": [
      {
       "cat": "lista",
-      "texto": "añadir (respuesta) a consumos"
+      "texto": "añade Habitantes a DatosEnergía"
      },
      {
-      "cat": "lista",
-      "texto": "longitud de consumos"
+      "cat": "variable",
+      "texto": "fija Paneles a Habitantes * ‹200› / ‹40›"
      }
     ]
-   },
-   "nota": "Compárala con la planilla de asistencia: un nombre, muchas filas.",
-   "puntos": [
-    "«añadir» pone el dato al final de la lista.",
-    "«longitud» dice cuántos datos hay.",
-    "Cada dato tiene una posición: 1, 2, 3…"
-   ]
+   }
   },
   {
-   "titulo": "Mensajes: coordinar objetos",
+   "titulo": "Sesión 13: pasar el turno",
    "corto": "Mensajes",
    "ilus": "sharing-knowledge",
-   "texto": "Un objeto **envía** un mensaje y otro reacciona **al recibirlo** (sesión 13).",
+   "texto": "Un objeto **envía** un mensaje y otro empieza **al recibirlo**. Así entran la casa y luego el panel. Etapa **Idear**.",
+   "puntos": [
+    "El mensaje debe llamarse igual en los dos objetos."
+   ],
+   "nota": "Haz que lo actúen: solo se levanta quien oye su mensaje.",
    "visual": {
+    "etiqueta": "Entrevistador y casa",
     "bloques": [
      {
       "cat": "evento",
-      "texto": "enviar Amanecer"
+      "texto": "envía ‹Casa›"
      },
      {
       "cat": "evento",
-      "texto": "al recibir Amanecer"
+      "texto": "al recibir ‹Casa›"
      },
      {
       "cat": "apariencia",
-      "texto": "cambiar disfraz a encendido",
-      "nivel": 1
+      "texto": "muestra"
      }
     ]
-   },
-   "nota": "Actúenlo en el salón: un estudiante es el sol y otros son los paneles.",
-   "puntos": [
-    "El mensaje no hace nada por sí solo.",
-    "Cada objeto decide qué hacer al recibirlo.",
-    "Un mensaje puede activar a varios objetos a la vez."
-   ]
+   }
   },
   {
-   "titulo": "Clones y ciclos anidados: multiplicar",
+   "titulo": "Sesión 14: crear copias",
    "corto": "Clones",
    "ilus": "progress-overview",
-   "texto": "Un objeto crea **copias** que actúan solas; un ciclo dentro de otro las ordena en filas (sesiones 14 y 15).",
+   "texto": "Un **clon** es una copia que el programa crea solo. Con «repite» aparecen tantos como diga la variable. Etapa **Prototipar**.",
+   "puntos": [
+    "Sin «cambia x», todos quedan en el mismo lugar."
+   ],
+   "nota": "Pregúntales qué objetos de un videojuego podrían ser clones.",
    "visual": {
+    "etiqueta": "Programa del panel (parte)",
     "bloques": [
      {
       "cat": "control",
-      "texto": "repetir 3"
+      "texto": "repite ‹Paneles›"
      },
      {
-      "cat": "control",
-      "texto": "repetir 4",
+      "cat": "movimiento",
+      "texto": "cambia x ‹300› / Paneles unidades",
       "nivel": 1
      },
      {
       "cat": "control",
-      "texto": "crear clon de mí mismo",
+      "texto": "crea un clon de ‹este objeto›",
+      "nivel": 1
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Sesión 15: filas y columnas",
+   "corto": "Ciclos anidados",
+   "ilus": "winners",
+   "texto": "Un ciclo **dentro de otro** arma la cuadrícula: el de afuera cambia de fila y el de adentro pone 5 paneles. Hay una fila por persona. Etapa **Testear** (en este curso la llamamos Evaluar).",
+   "nota": "Pídeles que dibujen la cuadrícula antes de programar.",
+   "visual": {
+    "etiqueta": "Programa del panel (parte)",
+    "bloques": [
+     {
+      "cat": "control",
+      "texto": "repite ‹Habitantes›"
+     },
+     {
+      "cat": "control",
+      "texto": "repite ‹5›",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "crea un clon de ‹este objeto›",
       "nivel": 2
      }
     ]
-   },
-   "nota": "Dibujar la cuadrícula en papel antes de programar evita la mayoría de los errores.",
-   "puntos": [
-    "Cada clon ejecuta lo que está bajo «al comenzar como clon».",
-    "3 vueltas × 4 vueltas = 12 clones.",
-    "«eliminar este clon» evita llenar el escenario."
-   ]
+   }
   }
  ],
- "clara": "Abre las cuatro: la última es la que más dudas genera en la sesión 15.",
- "conexion": "Cuatro herramientas sostienen este módulo: sensores, listas, mensajes y clones. Abre cada una; además del bloque, encontrarás una idea para explicarla en clase.",
- "recurso": 1,
- "total": 11
+ "clara": "Fíjate en cómo cada sesión usa lo que dejó lista la anterior.",
+ "conexion": "Ya viste crecer el parque. Ahora mira de dónde salen esos números: qué construyen tus estudiantes en cada sesión y qué puedes proponerles.",
+ "recurso": 2,
+ "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=849714b3"></script>
+<script src="../../assets/teacher-training.js?v=3e71befa"></script>
 </body>
 </html>

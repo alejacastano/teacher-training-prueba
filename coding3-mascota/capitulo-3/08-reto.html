@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reto del curso · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
+<title>Reto: pasar el turno · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=849714b3">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=3e71befa">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
-<main class="tt-frame tt-root" id="tt" aria-label="Reto del curso · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
+<main class="tt-frame tt-root" id="tt" aria-label="Reto: pasar el turno · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
 <script type="application/json" id="tt-datos">
 {
  "curso": "coding3-mascota",
@@ -21,37 +21,51 @@
  "capitulo": 3,
  "capituloNombre": "Organizar datos y multiplicar acciones",
  "plantilla": "reto",
- "nombre": "Reto del curso",
+ "nombre": "Reto: pasar el turno",
  "momento": "practicar",
  "sesion": 13,
- "titulo": "Enciende los paneles al amanecer",
- "enunciado": "Como en la sesión 13, ordena los bloques del panel para que se encienda cuando el sol envía el mensaje «Amanecer».",
- "pista": "El evento «al recibir» va primero; el cambio de disfraz va debajo.",
+ "titulo": "Haz que la casa entre en el momento justo",
+ "enunciado": "Como en la sesión 13: el entrevistador ya terminó y envió su mensaje. La casa está oculta. Haz que aparezca en la ciudad, diga cuántas personas viven en ella y luego le pase el turno al panel.",
+ "pista": "Hay dos bloques de mensaje: uno para escuchar y otro para avisar. ¿Cuál necesita la casa para empezar?",
  "bloques": [
   {
    "cat": "evento",
-   "texto": "al recibir Amanecer"
+   "texto": "al recibir ‹Casa›"
   },
   {
    "cat": "apariencia",
-   "texto": "cambiar disfraz a encendido"
-  },
-  {
-   "cat": "sonido",
-   "texto": "iniciar sonido Zumbido"
+   "texto": "cambia al fondo ‹Ciudad›"
   },
   {
    "cat": "apariencia",
-   "texto": "decir ¡Generando energía! durante 2 segundos"
+   "texto": "muestra"
+  },
+  {
+   "cat": "apariencia",
+   "texto": "di Habitantes durante ‹2› segundos"
+  },
+  {
+   "cat": "evento",
+   "texto": "envía ‹Panel›"
   }
  ],
- "bien": "**¡Funciona!** El panel reacciona al mensaje del sol.",
- "mal": "¿Qué tiene que pasar para que el panel empiece a actuar?",
- "conexion": "Tu turno: haz que los paneles se enciendan cuando el sol envía su mensaje. Es el reto de la sesión 13 y la mejor forma de entender cómo se comunican los objetos.",
- "recurso": 6,
- "total": 11
+ "bien": "**¡La casa entró a tiempo!** Escucha, aparece, habla y al final avisa. «cambia al fondo» y «muestra» pueden ir en cualquier orden. Si «envía Panel» fuera antes de «di», el panel entraría mientras la casa todavía habla.",
+ "mal": "Sigue a la casa como si fuera un actor: ¿qué oye para salir a escena, y qué hace antes de darle el turno a otro?",
+ "conexion": "Ahora programa tú. En la sesión 13, tus estudiantes hacen que un objeto le avise a otro sin que nadie presione nada más.",
+ "ordenes": [
+  [
+   0,
+   2,
+   1,
+   3,
+   4
+  ]
+ ],
+ "clara": "Si te equivocas, anota qué pensaste: un estudiante puede pensar lo mismo.",
+ "recurso": 7,
+ "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=849714b3"></script>
+<script src="../../assets/teacher-training.js?v=3e71befa"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=849714b3">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=3e71befa">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
@@ -23,67 +23,194 @@
  "plantilla": "ejemplo",
  "nombre": "Ejemplo resuelto",
  "momento": "practicar",
- "problema": "Sesión 15: un parque solar de 3 filas con 4 paneles cada una.",
+ "problema": "Sesión 14: aparecen tantos paneles como necesita la casa, y la fila mide siempre lo mismo, sean 5 o 30.",
  "visual": {
+  "etiqueta": "Programa del panel (versión corta)",
   "bloques": [
    {
     "cat": "evento",
-    "texto": "al hacer clic en la bandera verde"
+    "texto": "al recibir ‹Panel›"
    },
    {
     "cat": "movimiento",
-    "texto": "ir a x: -150 y: 100"
+    "texto": "ve a x: ‹-150›, y: ‹-100›"
+   },
+   {
+    "cat": "apariencia",
+    "texto": "muestra"
    },
    {
     "cat": "control",
-    "texto": "repetir 3"
+    "texto": "repite ‹Paneles›"
    },
    {
-    "cat": "control",
-    "texto": "repetir 4",
+    "cat": "movimiento",
+    "texto": "cambia x ‹300› / Paneles unidades",
     "nivel": 1
    },
    {
     "cat": "control",
-    "texto": "crear clon de mí mismo",
-    "nivel": 2
-   },
-   {
-    "cat": "movimiento",
-    "texto": "cambiar x en 80",
-    "nivel": 2
-   },
-   {
-    "cat": "movimiento",
-    "texto": "dar a x el valor -150",
+    "texto": "crea un clon de ‹este objeto›",
     "nivel": 1
    },
    {
-    "cat": "movimiento",
-    "texto": "cambiar y en -80",
+    "cat": "control",
+    "texto": "espera ‹0.1› segundos",
     "nivel": 1
+   },
+   {
+    "cat": "apariencia",
+    "texto": "di Paneles durante ‹1› segundos"
    }
   ]
  },
  "pasos": [
   {
-   "titulo": "El ciclo de adentro arma una fila",
-   "texto": "«repetir 4» crea un clon y se corre a la derecha: 4 paneles en línea."
+   "titulo": "El panel espera su turno",
+   "texto": "Empieza **al recibir** el mensaje de la casa. Va al lado izquierdo del escenario y se muestra: desde ahí empieza la fila.",
+   "visual": {
+    "etiqueta": "Programa del panel (versión corta)",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al recibir ‹Panel›",
+      "marca": true
+     },
+     {
+      "cat": "movimiento",
+      "texto": "ve a x: ‹-150›, y: ‹-100›",
+      "marca": true
+     },
+     {
+      "cat": "apariencia",
+      "texto": "muestra",
+      "marca": true
+     },
+     {
+      "cat": "control",
+      "texto": "repite ‹Paneles›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "cambia x ‹300› / Paneles unidades",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "crea un clon de ‹este objeto›",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.1› segundos",
+      "nivel": 1
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di Paneles durante ‹1› segundos"
+     }
+    ]
+   }
   },
   {
-   "titulo": "El de afuera repite filas",
-   "texto": "«repetir 3» vuelve a empezar la fila **más abajo**: x regresa al inicio y y baja 80."
+   "titulo": "La variable decide cuántos",
+   "texto": "**«repite Paneles»** da una vuelta por panel. En cada vuelta deja una copia y espera un momento, para que se vean aparecer una por una. Con un número fijo, el programa solo serviría para una familia.",
+   "visual": {
+    "etiqueta": "Programa del panel (versión corta)",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al recibir ‹Panel›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "ve a x: ‹-150›, y: ‹-100›"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "muestra"
+     },
+     {
+      "cat": "control",
+      "texto": "repite ‹Paneles›",
+      "marca": true
+     },
+     {
+      "cat": "movimiento",
+      "texto": "cambia x ‹300› / Paneles unidades",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "crea un clon de ‹este objeto›",
+      "nivel": 1,
+      "marca": true
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.1› segundos",
+      "nivel": 1,
+      "marca": true
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di Paneles durante ‹1› segundos"
+     }
+    ]
+   }
   },
   {
-   "titulo": "3 × 4 = 12",
-   "texto": "El ciclo de adentro se ejecuta completo en cada vuelta del de afuera: **12 paneles**."
+   "titulo": "El espacio se reparte",
+   "texto": "La fila mide **300 unidades**. Con 5 paneles, avanza 60 cada vez; con 30, avanza 10 y se montan unos sobre otros: por eso la sesión 15 usa filas. El último clon queda sobre el panel original, así que no se ve uno de más.",
+   "visual": {
+    "etiqueta": "Programa del panel (versión corta)",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al recibir ‹Panel›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "ve a x: ‹-150›, y: ‹-100›"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "muestra"
+     },
+     {
+      "cat": "control",
+      "texto": "repite ‹Paneles›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "cambia x ‹300› / Paneles unidades",
+      "nivel": 1,
+      "marca": true
+     },
+     {
+      "cat": "control",
+      "texto": "crea un clon de ‹este objeto›",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "espera ‹0.1› segundos",
+      "nivel": 1
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di Paneles durante ‹1› segundos"
+     }
+    ]
+   }
   }
  ],
- "conexion": "Antes de programar, mira paso a paso cómo se arma el parque solar de la sesión 15: tres filas, cuatro paneles y un ciclo dentro de otro.",
- "recurso": 5,
- "total": 11
+ "conexion": "Un parque para una familia es fácil; lo difícil es que sirva para todas. Mira resuelto el programa de la sesión 14, para saber en qué bloque detenerte con tus estudiantes.",
+ "clara": "¿Qué se vería si «crea un clon» estuviera antes de «cambia x»?",
+ "recurso": 6,
+ "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=849714b3"></script>
+<script src="../../assets/teacher-training.js?v=3e71befa"></script>
 </body>
 </html>

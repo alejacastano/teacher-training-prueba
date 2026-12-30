@@ -1315,6 +1315,7 @@ html[data-ilus="coding3"] :is(.tt-ruta2__nom small,.tt-ruta2__est,.tt-ruta2__rec
 
 @media (max-width:1100px){.tt-aco__ilu{position:relative;min-height:90px;overflow:hidden}.tt-aco__arte .tt-aco__ilu .tt-ilus{position:absolute;inset:0}}
 .tt-emp .tt-row>#ef{margin-left:64px!important}
+@media(max-width:1000px){.tt-medio .tt-transcr{max-height:250px}.tt-capx .tt-capx__foto{flex:0 0 150px!important;height:150px!important}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
@@ -2132,3 +2133,9 @@ html:not(.tt-es-movil) .tt-frame.es-espejo{height:540px;min-height:0;overflow:hi
 @media(max-width:800px){.tt-espy .seis .pz small{font-size:10px!important;padding:1px 2px!important;letter-spacing:-.02em}}
 .tt-esp--parque .mb-b{position:absolute;grid-row:2/4;right:22px;top:46px;bottom:auto;left:auto;z-index:2}
 @media(max-width:1000px){.tt-esp--parque .mb-b{right:14px;top:36px}}
+.tt-frame :is(.tt-esp--pecera,.tt-esp--fabrica,.tt-esp--parque) .esp:has(.dos){grid-template-columns:minmax(0,1.12fr) 40px minmax(0,1fr)}
+.tt-esp--pecera .mb-p:has(.mb-o){padding:4px 8px}.tt-esp--pecera .mb-o{padding-top:3px;gap:4px}
+@media(max-width:1000px){.tt-espy .dos .tt-bloque{font-size:11.2px!important;padding:0 5px!important;gap:3px}.tt-espy .dos .tt-casilla{padding:0 5px!important}.tt-esp--fabrica .hoja:has(.tecla) .mb{grid-row:2/3}.tt-esp--fabrica .mb-b:has(.tecla){position:static;max-width:none}:is(.tt-esp--fabrica,.tt-esp--parque) .mb-t b{display:none}:is(.tt-esp--fabrica,.tt-esp--parque) .mb-t em{font-size:11px}.tt-esp--parque .top label>span{white-space:nowrap;letter-spacing:-.02em}}
+@media(max-width:800px){.tt-frame :is(.tt-esp--pecera,.tt-esp--fabrica,.tt-esp--parque) .esp:has(.dos){grid-template-columns:minmax(0,1fr) 40px minmax(0,1.08fr)}.tt-espy .dos .tt-bloque{font-size:10.6px!important;padding:0 4px!important}}
+@media(max-width:1100px){.tt-espy .pz small i{display:none}.tt-espy .pz small i+i{display:inline}.tt-esp--fabrica .alta .tt-bloque{min-height:23px!important;font-size:13.2px}.tt-esp--fabrica .alta .mb-p{padding:4px 10px}}
+.tt-espy .alta.mini .tt-bloque{white-space:nowrap;flex-wrap:nowrap}@media(max-width:1000px){.tt-espy .alta.mini .tt-bloque{min-height:21px!important;font-size:12px!important}.tt-espy .alta.mini .dentro{margin-left:14px}.tt-espy .alta.mini .dentro2{margin-left:28px}.tt-espy .alta.mini .dentro3{margin-left:42px}}

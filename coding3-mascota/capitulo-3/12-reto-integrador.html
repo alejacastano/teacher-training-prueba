@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=849714b3">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=3e71befa">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
@@ -25,44 +25,44 @@
  "momento": "practicar",
  "grupo": "Reto integrador",
  "titulo": "Registra el consumo de cada salón",
- "enunciado": "Situación nueva para transferir lo aprendido: el programa pregunta el consumo de 4 salones, lo guarda en una lista y avisa al terminar. Ordena los bloques.",
- "pista": "La lista se vacía antes del ciclo. Preguntar y añadir van dentro del ciclo.",
+ "enunciado": "Una situación nueva: el grupo de Max quiere saber cuánta energía gastan 4 salones del colegio. Cada vez que empieza, el programa pregunta el consumo de cada salón, guarda los cuatro datos en orden y al final avisa que el registro está listo.",
+ "pista": "Separa lo que pasa una sola vez de lo que pasa por cada salón.",
  "bloques": [
   {
    "cat": "evento",
-   "texto": "al hacer clic en la bandera verde"
+   "texto": "cuando clic en {bandera}"
   },
   {
    "cat": "lista",
-   "texto": "borrar todos de consumos"
+   "texto": "borra todo de Consumos"
   },
   {
    "cat": "control",
-   "texto": "repetir 4"
+   "texto": "repite ‹4›"
   },
   {
    "cat": "sensor",
-   "texto": "preguntar ¿Consumo del salón? y esperar",
+   "texto": "pregunta ‹¿Cuánto consumió el salón?› y espera",
    "nivel": 1
   },
   {
    "cat": "lista",
-   "texto": "añadir (respuesta) a consumos",
+   "texto": "añade respuesta a Consumos",
    "nivel": 1
   },
   {
    "cat": "evento",
-   "texto": "enviar Registro listo"
+   "texto": "envía ‹Registro listo›"
   }
  ],
- "bien": "**¡Lo lograste!** Combinaste sensores, una lista, un ciclo y un mensaje.",
- "mal": "¿Qué pasa una sola vez y qué se repite por cada salón?",
- "clara": "Si lo logras, puedes guiar a tus estudiantes en todos los retos del módulo.",
- "conexion": "El último reto del capítulo: registra el consumo de cada salón y descubre dónde se gasta más energía. Une sensores, listas y ciclos, como en el cierre del curso.",
- "recurso": 10,
- "total": 11
+ "bien": "**¡Registro listo!** Uniste una pregunta, una lista, un ciclo y un mensaje. «borra todo» va antes del ciclo: si empezara cada vuelta, solo quedaría el último salón.",
+ "mal": "Síguelo con dos salones: ¿qué hay en la lista después del primero, y qué hay después del segundo?",
+ "clara": "Aquí se unen las ideas de las sesiones 11, 12 y 13.",
+ "conexion": "Tus estudiantes ya calcularon la energía de una casa. Lleva la misma idea a tu colegio con un programa que registra varios datos seguidos.",
+ "recurso": 11,
+ "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=849714b3"></script>
+<script src="../../assets/teacher-training.js?v=3e71befa"></script>
 </body>
 </html>

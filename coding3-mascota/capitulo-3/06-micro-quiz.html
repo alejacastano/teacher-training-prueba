@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Micro-quiz · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
+<title>Quiz rápido · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
-<link rel="stylesheet" href="../../assets/teacher-training.css?v=849714b3">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=3e71befa">
 <style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
 </head>
 <body>
-<main class="tt-frame tt-root" id="tt" aria-label="Micro-quiz · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
+<main class="tt-frame tt-root" id="tt" aria-label="Quiz rápido · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
 <script type="application/json" id="tt-datos">
 {
  "curso": "coding3-mascota",
@@ -21,182 +21,122 @@
  "capitulo": 3,
  "capituloNombre": "Organizar datos y multiplicar acciones",
  "plantilla": "microquiz",
- "nombre": "Micro-quiz",
+ "nombre": "Quiz rápido",
  "momento": "fijar",
  "cierraMomento": true,
- "titulo": "¿Qué tanto dominas el módulo 3?",
- "texto": "Cinco preguntas para identificar qué conceptos ya tienes claros y cuáles conviene fortalecer antes del momento «Practicar».",
+ "titulo": "¿Qué guarda y qué crea cada programa?",
+ "texto": "Tres programas con las ideas de las sesiones 11, 12 y 14. Léelos de arriba abajo, como lo haría mBlock, antes de elegir.",
  "mensajes": {
-  "todo": "Dominas los conceptos clave del módulo. Avanza a Practicar.",
-  "casi": "Vas muy bien. Lee la retroalimentación de las preguntas que fallaste y avanza.",
-  "poco": "Vuelve al carrusel para consolidar los conceptos e intenta de nuevo."
+  "todo": "Lees los programas como los lee mBlock. Ya puedes practicar con los retos.",
+  "casi": "Vas muy bien. Lee la explicación de la que fallaste y sigue con los retos.",
+  "poco": "Vuelve a las cinco sesiones y al mapa, y luego intenta leer los programas otra vez."
  },
- "clara": "En la pregunta 5, cuenta las vueltas de cada ciclo por separado.",
+ "clara": "Anota qué hay guardado después de cada bloque.",
  "preguntas": [
   {
-   "enunciado": "¿Dónde queda guardado lo que escribe el usuario?",
+   "enunciado": "Eva escribe su nombre en la primera pregunta y 4 en la segunda. ¿Qué dice el personaje al final?",
    "visual": {
+    "etiqueta": "Programa del entrevistador",
     "bloques": [
      {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
       "cat": "sensor",
-      "texto": "preguntar ¿Cuántos paneles hay? y esperar"
+      "texto": "pregunta ‹¿Cómo te llamas?› y espera"
+     },
+     {
+      "cat": "sensor",
+      "texto": "pregunta ‹¿Cuántas personas viven en tu hogar?› y espera"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di respuesta durante ‹2› segundos"
      }
     ]
    },
    "opciones": [
-    "En una lista automáticamente",
-    "En la variable paneles",
-    "En ninguna parte",
-    "En el bloque «respuesta»"
-   ],
-   "correcta": 3,
-   "porque": "El bloque **«respuesta»** guarda lo último que se escribió."
-  },
-  {
-   "enunciado": "Una lista tiene 3 elementos y se ejecuta «añadir 25 a consumos». ¿Cuántos elementos tiene ahora?",
-   "opciones": [
-    "3",
+    "Eva",
     "4",
-    "25",
-    "28"
+    "Eva y 4",
+    "No dice nada"
    ],
    "correcta": 1,
-   "porque": "«Añadir» agrega **un** elemento al final.",
-   "visual": [
-    {
-     "etiqueta": "Lista consumos antes",
-     "fichas": [
-      "12",
-      "18",
-      "40"
-     ]
-    },
-    {
-     "etiqueta": "Bloque que se ejecuta",
-     "bloques": [
-      {
-       "cat": "lista",
-       "texto": "añadir 25 a consumos"
-      }
-     ]
-    }
-   ]
+   "porque": "«respuesta» guarda **solo lo último** que se escribió: el 4 reemplaza a Eva. Para conservar el nombre, va «fija Nombre a respuesta» entre las dos preguntas."
   },
   {
-   "enunciado": "El panel no se enciende cuando el sol envía «Amanecer». ¿Qué puede faltar?",
-   "opciones": [
-    "Un «repetir 10»",
-    "Una variable",
-    "Un «al recibir Amanecer» en el panel",
-    "Un sensor de tecla"
-   ],
-   "correcta": 2,
-   "porque": "Sin **«al recibir»**, el panel no reacciona al mensaje.",
-   "visual": [
-    {
-     "etiqueta": "Objeto Sol",
-     "bloques": [
-      {
-       "cat": "evento",
-       "texto": "al hacer clic en la bandera verde"
-      },
-      {
-       "cat": "control",
-       "texto": "esperar 2 segundos"
-      },
-      {
-       "cat": "evento",
-       "texto": "enviar Amanecer"
-      }
-     ]
-    },
-    {
-     "etiqueta": "Objeto Panel",
-     "bloques": [
-      {
-       "cat": "apariencia",
-       "texto": "cambiar disfraz a encendido"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "enunciado": "Los clones aparecen pero no se mueven. ¿Qué falta?",
-   "opciones": [
-    "Los bloques bajo «al comenzar como clon»",
-    "Más clones",
-    "Un «enviar mensaje»",
-    "Una lista"
-   ],
-   "correcta": 0,
-   "porque": "Cada clon ejecuta lo que está bajo **«al comenzar como clon»**.",
-   "visual": [
-    {
-     "etiqueta": "Objeto Gota",
-     "bloques": [
-      {
-       "cat": "evento",
-       "texto": "al hacer clic en la bandera verde"
-      },
-      {
-       "cat": "control",
-       "texto": "repetir 5"
-      },
-      {
-       "cat": "control",
-       "texto": "crear clon de mí mismo",
-       "nivel": 1
-      },
-      {
-       "cat": "control",
-       "texto": "esperar 1 segundos",
-       "nivel": 1
-      }
-     ]
-    },
-    {
-     "etiqueta": "Lo que se ve al ejecutar",
-     "destacado": "Aparecen cinco gotas quietas en la parte de arriba del escenario.",
-     "icono": "water_drop"
-    }
-   ]
-  },
-  {
-   "enunciado": "¿Cuántas veces se ejecuta «crear clon» en este programa?",
+   "enunciado": "Max presiona la bandera y responde 4. Luego la presiona otra vez y responde 3. ¿Qué hay en DatosEnergía?",
    "visual": {
+    "etiqueta": "Programa del entrevistador",
     "bloques": [
      {
-      "cat": "control",
-      "texto": "repetir 2"
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "sensor",
+      "texto": "pregunta ‹¿Cuántas personas viven en tu hogar?› y espera"
+     },
+     {
+      "cat": "lista",
+      "texto": "añade respuesta a DatosEnergía"
+     }
+    ]
+   },
+   "opciones": [
+    "Solo el 3, porque reemplaza al 4",
+    "Un 7, porque la lista los suma",
+    "El 4 y el 3, en ese orden",
+    "Solo el 4, porque llegó primero"
+   ],
+   "correcta": 2,
+   "porque": "La lista **conserva lo anterior** aunque el programa empiece otra vez. Por eso la guía pone «borra todo de DatosEnergía» al inicio."
+  },
+  {
+   "enunciado": "Habitantes vale 3. ¿Cuántos clones crea este programa?",
+   "visual": {
+    "etiqueta": "Programa del panel (versión corta)",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "al recibir ‹Panel›"
+     },
+     {
+      "cat": "variable",
+      "texto": "fija Paneles a Habitantes * ‹200› / ‹40›"
      },
      {
       "cat": "control",
-      "texto": "repetir 5",
+      "texto": "repite ‹Habitantes›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "cambia x ‹20› unidades",
       "nivel": 1
      },
      {
       "cat": "control",
-      "texto": "crear clon de mí mismo",
-      "nivel": 2
+      "texto": "crea un clon de ‹este objeto›",
+      "nivel": 1
      }
     ]
    },
    "opciones": [
-    "7",
+    "3",
+    "15",
     "5",
-    "10",
-    "2"
+    "20"
    ],
-   "correcta": 2,
-   "porque": "2 vueltas × 5 vueltas = **10**."
+   "correcta": 0,
+   "porque": "Paneles vale 15, pero «repite» usa **Habitantes**, que vale 3. El cálculo está bien; el ciclo mira la variable equivocada."
   }
  ],
- "conexion": "Cinco preguntas para comprobar lo que ya dominas de datos, mensajes y clones. Si fallas una, lee la explicación: ahí está la pista que necesitarás en clase.",
- "recurso": 4,
- "total": 11
+ "conexion": "Leer un programa antes de ejecutarlo es lo que te permite ayudar a un estudiante. Comprueba qué tan claro lo tienes: cada respuesta trae su porqué.",
+ "recurso": 5,
+ "total": 12
 }
 </script>
-<script src="../../assets/teacher-training.js?v=849714b3"></script>
+<script src="../../assets/teacher-training.js?v=3e71befa"></script>
 </body>
 </html>
