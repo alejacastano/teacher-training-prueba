@@ -1304,6 +1304,14 @@ html[data-ilus="coding3"] .tt-rut__b:not(.hecha){background:var(--curso)}html[da
 html[data-bloques="mblock"] #motor :is(#pool,.tt-zona,.tt-col):has(.tt-bloque:nth-of-type(8)) .tt-bloque,html[data-bloques="mblock"] #motor .tt-zona .tt-bloque.dentro2{min-height:32px;padding-top:3px;padding-bottom:3px}
 html[data-bloques="mblock"] #motor .tt-zona:has(.tt-bloque:nth-of-type(8)){gap:3px;padding-top:6px;padding-bottom:6px}
 @media(max-width:1023px){.con-prog .tt-vis{padding:10px}.con-prog .tt-bloque{font-size:12px;padding:3px 9px}.con-prog .tt-casilla{padding:0 6px}}
+/* Revisión de Morfeo (29 dic): bloques sin cortes en ejemplo, cierre y hoja de ruta; contraste y áreas táctiles */
+html[data-bloques="mblock"] .tt-vis .tt-bloque,html[data-bloques="mblock"] .tt-ccap__vis .tt-bloque{white-space:normal;overflow-wrap:anywhere}
+html[data-bloques="mblock"] .tt-vis__et{white-space:normal}
+html[data-bloques="mblock"] .tt-ccap__vis{box-sizing:border-box;width:88%;max-width:88%;min-width:0}
+html[data-ilus="coding3"] .tt-ccap__sello{bottom:8px;left:10px}
+@media (max-width:1000px){html[data-ilus="coding3"] #vis>.tt-visuales{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}html[data-ilus="coding3"] .tt-ccap__vis{padding:12px 12px 14px;margin-bottom:34px}html[data-ilus="coding3"] .tt-ccap__vis .tt-bloque{min-height:29px;padding:3px 10px;font-size:12.5px}}
+html[data-ilus="coding3"] :is(.tt-ruta2__nom small,.tt-ruta2__est,.tt-ruta2__rec,.tt-ruta2__flecha){color:var(--curso-claro)}html[data-ilus="coding3"] .tt-hr__azul .tt-hr__eti{color:#ffd57a}html[data-ilus="coding3"] .tt-menu2__fases li{opacity:1}
+@media (pointer:coarse){.tt-car__dots button{padding:16px 10px;margin:-16px -6px}.cc__item{min-height:40px}html[data-bloques="mblock"] #pool .tt-bloque{min-height:42px}}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
@@ -2085,3 +2093,4 @@ html:not(.tt-es-movil) .tt-frame.es-espejo{height:540px;min-height:0;overflow:hi
 .tt-espy .viva .pj{z-index:4}.tt-espy .viva .pj small{background:rgba(4,34,56,.72);color:#fff;font-weight:500;letter-spacing:.01em;padding:1px 8px;margin-top:9px}.tt-espy .viva .est small{margin-top:12px}.tt-espy .viva .tor small{margin-top:4px}
 .tt-espy .viva .zona{background:linear-gradient(90deg,rgba(255,255,255,.10),transparent);border-left:1.5px solid rgba(255,255,255,.45)}.tt-espy .viva .zona b{top:5px;left:auto;right:6px;white-space:nowrap;padding:1px 6px;border-radius:7px;background:rgba(4,34,56,.78);color:#fff;z-index:5}.tt-espy .viva .zona{z-index:5}
 .tt-espy .viva .glo{z-index:7;border-width:0;box-shadow:0 4px 14px rgba(2,24,40,.45)}.tt-espy .viva .tor{left:16%}.tt-espy .viva .del{left:44%;top:62%}
+.tt-espy #voz:focus{outline:none}
