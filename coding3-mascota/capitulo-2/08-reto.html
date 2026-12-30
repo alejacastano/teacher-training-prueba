@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto: mover una pieza · Capítulo 2, Automatizar con decisiones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=1037915c">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Reto: mover una pieza · Capítulo 2, Automatizar con decisiones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 2,
+ "capituloNombre": "Automatizar con decisiones",
+ "plantilla": "reto",
+ "nombre": "Reto: mover una pieza",
+ "momento": "practicar",
+ "sesion": 6,
+ "titulo": "Lleva la pieza a la estación",
+ "enunciado": "Con una flecha de la sesión 6 y un aviso nuevo: la última vez, la pieza se movió hacia la izquierda y quedó mirando a ese lado. Haz que con la flecha derecha avance hacia la estación y avise apenas llegue.",
+ "pista": "Lee cada bloque y pregúntate qué necesita saber la pieza **antes** de moverse y qué puede revisar solo **después**.",
+ "bloques": [
+  {
+   "cat": "evento",
+   "texto": "cuando tecla ‹flecha derecha› pulsada"
+  },
+  {
+   "cat": "movimiento",
+   "texto": "apunta en dirección ‹90›"
+  },
+  {
+   "cat": "movimiento",
+   "texto": "mueve ‹10› pasos"
+  },
+  {
+   "cat": "control",
+   "texto": "si ¿tocando Estación? entonces"
+  },
+  {
+   "cat": "apariencia",
+   "texto": "di ‹¡Pieza entregada!› durante ‹1› segundos",
+   "nivel": 1
+  }
+ ],
+ "bien": "**¡Pieza entregada!** Primero mira hacia la derecha, luego avanza y al final revisa si llegó. Si «mueve» va antes de «apunta», como en la guía de la sesión 8, el primer paso sale hacia donde la pieza miraba antes.",
+ "mal": "Sigue la pieza con el dedo: ¿hacia dónde mira cuando se mueve, y en qué momento revisa si llegó?",
+ "conexion": "Ahora programa tú. En la sesión 6 tus estudiantes arman un programa por cada flecha; aquí armas uno y le agregas un aviso.",
+ "clara": "Si te equivocas, anota qué pensaste: un estudiante puede pensar lo mismo.",
+ "recurso": 7,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=1037915c"></script>
+</body>
+</html>

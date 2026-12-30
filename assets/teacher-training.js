@@ -799,7 +799,93 @@ function pecera(){
   async function hacer(v){E.decir('Pones el bloque por él y presionas la bandera…');if(!await arregla(v))return;E.decir('Funciona. Max sonríe y sigue. Al día siguiente programa el delfín del paso 2…');await esperar(3800);if(!v())return;
     delfin([],0,'Sin programa');E.decir('…y levanta la mano <b>antes de intentarlo</b>: «Profe, ¿me lo arreglas?». Vio la solución, pero la hiciste tú.',[E.otra()])}
   E.ir(0)}
-Object.entries({pecera}).forEach(([k,f])=>TT_ESPEJO[k]={get html(){return shell()},py:true,iniciar:f});
+/* ---------- C02 · La fábrica de Nora: de decidir a ojo a una regla en bloques ---------- */
+const PZ={bombilla:'<path d="M30 4c12 0 20 9 20 19 0 8-5 12-8 18H18c-3-6-8-10-8-18C10 13 18 4 30 4z" fill="#ff6b5e" stroke="#8f1f16" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 40V27l6 5 6-5v13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="19" y="41" width="22" height="13" rx="4" fill="#9fb3c4" stroke="#4d6b80" stroke-width="2.5"/><path d="M19 47h22" stroke="#4d6b80" stroke-width="2"/>',
+licuadora:'<rect x="19" y="3" width="22" height="6" rx="3" fill="#0a4f80"/><path d="M16 9h28l-4 27H20z" fill="#dff2d8" stroke="#3f6b2f" stroke-width="2.5" stroke-linejoin="round"/><path d="M18.500 22h23l-2 14h-19z" fill="#7fc46a"/><path d="M44 13h7v14h-9" fill="none" stroke="#3f6b2f" stroke-width="3" stroke-linejoin="round"/><path d="M19 36h22l5 20H14z" fill="#e23b5a" stroke="#7a1830" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="47" r="4" fill="#fff"/>',
+peine:'<path d="M20 3h9v54h-9a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z" fill="#8a5bd6" stroke="#4a2a8a" stroke-width="2.500" stroke-linejoin="round"/><path d="M29 7h14M29 13h14M29 19h14M29 25h14M29 31h14M29 37h14M29 43h14M29 49h14M29 54h14" stroke="#4a2a8a" stroke-width="3" stroke-linecap="round"/>',
+cepillo:'<path d="M27 30h7l2 26a4 4 0 0 1-11 0z" fill="#d99a4e" stroke="#7a4a14" stroke-width="2.500" stroke-linejoin="round"/><rect x="18" y="21" width="25" height="10" rx="3" fill="#9fb3c4" stroke="#4d6b80" stroke-width="2.500"/><path d="M19 21V6l4 3 4-6 4 5 4-5 4 6 3-3v15z" fill="#46b8c9" stroke="#14606c" stroke-width="2.500" stroke-linejoin="round"/>',
+martillo:'<rect x="27" y="20" width="8" height="37" rx="3" fill="#d99a4e" stroke="#7a4a14" stroke-width="2.500"/><path d="M13 7h27c7 0 11 4 12 10l-10-1v5H13z" fill="#9fb3c4" stroke="#34495a" stroke-width="2.500" stroke-linejoin="round"/>',
+destornillador:'<path d="M27 26h6v30l-3 3-3-3z" fill="#9fb3c4" stroke="#34495a" stroke-width="2"/><rect x="21" y="3" width="18" height="24" rx="6" fill="#fab728" stroke="#7a5200" stroke-width="2.500"/><path d="M27 8v14M33 8v14" stroke="#7a5200" stroke-width="2"/>'},
+SEN='<path d="M22 44 8 62h48L42 44z" fill="#ff5a4d" opacity=".35"/><rect x="29" y="2" width="6" height="9" rx="2" fill="#4d6b80"/><rect x="9" y="10" width="46" height="34" rx="9" fill="#9fb3c4" stroke="#34495a" stroke-width="2.500"/><rect x="16" y="16" width="32" height="21" rx="6" fill="#0a4f80"/><circle cx="26" cy="25" r="3" fill="#8fe3ff"/><circle cx="38" cy="25" r="3" fill="#8fe3ff"/><path d="M27 31q5 4 10 0" fill="none" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/>',
+BRA='<rect x="20" y="0" width="40" height="12" rx="3" fill="#34495a"/><path d="M40 12v26L62 60" fill="none" stroke="#34495a" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 12v26L62 60" fill="none" stroke="#9fb3c4" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40" cy="38" r="7" fill="#fab728" stroke="#34495a" stroke-width="2.500"/><path d="M62 60 52 74l4 10M62 60l12 12-2 12" fill="none" stroke="#34495a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+function fabrica(){
+  const S7='Sesión 7 · Reto (versión corta)',S10='Sesión 10 · Una sola pregunta',BAN=['evento','cuando clic en {bandera}'];
+  const L1=[['bombilla',40,90,'la bombilla'],['licuadora',40,180,'la licuadora'],['peine',60,90,'el peine'],['cepillo',20,0,'el cepillo']],
+    L2=[['bombilla',40,90],['licuadora',60,90],['peine',40,180],['cepillo',20,90],['bombilla',60,90],['licuadora',40,90]];
+  const buena=p=>p[1]===40&&p[2]===90,FR=640,vivo=()=>{const v=++E.vuelta;return()=>v===E.vuelta};
+  let mio=[],sitio='sep',tam='= ‹40›',une='y',logros=new Set(),intentos=0,caja;
+  const E=motor([['Vívelo','conveyor_belt'],['Prográmalo','extension'],['Decídelo','local_shipping'],['Guíalo','forum']],[vivir,armar,decidir,guiar]);
+  const res=(t,k)=>{const r=$('#res');if(r){r.textContent=t;r.className=k||''}};
+  /* Escena: arriba la banda con los productos; abajo, dos cajas. o.datos muestra tamaño y dirección */
+  const X=(i,n)=>(i+.5)*100/n;
+  function escena(t,L,o={}){caja={e:[],d:[]};$('#vida').innerHTML=`<div class="tit"><span>${t}</span><b id="res"></b></div><div class="fab ${o.datos?'datos':''} ${L.length>4?'seis':L.length<2?'uno':''}" id="fab"><i class="banda"></i><div class="caja e"><b>${ico(o.camion?'local_shipping':'package_2')}${o.camion?'Camión':'Empaque'}</b></div><div class="caja d"><b>${ico('delete')}Descarte</b></div>${o.sensor===0?'':`<div class="sen" id="sen" style="left:${X(0,L.length)}%">${sv(SEN,64,64)}</div>`}${L.map((p,i)=>`<div class="pz" id="pz${i}" style="left:${X(i,L.length)}%;--k:${.5+p[1]/110};--r:${p[2]-90}deg">${sv(PZ[p[0]],60,60)}<small><span><i>tamaño</i><i>tam.</i> ${p[1]}</span><span><i>dirección</i><i>dir.</i> ${p[2]}</span></small></div>`).join('')}</div>`}
+  /* Lleva el producto i a la caja e (empaque) o d (descarte), al primer puesto libre */
+  function lleva(i,k){const z=$('#pz'+i);if(!z)return;const seis=$('#fab').classList.contains('seis');['e','d'].forEach(c=>{const n=caja[c].indexOf(i);if(n>=0)caja[c][n]=null});let n=caja[k].findIndex(x=>x==null);if(n<0)n=caja[k].length;caja[k][n]=i;z.classList.add('en');z.style.left=$('#fab').classList.contains('uno')?(k==='e'?25:75)+'%':(k==='e'?1.5:51.5)+47*((n%3)+.5)/3+'%';z.style.top=seis?(n<3?66:81.5)+'%':$('#fab').classList.contains('uno')?'68%':'66%'}
+  /* Programas: cada fila es [cat, texto, nivel]; camino(p) da las filas que se ejecutan y a dónde mandan */
+  const EM=n=>['movimiento','ve a ‹Empaque›',n],DE=n=>['movimiento','ve a ‹Descarte›',n],NO=n=>['control','si no',n];
+  const Q={t:['control','si tamaño = ‹40› entonces'],d:['control','si dirección = ‹90› entonces']},ok={t:p=>p[1]===40,d:p=>p[2]===90};
+  function prog(m,a='t',b='d'){const A=Q[a],B=Q[b],oa=ok[a],ob=ok[b];
+    if(m==='sep')return{f:[BAN,A,EM(1),NO(0),DE(1),B,EM(1),NO(0),DE(1)],c:p=>[[1],oa(p)?[2,'e']:[4,'d'],[5],ob(p)?[6,'e']:[8,'d']]};
+    if(m==='ent')return{f:[BAN,A,[...B,1],EM(2),NO(1),DE(2),NO(0),DE(1)],c:p=>oa(p)?[[1],[2],ob(p)?[3,'e']:[5,'d']]:[[1],[7,'d']]};
+    return{f:[BAN,A,EM(1),NO(0),[...B,1],EM(2),NO(1),DE(2)],c:p=>oa(p)?[[1],[2,'e']]:[[1],[4],ob(p)?[5,'e']:[7,'d']]}}
+  const pila=(f,n=[])=>`<div class="pila">${f.map(([c,t,k],i)=>`<span class="tt-bloque ${k?'dentro':''} ${k>1?'dentro'+k:''} ${n.includes(i)?'nuevo':''}" data-cat="${c}" data-i>${bl(t)}</span>`).join('')}</div>`;
+  const marca=i=>document.querySelectorAll('#hoja [data-i]').forEach((e,k)=>e.classList.toggle('corre',k===i));
+  /* Pasa cada producto por el programa. Devuelve dónde quedó cada uno */
+  async function correr(L,P,v,ms=FR){const fin=[];await esperar(250);for(let i=0;i<L.length;i++){if(!v())return null;const s=$('#sen');if(s)s.style.left=X(i,L.length)+'%';await esperar(ms*.6);for(const [r,k] of P.c(L[i])){if(!v())return null;marca(r);if(k){lleva(i,k);fin[i]=k}await esperar(ms)}}marca(-1);await esperar(250);return v()?fin:null}
+  const mal=i=>{const e=$('#pz'+i);if(e)e.classList.add('mal')};
+
+  // 1. Vívelo: decidir a ojo, sin una regla
+  function vivir(){E.alTocar=E.alElegir=null;mio=[];escena('La banda',L1);E.tapa('rule','La fábrica todavía<br>no tiene una regla');turno(0)}
+  function turno(i){const s=$('#sen');if(s)s.style.left=X(i,4)+'%';
+    E.decir((i?'':'El grupo de Nora convirtió el salón en una fábrica, y Max revisa lo que llega por la banda. Hoy le ayudas tú. ')+`¿Qué haces con <b>${L1[i][3]}</b>?`,[['A empaque','e','package_2'],['A descarte','d','delete']].map(([t,k,ic])=>[t,()=>{mio[i]=k;lleva(i,k);i<3?turno(i+1):compara()},'',ic]))}
+  function compara(){const mi=mio.map((k,i)=>k==='e'?i:-1).filter(i=>i>=0),n=mi.length,eva=String(mi)==='0,2'?[0,1]:[0,2];
+    E.decir(`${n?`Tú empacaste ${['','un producto','dos','tres','los cuatro'][n]}`:'Tú no empacaste ninguno'}. Eva revisó los mismos y empacó ${L1[eva[0]][3]} y ${L1[eva[1]][3]}. ¿Quién acertó? No se puede saber: <b>nadie había dicho qué es un producto bueno</b>.`,[['Ver la regla de Nora',regla,'p','rule']])}
+  function regla(){escena('La banda',L1,{datos:1});$('#hoja').innerHTML=`<div class="tapa regla">${ico('rule')}<span>«Se empaca solo lo que mide <b>40</b> y está <b>de pie</b>».<small>En mBlock, un producto de pie tiene dirección <b>90</b>.</small></span></div>`;
+    E.decir('Nora escribe la regla en el tablero. Ahora cada producto muestra sus dos datos, y todos deciden igual. <b>¿Cuáles se empacan?</b> Piénsalo antes de pasar la regla a mBlock.',[['Pasar la regla a mBlock',()=>E.ir(1),'p','extension']])}
+
+  // 2. Prográmalo: una pregunta por cada condición. El lugar de la segunda lo cambia todo
+  function pinta1(n){E.mblock({obj:'Cada producto',ses:S7,cls:'alta',prog:pila(prog(sitio).f,n),abajo:E.bandera()})}
+  function armar(){sitio='sep';E.alElegir=null;escena('La banda',L1,{datos:1});pinta1();E.alTocar=t=>{if(t==='run')corre1()};
+    E.decir('La regla tiene dos condiciones, y el programa tiene una pregunta para cada una. Parece completo. <b>Presiona la bandera verde</b> y mira en qué caja termina cada producto.')}
+  const lugares=()=>[['Dentro del primer «entonces»','ent','subdirectory_arrow_right'],['Dentro del primer «si no»','sin','subdirectory_arrow_right']].map(([t,k,i])=>[t,()=>{vivo();sitio=k;escena('La banda',L1,{datos:1});pinta1(k==='ent'?[2,3,4,5]:[4,5,6,7]);E.decir((k==='ent'?'Ahora la segunda pregunta solo se hace <b>si la primera se cumple</b>.':'Ahora la segunda pregunta solo se hace <b>si la primera no se cumple</b>.')+' <b>Presiona la bandera verde</b> y compara.',lugares())},sitio===k?'sel':'',i]);
+  async function corre1(){const v=vivo(),s=sitio;escena('La banda',L1,{datos:1});E.decir('El sensor revisa cada producto y el programa decide…');const r=await correr(L1,prog(s),v);if(!r)return;
+    const m=r.map((k,i)=>(k==='e')!==buena(L1[i])?i:-1).filter(i=>i>=0);m.forEach(mal);res(m.length?(m.length>1?'Se colaron dos':'Se coló uno'):'¡Regla cumplida!',m.length?'no':'si');
+    if(s==='sep')return E.decir('El <b>peine</b> mide 60 y está en empaque. Había ido al descarte, pero la segunda pregunta lo sacó: está de pie. Separadas, las dos preguntas se hacen <b>siempre</b>, y vale la última. ¿Dónde pondrías la segunda?',lugares());
+    if(s==='sin')return E.decir('La <b>licuadora</b> mide 40 y pasó: nadie revisó si estaba de pie. El <b>peine</b> no mide 40, pero la segunda pregunta lo dejó pasar. Así <b>basta con cumplir una</b> condición. Prueba el otro lugar.',lugares());
+    E.decir('Solo pasa la bombilla: la segunda pregunta se hace <b>si la primera se cumple</b>, y así se exigen las dos. Es un <b>condicional anidado</b>. Con las preguntas separadas, tres de cuatro productos quedaban bien: por eso el error se nota tarde.',[['Preparar un pedido',()=>E.ir(2),'p','local_shipping']])}
+
+  // 3. Decídelo: la misma regla en una sola pregunta. Hay dos reglas que sirven
+  const okT=p=>({'= ‹40›':p[1]===40,'> ‹30›':p[1]>30,'< ‹50›':p[1]<50})[tam],pasa=p=>une==='y'?okT(p)&&p[2]===90:okT(p)||p[2]===90;
+  const prog2=()=>({f:[BAN,['control',`si tamaño ${tam} ${une} dirección = ‹90› entonces`],['movimiento','ve a ‹Camión›',1],NO(0),DE(1)],c:p=>[[1],pasa(p)?[2,'e']:[4,'d']]});
+  function pinta2(){E.mblock({obj:'Cada producto',ses:S10,top:E.radios('tam','Tamaño',[['= ‹40›','= 40'],['> ‹30›','> 30'],['< ‹50›','< 50']],tam)+E.radios('une','Unir con',[['y','y'],['o','o']],une),prog:pila(prog2().f),abajo:E.bandera()})}
+  function decidir(){tam='= ‹40›';une='y';logros=new Set();intentos=0;const pon=()=>{escena('El pedido',L2,{datos:1,camion:1});pinta2()};pon();E.alTocar=t=>{if(t==='run')corre2()};
+    E.alElegir=(n,x)=>{vivo();if(n==='tam')tam=x;else une=x;pon();E.decir('Con esta regla, ¿cuáles subirían al camión? Cuéntalos y <b>presiona la bandera verde</b> para comprobarlo.')};
+    E.decir('Llega un pedido: el camión sale con <b>3 productos o más</b>, y <b>ninguno tumbado</b>, porque se rompe. Las dos condiciones caben en una sola pregunta, unidas con «y» o con «o». <b>Presiona la bandera verde</b> o cambia la regla antes.')}
+  async function corre2(){const v=vivo(),t=tam,u=une;escena('El pedido',L2,{datos:1,camion:1});E.decir('El sensor revisa el pedido…');const r=await correr(L2,prog2(),v,360);if(!r)return;intentos++;
+    const n=r.filter(k=>k==='e').length,call=[['Max te llama',()=>E.ir(3),'p','back_hand']],ya=logros.size||intentos>2?call:[];
+    if(u==='o'){mal(2);res('Un producto tumbado','no');return E.decir('Subieron los seis, y el peine va <b>tumbado</b>. Con «o» basta con cumplir <b>una</b> condición, y el peine cumple la del tamaño. ¿Qué cambiarías?',ya)}
+    if(n<3){res('Faltan productos','no');return E.decir('Van de pie, pero son <b>2</b> y el camión espera 3. La regla está bien escrita; es demasiado estricta para este pedido. ¿Qué cambiarías?',ya)}
+    logros.add(t);res(`¡Sale con ${n}!`,'si');E.decir((t[0]==='>'?'¡El camión sale! Tu regla acepta medianos y grandes, siempre de pie.':'¡El camión sale! Tu regla acepta medianos y pequeños, siempre de pie.')+(logros.size>1?' Ya encontraste las dos reglas que funcionan: <b>cuál usar lo decide Max</b>, según lo que pidió el cliente.':' Hay otra regla que también funciona. <b>Cuál usar lo decide Max</b>, según lo que pidió el cliente.'),call)}
+
+  // 4. Guíalo: el mismo error del momento 2, con otro orden y otro producto
+  const LI=[L1[1]],MAL=()=>prog('sep','d','t'),BIEN=()=>prog('ent','d','t'),S8='Sesión 8 · Reto (versión corta)';
+  /* Las dos preguntas separadas van lado a lado: así el programa completo cabe junto a las tres respuestas */
+  const suyo=(P,n,dos)=>E.mblock({obj:'Licuadora',ses:S7,cls:'alta',prog:dos?`<div class="dos">${pila(P.f.slice(0,5))}<span class="luego">y después</span>${pila(P.f.slice(5))}</div>`:pila(P.f,n)});
+  function guiar(){E.alTocar=E.alElegir=null;escena('La licuadora de Max',LI,{datos:1});suyo(MAL(),[],1);lleva(0,'e');mal(0);res('Se coló','no');
+    E.guiar(`Max programó la licuadora en el orden de la guía: primero la dirección y luego el tamaño. Te llama:<span class="cita">«Profe, está tumbada y va al descarte, pero enseguida se pasa a empaque. ¡No me hace caso!»</span><b>¿Qué le dices?</b>`,[['¿Cuál es la última orden que recibe tu licuadora?',preg],['Mete la segunda pregunta dentro del «entonces» de la primera',dar],['Préstame el ratón y te acomodo los bloques en su lugar',hacer]],guiar)}
+  async function arregla(v){escena('La licuadora de Max',LI,{datos:1});suyo(BIEN(),[2,3,4,5]);const r=await correr(LI,BIEN(),v,900);if(r)res('Va al descarte','si');return r}
+  const taller=(f,n,estado,txt)=>{E.mblock({obj:'Martillo',ses:S8,cls:'alta',prog:f.length?pila(f):'<p class="nada">Aquí van los bloques</p>',abajo:'<span class="tecla">Tamaño_Mínimo = 50 · el martillo mide 60</span>'});
+    $('#vida').innerHTML=`<div class="tit"><span>La clase siguiente</span><b id="res"></b></div><div class="fab taller"><i class="mesa"></i><p class="glo quiere">Max quiere contar solo las herramientas de más de 50 que atrapa el brazo</p><div class="bra ${estado}">${sv(BRA,80,90)}</div><div class="hta m">${sv(PZ.martillo,60,60)}</div><div class="hta s">${sv(PZ.destornillador,60,60)}</div><p class="cnt">Aceptadas <b>${n}</b></p></div>`;res(txt,estado==='toca'?'si':'no')};
+  const TOC=['control','si ¿tocando Brazo_Robot? entonces',1],GRA=k=>['control','si tamaño > Tamaño_Mínimo entonces',k],SUM=k=>['variable','cambia Aceptadas ‹1› unidades',k];
+  async function preg(v){escena('La licuadora de Max',LI,{datos:1});suyo(MAL(),[],1);E.decir('Max sigue la licuadora con el dedo por su programa, orden por orden…');if(!await correr(LI,MAL(),v,1000))return;mal(0);
+    E.decir(`${M('Max:')} «¡La última la manda a empaque! La segunda pregunta solo debería hacerse si está de pie». Mueve el bloque y prueba otra vez…`);await esperar(3200);if(!v())return;if(!await arregla(v))return;await esperar(1500);if(!v())return;
+    taller([BAN,['control','para siempre'],TOC,GRA(2),SUM(3),['apariencia','oculta',3]],1,'toca','¡Cuenta bien!');E.fin('En la clase siguiente, Max sigue el martillo con el dedo <b>antes</b> de presionar la bandera. Hiciste lo que haría Nora: no le dijiste dónde iba el bloque, le ayudaste a ver qué hacía su programa.')}
+  async function dar(v){E.decir('Max mueve los bloques y presiona la bandera…');if(!await arregla(v))return;E.decir('Funciona, y Max te da las gracias. En la clase siguiente programa un brazo que cuenta herramientas…');await esperar(3800);if(!v())return;
+    taller([BAN,['control','para siempre'],TOC,['apariencia','di ‹¡La tengo!›',2],GRA(1),SUM(2)],48,'lejos','Cuenta de más');E.decir('…y vuelve a separar las dos preguntas: el contador sube aunque el brazo no ha tocado nada. Recordó dónde iba el bloque en la licuadora, pero no por qué.',[E.otra()])}
+  async function hacer(v){E.decir('Acomodas los bloques por él y presionas la bandera…');if(!await arregla(v))return;E.decir('Funciona. Max sonríe y sigue. En la clase siguiente programa un brazo que cuenta herramientas…');await esperar(3800);if(!v())return;
+    taller([],0,'lejos','Sin programa');E.decir('…y levanta la mano <b>antes de intentarlo</b>: «Profe, ¿me acomodas los bloques?». Vio el programa listo, pero no supo qué fallaba.',[E.otra()])}
+  E.ir(0)}
+Object.entries({pecera,fabrica}).forEach(([k,f])=>TT_ESPEJO[k]={get html(){return shell()},py:true,iniciar:f});
 })();
 /* ===== Plantillas del esqueleto generalizable =====
    Cada recurso es un HTML casi vacío con un bloque de datos:
@@ -862,7 +948,7 @@ Object.entries({pecera}).forEach(([k,f])=>TT_ESPEJO[k]={get html(){return shell(
   TT.txtBloque = txtBloque;
   function bloques(lista) {
     return '<div class="tt-bloques">' + lista.map(function (b) {
-      return '<span class="tt-bloque' + (b.dentro || b.nivel ? ' dentro' : '') + (b.nivel === 2 ? ' dentro2' : '') + (b.marca ? ' marca' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + txtBloque(b.texto) + '</span>';
+      return '<span class="tt-bloque' + (b.dentro || b.nivel ? ' dentro' : '') + (b.nivel > 1 ? ' dentro' + b.nivel : '') + (b.marca ? ' marca' : '') + '" data-cat="' + esc(b.cat) + '" style="cursor:default">' + txtBloque(b.texto) + '</span>';
     }).join('') + '</div>';
   }
   function hojaEstatica(t) {
@@ -1381,7 +1467,7 @@ Object.entries({pecera}).forEach(([k,f])=>TT_ESPEJO[k]={get html(){return shell(
         '<p class="tt-hr__eti c-' + c + '">Paso ' + (k + 1) + (p.fase ? ' · ' + esc(p.fase) : '') + '</p><h2>' + rt(p.titulo) + '</h2><p class="tt-hr__p">' + rt(p.texto) + '</p>' + extra(p) +
         '<div class="tt-hr__btns">' + (k > 0 ? '<button type="button" class="tt-btn tt-btn--ghost" id="hant">' + ico('arrow_back') + 'Anterior</button>' : '') +
         '<button type="button" class="tt-btn tt-btn--primary" id="hsig">' + esc(p.boton || (k < n - 1 ? 'Siguiente paso' : 'Terminar la ruta')) + ico('arrow_forward') + '</button></div></div>' +
-        '<div class="tt-hr__panel bg-' + c + '"><div class="tt-hr__carta">' + TT_ILUS(p.ilus || 'idea') + (p.tag ? '<span class="tt-hr__tag">' + esc(p.tag) + '</span>' : '') + '</div></div>';
+        '<div class="tt-hr__panel bg-' + c + '"><div class="tt-hr__carta' + (p.visual ? ' con-prog' : '') + '">' + (p.visual ? visual(p.visual) : TT_ILUS(p.ilus || 'idea')) + (p.tag ? '<span class="tt-hr__tag">' + esc(p.tag) + '</span>' : '') + '</div></div>';
       $('#hcasa').addEventListener('click', portada);
       root.querySelectorAll('.tt-hr__dot').forEach(function (b) { b.addEventListener('click', function () { paso(+b.dataset.k); }); });
       if ($('#hant')) $('#hant').addEventListener('click', function () { paso(k - 1); });
@@ -1875,7 +1961,7 @@ Object.entries({pecera}).forEach(([k,f])=>TT_ESPEJO[k]={get html(){return shell(
       '<div class="tt-col"><p class="tt-eyebrow" style="margin:0">Tu programa</p><div class="tt-zona"><div class="tt-bloques" id="prog"><p class="tt-small" id="vacio">Selecciona los bloques en el orden en que deben ejecutarse.</p></div></div></div></div>' +
       '<div class="tt-row" style="justify-content:flex-end"><button type="button" class="tt-btn tt-btn--secondary" id="lim">' + ico('restart_alt') + 'Empezar de nuevo</button><button type="button" class="tt-btn tt-btn--run" id="chk">' + ico('play_arrow') + 'Probar programa</button></div>';
     var listo = false, mb = document.documentElement.getAttribute('data-bloques') === 'mblock'; /* en mBlock la sangría aparece al acertar: antes daría la respuesta */
-    function blk(x, enProg) { if (mb && !listo) enProg = false; var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && (x.b.dentro || x.b.nivel) ? ' dentro' : '') + (enProg && x.b.nivel === 2 ? ' dentro2' : ''); b.dataset.cat = x.b.cat; b.innerHTML = txtBloque(x.b.texto); return b; }
+    function blk(x, enProg) { if (mb && !listo) enProg = false; var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-bloque' + (enProg && (x.b.dentro || x.b.nivel) ? ' dentro' : '') + (enProg && x.b.nivel > 1 ? ' dentro' + x.b.nivel : ''); b.dataset.cat = x.b.cat; b.innerHTML = txtBloque(x.b.texto); return b; }
     function pinta() {
       if (mb) { var nt = $('#nivel', el); if (!nt) { nt = document.createElement('p'); nt.id = 'nivel'; nt.className = 'tt-small'; nt.style.margin = '0'; $('#prog', el).parentNode.parentNode.appendChild(nt); } nt.textContent = 'La sangría aparece al resolverlo.'; nt.hidden = listo; }
       var po = $('#pool', el), pr = $('#prog', el); po.innerHTML = ''; pr.innerHTML = prog.length ? '' : '<p class="tt-small">Selecciona los bloques en el orden en que deben ejecutarse.</p>';

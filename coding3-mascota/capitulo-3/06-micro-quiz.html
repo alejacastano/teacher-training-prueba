@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-quiz · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=1037915c">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Micro-quiz · Capítulo 3, Organizar datos y multiplicar acciones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 3,
+ "capituloNombre": "Organizar datos y multiplicar acciones",
+ "plantilla": "microquiz",
+ "nombre": "Micro-quiz",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "titulo": "¿Qué tanto dominas el módulo 3?",
+ "texto": "Cinco preguntas para identificar qué conceptos ya tienes claros y cuáles conviene fortalecer antes del momento «Practicar».",
+ "mensajes": {
+  "todo": "Dominas los conceptos clave del módulo. Avanza a Practicar.",
+  "casi": "Vas muy bien. Lee la retroalimentación de las preguntas que fallaste y avanza.",
+  "poco": "Vuelve al carrusel para consolidar los conceptos e intenta de nuevo."
+ },
+ "clara": "En la pregunta 5, cuenta las vueltas de cada ciclo por separado.",
+ "preguntas": [
+  {
+   "enunciado": "¿Dónde queda guardado lo que escribe el usuario?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "sensor",
+      "texto": "preguntar ¿Cuántos paneles hay? y esperar"
+     }
+    ]
+   },
+   "opciones": [
+    "En una lista automáticamente",
+    "En la variable paneles",
+    "En ninguna parte",
+    "En el bloque «respuesta»"
+   ],
+   "correcta": 3,
+   "porque": "El bloque **«respuesta»** guarda lo último que se escribió."
+  },
+  {
+   "enunciado": "Una lista tiene 3 elementos y se ejecuta «añadir 25 a consumos». ¿Cuántos elementos tiene ahora?",
+   "opciones": [
+    "3",
+    "4",
+    "25",
+    "28"
+   ],
+   "correcta": 1,
+   "porque": "«Añadir» agrega **un** elemento al final.",
+   "visual": [
+    {
+     "etiqueta": "Lista consumos antes",
+     "fichas": [
+      "12",
+      "18",
+      "40"
+     ]
+    },
+    {
+     "etiqueta": "Bloque que se ejecuta",
+     "bloques": [
+      {
+       "cat": "lista",
+       "texto": "añadir 25 a consumos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "enunciado": "El panel no se enciende cuando el sol envía «Amanecer». ¿Qué puede faltar?",
+   "opciones": [
+    "Un «repetir 10»",
+    "Una variable",
+    "Un «al recibir Amanecer» en el panel",
+    "Un sensor de tecla"
+   ],
+   "correcta": 2,
+   "porque": "Sin **«al recibir»**, el panel no reacciona al mensaje.",
+   "visual": [
+    {
+     "etiqueta": "Objeto Sol",
+     "bloques": [
+      {
+       "cat": "evento",
+       "texto": "al hacer clic en la bandera verde"
+      },
+      {
+       "cat": "control",
+       "texto": "esperar 2 segundos"
+      },
+      {
+       "cat": "evento",
+       "texto": "enviar Amanecer"
+      }
+     ]
+    },
+    {
+     "etiqueta": "Objeto Panel",
+     "bloques": [
+      {
+       "cat": "apariencia",
+       "texto": "cambiar disfraz a encendido"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "enunciado": "Los clones aparecen pero no se mueven. ¿Qué falta?",
+   "opciones": [
+    "Los bloques bajo «al comenzar como clon»",
+    "Más clones",
+    "Un «enviar mensaje»",
+    "Una lista"
+   ],
+   "correcta": 0,
+   "porque": "Cada clon ejecuta lo que está bajo **«al comenzar como clon»**.",
+   "visual": [
+    {
+     "etiqueta": "Objeto Gota",
+     "bloques": [
+      {
+       "cat": "evento",
+       "texto": "al hacer clic en la bandera verde"
+      },
+      {
+       "cat": "control",
+       "texto": "repetir 5"
+      },
+      {
+       "cat": "control",
+       "texto": "crear clon de mí mismo",
+       "nivel": 1
+      },
+      {
+       "cat": "control",
+       "texto": "esperar 1 segundos",
+       "nivel": 1
+      }
+     ]
+    },
+    {
+     "etiqueta": "Lo que se ve al ejecutar",
+     "destacado": "Aparecen cinco gotas quietas en la parte de arriba del escenario.",
+     "icono": "water_drop"
+    }
+   ]
+  },
+  {
+   "enunciado": "¿Cuántas veces se ejecuta «crear clon» en este programa?",
+   "visual": {
+    "bloques": [
+     {
+      "cat": "control",
+      "texto": "repetir 2"
+     },
+     {
+      "cat": "control",
+      "texto": "repetir 5",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "crear clon de mí mismo",
+      "nivel": 2
+     }
+    ]
+   },
+   "opciones": [
+    "7",
+    "5",
+    "10",
+    "2"
+   ],
+   "correcta": 2,
+   "porque": "2 vueltas × 5 vueltas = **10**."
+  }
+ ],
+ "conexion": "Cinco preguntas para comprobar lo que ya dominas de datos, mensajes y clones. Si fallas una, lee la explicación: ahí está la pista que necesitarás en clase.",
+ "recurso": 4,
+ "total": 11
+}
+</script>
+<script src="../../assets/teacher-training.js?v=1037915c"></script>
+</body>
+</html>

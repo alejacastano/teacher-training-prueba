@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz rápido · Capítulo 2, Automatizar con decisiones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=1037915c">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Quiz rápido · Capítulo 2, Automatizar con decisiones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 2,
+ "capituloNombre": "Automatizar con decisiones",
+ "plantilla": "microquiz",
+ "nombre": "Quiz rápido",
+ "momento": "fijar",
+ "cierraMomento": true,
+ "titulo": "¿Qué hará la fábrica con cada programa?",
+ "texto": "Tres programas con las ideas de las sesiones 6, 8 y 9. Léelos de arriba abajo, como lo haría mBlock, antes de elegir.",
+ "mensajes": {
+  "todo": "Lees los programas como los lee mBlock. Ya puedes practicar con los retos.",
+  "casi": "Vas muy bien. Lee la explicación de la que fallaste y sigue con los retos.",
+  "poco": "Vuelve a las cinco sesiones y al mapa, y luego intenta leer los programas otra vez."
+ },
+ "clara": "Anota cuánto vale cada dato después de cada bloque.",
+ "preguntas": [
+  {
+   "enunciado": "El brazo está en el centro. ¿Hacia dónde va cuando Max presiona la flecha izquierda?",
+   "visual": {
+    "etiqueta": "Programa del brazo",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando tecla ‹flecha izquierda› pulsada"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "apunta en dirección ‹-90›"
+     },
+     {
+      "cat": "movimiento",
+      "texto": "mueve ‹-10› pasos"
+     }
+    ]
+   },
+   "opciones": [
+    "Hacia la izquierda, 10 pasos",
+    "Hacia abajo, 10 pasos",
+    "Hacia la derecha, 10 pasos",
+    "No se mueve de su lugar"
+   ],
+   "correcta": 2,
+   "porque": "La dirección -90 apunta a la izquierda, pero **mueve -10** hace que retroceda, así que va a la derecha. Para ir a la izquierda basta uno de los dos signos: dirección -90 y mueve **10**."
+  },
+  {
+   "enunciado": "Tamaño_Mínimo vale 50, y la regla de Nora acepta herramientas de 50 o más. ¿Qué pasa con un destornillador de tamaño 50?",
+   "visual": {
+    "etiqueta": "Programa del destornillador",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "control",
+      "texto": "espera hasta que ¿tocando Brazo_Robot?"
+     },
+     {
+      "cat": "control",
+      "texto": "si tamaño > Tamaño_Mínimo entonces"
+     },
+     {
+      "cat": "variable",
+      "texto": "cambia Aceptadas ‹1› unidades",
+      "nivel": 1
+     },
+     {
+      "cat": "control",
+      "texto": "si no"
+     },
+     {
+      "cat": "variable",
+      "texto": "cambia Rechazadas ‹1› unidades",
+      "nivel": 1
+     }
+    ]
+   },
+   "opciones": [
+    "Suma en Rechazadas, aunque cumple la regla",
+    "Suma en Aceptadas, porque cumple la regla",
+    "Suma en Aceptadas y también en Rechazadas",
+    "No suma, porque está justo en el límite"
+   ],
+   "correcta": 0,
+   "porque": "50 **no es mayor** que 50, así que toma el «si no». En la guía se incluye el valor justo uniendo «mayor que» **o** «igual a»."
+  },
+  {
+   "enunciado": "¿Qué número dice el sensor al final de este programa?",
+   "visual": {
+    "etiqueta": "Programa del sensor",
+    "bloques": [
+     {
+      "cat": "evento",
+      "texto": "cuando clic en {bandera}"
+     },
+     {
+      "cat": "variable",
+      "texto": "fija Regalos_Minuto a ‹5›"
+     },
+     {
+      "cat": "variable",
+      "texto": "fija Producción_Hora a Regalos_Minuto * ‹60›"
+     },
+     {
+      "cat": "variable",
+      "texto": "cambia Regalos_Minuto ‹1› unidades"
+     },
+     {
+      "cat": "apariencia",
+      "texto": "di Producción_Hora durante ‹2› segundos"
+     }
+    ]
+   },
+   "opciones": [
+    "360",
+    "6",
+    "65",
+    "300"
+   ],
+   "correcta": 3,
+   "porque": "La cuenta se hace cuando Regalos_Minuto vale 5: 5 × 60 = **300**. Luego sube a 6, pero nadie vuelve a calcular: una variable no se actualiza sola."
+  }
+ ],
+ "conexion": "Leer un programa antes de ejecutarlo es lo que te permite ayudar a un estudiante. Comprueba qué tan claro lo tienes: cada respuesta trae su porqué.",
+ "recurso": 5,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=1037915c"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elige una ruta · Capítulo 2, Automatizar con decisiones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=1037915c">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="Elige una ruta · Capítulo 2, Automatizar con decisiones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 2,
+ "capituloNombre": "Automatizar con decisiones",
+ "plantilla": "rutas",
+ "nombre": "Elige una ruta",
+ "momento": "mediar",
+ "titulo": "¿Qué quieres fortalecer?",
+ "texto": "En el salón de Nora, cuatro estudiantes tienen un error distinto. Cada ruta trae dos situaciones de aula.",
+ "meta": "Las tres opciones son preguntas. Elige la que ayuda al estudiante a ver qué hace su programa, sin decirle el arreglo.",
+ "rutas": [
+  {
+   "nombre": "Condicionales",
+   "icono": "alt_route",
+   "casos": [
+    {
+     "situacion": "La bombilla de Eva dice «Aprobado para empaque» apenas presiona la bandera, antes de llegar al sensor.",
+     "opciones": [
+      "«¿Por qué no pones un «espera hasta que» antes del «si»?»",
+      "«¿Cuándo hace tu programa la pregunta, y dónde está la bombilla?»",
+      "«¿Revisaste que el tamaño de la bombilla sea el que pide la regla?»"
+     ],
+     "correcta": 1,
+     "porque": "Eva compara el momento de la pregunta con el lugar de la bombilla y ve que el programa no espera al sensor. La primera pregunta le da el arreglo, y la tercera la lleva a un dato que está bien."
+    },
+    {
+     "situacion": "Tom puso «ve a Descarte» debajo del «si… si no», y todos sus productos terminan en el descarte.",
+     "opciones": [
+      "«Sigue un producto bueno: ¿por cuáles bloques pasa?»",
+      "«¿No será que ese bloque va dentro del «si no»?»",
+      "«¿Revisaste que la condición del «si» esté bien escrita?»"
+     ],
+     "correcta": 0,
+     "porque": "Al seguir un producto bueno, Tom descubre que también pasa por «ve a Descarte», porque ese bloque se ejecuta siempre. La segunda es la respuesta dicha como pregunta, y la tercera lo pone a buscar donde no hay error."
+    }
+   ]
+  },
+  {
+   "nombre": "Operadores",
+   "icono": "calculate",
+   "casos": [
+    {
+     "situacion": "El sensor de Mia pregunta «¿tocando Regalo1? y ¿tocando Regalo2?». Los regalos pasan de a uno, y el contador sigue en 0.",
+     "opciones": [
+      "«¿Y si pruebas con «o» en lugar de «y» para unir las preguntas?»",
+      "«¿Pusiste el contador en 0 al inicio, antes de «para siempre»?»",
+      "«¿En qué momento se cumple lo que pregunta tu programa?»"
+     ],
+     "correcta": 2,
+     "porque": "Mia busca ese momento y nota que los dos regalos nunca tocan el sensor a la vez. La primera le da la solución, y la segunda habla de un bloque que está bien."
+    },
+    {
+     "situacion": "Sam calcula la producción por hora con «Regalos_Minuto + 60». Pasan 4 regalos por minuto y su programa dice 64.",
+     "opciones": [
+      "«¿Por qué sumas, si para pasar a horas se multiplica?»",
+      "«Si pasan 4 en un minuto, ¿cuántos pasan en dos? ¿Y en diez?»",
+      "«¿Copiaste bien la operación que Nora escribió en el tablero?»"
+     ],
+     "correcta": 1,
+     "porque": "Al contar minuto por minuto, Sam ve que los 4 se repiten y que 64 es muy poco para una hora. La primera ya le dice qué operación usar, y la tercera lo lleva a copiar sin entender."
+    }
+   ]
+  }
+ ],
+ "clara": "Lee las tres opciones y pregúntate qué haría el estudiante después de oír cada una.",
+ "conexion": "Ya resolviste los programas; ahora guía a quienes los escriben. Practica qué preguntarles a Eva, Tom, Mia y Sam para que cada uno encuentre su error.",
+ "recurso": 8,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=1037915c"></script>
+</body>
+</html>

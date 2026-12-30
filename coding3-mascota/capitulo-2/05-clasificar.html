@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="guia" data-clara="mascota-cabeza" data-ilus="coding3" data-bloques="mblock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué estructura necesita? · Capítulo 2, Automatizar con decisiones · Arukay Coding 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../assets/teacher-training.css?v=1037915c">
+<style>:root{--curso:#1174bb;--curso-oscuro:#0a4f80;--curso-claro:#e7f3fb;--curso-acento:#fab728;--marino:#0a4f80;--primary:#1174bb}</style>
+</head>
+<body>
+<main class="tt-frame tt-root" id="tt" aria-label="¿Qué estructura necesita? · Capítulo 2, Automatizar con decisiones · Arukay Coding 3"></main>
+<script type="application/json" id="tt-datos">
+{
+ "curso": "coding3-mascota",
+ "cursoNombre": "Arukay Coding 3",
+ "linea": "bloques",
+ "capitulo": 2,
+ "capituloNombre": "Automatizar con decisiones",
+ "plantilla": "clasificar",
+ "nombre": "¿Qué estructura necesita?",
+ "momento": "fijar",
+ "cierraMomento": false,
+ "titulo": "¿Qué estructura necesita cada regla?",
+ "texto": "Nora escribe en el tablero seis reglas para la fábrica. Decide qué bloque necesita cada una.",
+ "categorias": [
+  "si… entonces",
+  "si… si no",
+  "condicional anidado"
+ ],
+ "afirmaciones": [
+  {
+   "texto": "Si un producto se cae de la banda, suena una alarma.",
+   "cat": 0,
+   "porque": "Hay una sola acción. Si no se cae ninguno, no pasa nada: basta con **si… entonces**."
+  },
+  {
+   "texto": "La caja completa va al camión; la que no está completa espera en la bodega.",
+   "cat": 1,
+   "porque": "Toda caja toma uno de dos caminos, según una sola pregunta: **si… si no**."
+  },
+  {
+   "texto": "El producto tumbado se descarta. El que está de pie se empaca si mide 40; si no, se guarda.",
+   "cat": 2,
+   "porque": "El tamaño se revisa **solo si** el producto está de pie: una pregunta va dentro de la otra."
+  },
+  {
+   "texto": "Cuando se aceptan tres herramientas, el brazo llama al camión.",
+   "cat": 0,
+   "porque": "Mientras no haya tres, el brazo no hace nada distinto: basta con **si… entonces**."
+  },
+  {
+   "texto": "El rojo se descarta, el amarillo se revisa otra vez y los demás colores se empacan.",
+   "cat": 2,
+   "porque": "Son tres casos. Con una pregunta solo separas dos: la segunda va **dentro del «si no»**."
+  },
+  {
+   "texto": "Una herramienta suma en Aceptadas si mide 50 o más; de lo contrario, suma en Rechazadas.",
+   "cat": 1,
+   "porque": "Una pregunta y dos caminos: siempre suma en uno de los dos contadores. Es **si… si no**."
+  }
+ ],
+ "conexion": "En la sesión 7, tus estudiantes eligen la estructura antes de programar. Practica con las reglas del tablero: después podrás hacerlo con las que proponga tu grupo.",
+ "clara": "Antes de elegir, imagina dos productos distintos y di qué le pasa a cada uno.",
+ "recurso": 4,
+ "total": 12
+}
+</script>
+<script src="../../assets/teacher-training.js?v=1037915c"></script>
+</body>
+</html>
