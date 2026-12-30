@@ -2094,3 +2094,11 @@ html:not(.tt-es-movil) .tt-frame.es-espejo{height:540px;min-height:0;overflow:hi
 .tt-espy .viva .zona{background:linear-gradient(90deg,rgba(255,255,255,.10),transparent);border-left:1.5px solid rgba(255,255,255,.45)}.tt-espy .viva .zona b{top:5px;left:auto;right:6px;white-space:nowrap;padding:1px 6px;border-radius:7px;background:rgba(4,34,56,.78);color:#fff;z-index:5}.tt-espy .viva .zona{z-index:5}
 .tt-espy .viva .glo{z-index:7;border-width:0;box-shadow:0 4px 14px rgba(2,24,40,.45)}.tt-espy .viva .tor{left:16%}.tt-espy .viva .del{left:44%;top:62%}
 .tt-espy #voz:focus{outline:none}
+/* Fábrica pintada (nave.js): los elementos solo marcan el lugar; el dibujo plano queda como respaldo */
+.tt-espy .fab .nave{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}.tt-espy .fab.viva{background:#0f3f61;box-shadow:none}.tt-espy .fab.viva :is(.pz,.sen,.bra,.hta) svg{visibility:hidden}.tt-espy .fab.viva :is(.banda,.mesa){display:none}
+.tt-espy .fab.viva .caja{border-color:transparent;background:none;z-index:2}.tt-espy .fab.viva .caja b,.tt-espy .fab.viva .caja.d b{left:50%;right:auto;transform:translateX(-50%);padding:0 14px;border-radius:0 0 9px 9px;background:#0a4f80;color:#fff;white-space:nowrap}.tt-espy .fab.viva .caja.d b{background:#3a474f}
+.tt-espy .fab.viva .pz small{background:rgba(4,30,48,.86);color:#fff;font-weight:500;transition:opacity .15s;box-shadow:0 0 0 1px rgba(160,215,240,.35)}.tt-espy .fab.viva .pz.mal::before{background:none;border-color:#ff6a55;box-shadow:0 0 14px rgba(255,80,60,.55),inset 0 0 14px rgba(255,80,60,.25)}
+.tt-espy .fab.viva .cnt{z-index:4;background:#0a4f80;color:#fff;box-shadow:0 4px 14px rgba(0,16,28,.5)}.tt-espy .fab.viva .cnt b{color:#0a4f80;min-width:44px;display:inline-block;text-align:center}.tt-espy .fab.viva .glo{z-index:4;border-width:0;box-shadow:0 4px 14px rgba(2,24,40,.45)}
+.tt-espy .taller.viva .quiere{top:auto;bottom:8px}.tt-espy .taller.viva .cnt{top:9%}
+@media(max-width:1000px){.tt-espy .taller.viva .cnt{left:auto;right:8px;top:7%;bottom:auto}}
+.tt-espy .fab.viva.seis .pz.mal::before{display:none}.tt-espy .dos .tt-casilla{flex:none;margin-right:2px}
