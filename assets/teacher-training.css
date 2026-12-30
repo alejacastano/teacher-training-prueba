@@ -1325,6 +1325,8 @@ html[data-ilus="coding3"] :is(.tt-ruta2__nom small,.tt-ruta2__est,.tt-ruta2__rec
 @media(max-width:780px){html[data-ilus="coding3"] .tt-car__grid:has(#ptx){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-rows:minmax(0,1fr)!important}html[data-ilus="coding3"] .tt-ig{display:grid;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr;gap:10px}html[data-ilus="coding3"] .tt-ig__flecha{display:none}}
 html[data-ilus="coding3"] .tt-ccap__vis{margin-bottom:38px}
 html[data-ilus="coding3"] .tt-ccap__vis:has(.tt-bloque:nth-of-type(8)) .tt-bloque{min-height:32px;padding:2px 12px}
+/* Textos de tabla centrados en su celda, alineados a la izquierda (pedido de Angie, 30 dic) */
+.tt-errores .er,.tt-errores .pr{display:flex!important;align-items:center!important}.tt-errores .er>span,.tt-errores .pr>span{min-width:0}.tt-errores .fl{align-self:center}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
