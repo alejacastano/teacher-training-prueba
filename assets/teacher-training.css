@@ -1328,6 +1328,12 @@ html[data-ilus="coding3"] .tt-ccap__vis:has(.tt-bloque:nth-of-type(8)) .tt-bloqu
 /* Textos de tabla centrados en su celda, alineados a la izquierda (pedido de Angie, 30 dic) */
 .tt-errores .er,.tt-errores .pr{display:flex!important;align-items:center!important}.tt-errores .er>span,.tt-errores .pr>span{min-width:0}.tt-errores .fl{align-self:center}
 
+/* Recorrido con capturas en angosto: imagen y texto lado a lado */
+@media(max-width:780px){html[data-ilus="coding3"] .tt-car__grid:has(#cimg.ajustar:not([hidden])){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:12px}}
+html[data-ilus="coding3"] .tt-car__enlace{align-self:flex-start;min-height:44px;color:var(--curso);border:1.5px solid var(--curso);background:#fff}
+html[data-ilus="coding3"].ruta-abierta .tt-introx .tt-capx__foto,html[data-ilus="coding3"] .ruta-abierta .tt-introx .tt-capx__foto{flex-basis:12%!important}
+html:not([data-ilus="coding3"]) .tt-errores{gap:4px 6px}html:not([data-ilus="coding3"]) .tt-errores .er,html:not([data-ilus="coding3"]) .tt-errores .pr{padding-top:7px;padding-bottom:7px}
+
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
 .tt-frame{position:relative}
