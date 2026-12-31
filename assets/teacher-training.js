@@ -2114,11 +2114,11 @@ function selTexto(el) { var r = document.createRange(), q = window.getSelection(
     }); });
   };
 
-  /* Entender · Así están construidas las sesiones (datos del informe STEM consolidado) */
+  /* Entender · Curso estudiante: así son las sesiones (datos del informe STEM consolidado) */
   P.cursoest = function (d, root) {
     var tabs = [{ id: 'proy', t: 'El proyecto', i: 'construction' }, { id: 'stem', t: 'Áreas STEM', i: 'science' }, { id: 'off', t: d.offTab || 'Sin pantalla', i: 'back_hand' }];
     var nombres = { S: 'Ciencia', T: 'Tecnología', E: 'Ingeniería', M: 'Matemática' };
-    root.innerHTML = head(d, 'Sesiones del estudiante') +
+    root.innerHTML = head(d, 'Curso estudiante') +
       '<div class="tt-body tt-ce"><div class="tt-ce__izq">' +
       '<h2 class="tt-title">' + rt(d.titulo) + '</h2>' + (d.texto ? '<p class="tt-text">' + rt(d.texto) + '</p>' : '') +
       '<div class="tt-ce__mod">' + ico(d.modalidad.icono || 'stacks') + '<div><strong>' + esc(d.modalidad.nombre) + '</strong><span>' + rt(d.modalidad.texto) + '</span></div></div>' +
