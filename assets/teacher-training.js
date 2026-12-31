@@ -2114,11 +2114,11 @@ function selTexto(el) { var r = document.createRange(), q = window.getSelection(
     }); });
   };
 
-  /* Entender · Así está construido el curso estudiante (datos del informe STEM consolidado) */
+  /* Entender · Así están construidas las sesiones (datos del informe STEM consolidado) */
   P.cursoest = function (d, root) {
     var tabs = [{ id: 'proy', t: 'El proyecto', i: 'construction' }, { id: 'stem', t: 'Áreas STEM', i: 'science' }, { id: 'off', t: d.offTab || 'Sin pantalla', i: 'back_hand' }];
     var nombres = { S: 'Ciencia', T: 'Tecnología', E: 'Ingeniería', M: 'Matemática' };
-    root.innerHTML = head(d, 'Curso estudiante') +
+    root.innerHTML = head(d, 'Sesiones del estudiante') +
       '<div class="tt-body tt-ce"><div class="tt-ce__izq">' +
       '<h2 class="tt-title">' + rt(d.titulo) + '</h2>' + (d.texto ? '<p class="tt-text">' + rt(d.texto) + '</p>' : '') +
       '<div class="tt-ce__mod">' + ico(d.modalidad.icono || 'stacks') + '<div><strong>' + esc(d.modalidad.nombre) + '</strong><span>' + rt(d.modalidad.texto) + '</span></div></div>' +
@@ -2131,7 +2131,7 @@ function selTexto(el) { var r = document.createRange(), q = window.getSelection(
     var panel = {
       proy: function () {
         return '<p class="tt-eyebrow" style="margin:0">Proyecto · ' + esc(d.proyecto.cierre || '') + '</p><h3 class="tt-ce__h">' + rt(d.proyecto.titulo) + '</h3><p class="tt-text" style="margin:0">' + rt(d.proyecto.texto) + '</p>' +
-          '<ol class="tt-ce__ses">' + d.sesiones.map(function (x, i) { return '<li style="--d:' + (i * 0.07) + 's"><b>S' + x.n + '</b><span>' + rt(x.t) + '</span></li>'; }).join('') + '</ol>';
+          '<ol class="tt-ce__ses">' + d.sesiones.map(function (x, i) { var fin = /sesión (\d+)/.exec(d.proyecto.cierre || ''); return '<li' + (fin && +fin[1] === +x.n ? ' class="es-entrega"' : '') + ' style="--d:' + (i * 0.07) + 's"><b>S' + x.n + '</b><span>' + rt(x.t) + '</span></li>'; }).join('') + '</ol>';
       },
       stem: function () {
         return (d.stemIntro ? '<p class="tt-small" style="margin:0 0 8px">' + rt(d.stemIntro) + '</p>' : '') + '<div class="tt-ce__stem">' + d.stem.map(function (x, i) {

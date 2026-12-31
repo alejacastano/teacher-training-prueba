@@ -431,8 +431,8 @@ select.tt-input{appearance:auto;min-height:44px}
 .tt-ruta2__rec b{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font:700 10.5px/1 var(--font-body)}
 .tt-ruta2__rec.ok{background:rgba(140,192,132,.22)}.tt-ruta2__rec .tt-icon{font-size:16px;color:var(--dt-prototipar)}
 /* Al abrir un momento, la foto cede espacio */
-.ruta-abierta .tt-introx .tt-capx__foto{flex-basis:28%;transition:flex-basis .25s}
-.tt-introx .tt-capx__foto{transition:flex-basis .25s}
+.ruta-abierta .tt-introx .tt-capx__foto{flex-basis:28%}
+
 @media (max-width:1023px){.tt-ruta2__nom{font-size:14px}.tt-ruta2__nom small{font-size:12px}.tt-ruta2__det{padding-left:12px}}
 /* Introducción y portadas: los bloques se reparten en toda la altura, sin huecos abajo */
 .tt-capx .tt-capx__izq,.es-capacidades .tt-capx__izq{justify-content:space-evenly;gap:12px}
@@ -1060,7 +1060,7 @@ a.tt-btn{text-decoration:none}
 .tt-ce__ses{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tt-ce__ses li{display:flex;gap:10px;align-items:center;font-size:14.5px;animation:tt-ce-in .35s ease both;animation-delay:var(--d)}
 .tt-ce__ses b{flex:none;width:38px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--curso-claro,#e7edf8);color:var(--curso-oscuro,#0f1e3d);font-size:13px}
-.tt-ce__ses li:last-child b{background:var(--curso,#3557a8);color:#fff}
+.tt-ce__ses li.es-entrega b{background:var(--curso,#3557a8);color:#fff}
 .tt-ce__stem{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tt-ce__l{display:flex;gap:12px;align-items:flex-start;border:1px solid #dce3ee;border-radius:12px;padding:12px;animation:tt-ce-in .35s ease both;animation-delay:var(--d)}
 .tt-ce__letra{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--curso,#3557a8);color:#fff;font-weight:700;font-size:20px}
@@ -1331,8 +1331,9 @@ html[data-ilus="coding3"] .tt-ccap__vis:has(.tt-bloque:nth-of-type(8)) .tt-bloqu
 /* Recorrido con capturas en angosto: imagen y texto lado a lado */
 @media(max-width:780px){html[data-ilus="coding3"] .tt-car__grid:has(#cimg.ajustar:not([hidden])){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:12px}}
 html[data-ilus="coding3"] .tt-car__enlace{align-self:flex-start;min-height:44px;color:var(--curso);border:1.5px solid var(--curso);background:#fff}
-html[data-ilus="coding3"].ruta-abierta .tt-introx .tt-capx__foto,html[data-ilus="coding3"] .ruta-abierta .tt-introx .tt-capx__foto{flex-basis:12%!important}
+html.ruta-abierta .tt-introx .tt-capx__foto,html .ruta-abierta .tt-introx .tt-capx__foto{flex:0 0 64px!important;height:64px;overflow:hidden}
 html:not([data-ilus="coding3"]) .tt-errores{gap:4px 6px}html:not([data-ilus="coding3"]) .tt-errores .er,html:not([data-ilus="coding3"]) .tt-errores .pr{padding-top:7px;padding-bottom:7px}
+.ruta-abierta .tt-introx .tt-capx__panel,html.ruta-abierta .tt-capx__panel{justify-content:flex-start}
 
 /* ===== Direcciones visuales (tema en <html data-tema="...">) =====
    Las plantillas no cambian: cada tema es una capa de CSS y, en Guía, un avatar que agrega el script. */
